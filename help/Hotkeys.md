@@ -1,6 +1,6 @@
 ﻿# FileDir Hotkeys
 
-**Version 5.0.265**  
+**Version 5.0.266**  
 Copyright 2006-2026 by Jamal Mazrui  
 MIT License
 
@@ -128,7 +128,6 @@ Commands in alphabetical order.
 - **Paste Copy**, no key -- Copy the items on the clipboard to the current folder
 - **Paste Move**, Control+Shift+V -- Move the items on the clipboard to the current folder
 - **Path List to Clipboard**, Control+Shift+L -- Copy to clipboard file paths below current folder item
-- **Play List**, no key -- Write a play list of the marked files, and play it in mpv's own window
 - **Play Media**, Control+P -- Play the marked files, a play list or linked document, the clipboard, or the folder in the Homer Player
 - **Play Tutorials**, Alt+F12 -- Play the spoken tutorials
 - **Previous Marked**, Control+UpArrow -- Go to the previous marked item

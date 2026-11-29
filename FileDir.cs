@@ -1704,7 +1704,7 @@ menuEditFullFolderToClipboard = menu_Helper("Folder to Clipboard", "", menuEditF
 menuEditClearClipboard = menu_Helper("Clear Clipboard", "Alt+Shift+'", menuEditClearClipboard_Click);
 menuEditExportClipboardToFile = menu_Helper("Save Clipboard ...", "Control+Apostrophe", menuEditExportClipboardToFile_Click);
 menuEditAppendClipboard = menu_Helper("Append Clipboard ...", "Control+Shift+Apostrophe", menuEditAppendClipboard_Click);
-menuEdit.DropDownItems.AddRange(new ToolStripItem[] {menuEditTagAndNext, menuEditUntagAndNext, menuEditTagAndPrevious, menuEditUntagAndPrevious, menuEditTagToBottom, menuEditUntagToBottom, menuEditTagToTop, menuEditUntagToTop, menuEditTag, menuEditUntag, menuEditToggleTag, menuEditTagAll, menuEditUntagAll, menuEditTagAllFiles, menuEditTagDuplicateFiles, menuEditTagSimilarFiles, menuEditReorderNames, menuEditFindDuplicates, menuEditTagWithRegularExpression, menuEditUntagAllButCurrent, menuEditStartTagOrUntag, menuEditCompleteTag, menuEditCompleteUntag, menuEditInvertTagged, menuEditSaveTags, menuEditRestoreTags, menuEditCopyToClipboardTagged, menuEditCopyAppendToClipboardTagged, menuEditCutToClipboardTagged, menuEditCopyNameTagged, menuEditPathList, menuEditCopyTagged, menuEditMoveTagged, menuEditDeleteTagged, menuEditDeleteAndRecycleTagged, menuEditDeleteTaggedWithoutRecycle, menuEditDeleteFileNow, menuEditDeleteFileNowWithoutRecycle, menuEditRename, menuEditRenameWithWildcards, menuEditRenameWithRegex, menuEditRenameToTitle, menuEditPasteFromClipboard, menuEditPasteCopy, menuEditPasteMove, menuEditStampTagged, menuEditHideTagged, menuEditShowTagged, menuEditReadOnlyTagged, menuEditReadWriteTagged, menuEditReadWriteTagged, menuEditSystemTagged, menuEditGeneralTagged, menuEditShortPathToClipboard, menuEditFullFolderToClipboard, menuEditClearClipboard, menuEditExportClipboardToFile, menuEditAppendClipboard});
+menuEdit.DropDownItems.AddRange(new ToolStripItem[] {menuEditTagAndNext, menuEditUntagAndNext, menuEditTagAndPrevious, menuEditUntagAndPrevious, menuEditTagToBottom, menuEditUntagToBottom, menuEditTagToTop, menuEditUntagToTop, menuEditTag, menuEditUntag, menuEditToggleTag, menuEditTagAll, menuEditUntagAll, menuEditTagAllFiles, menuEditTagDuplicateFiles, menuEditTagSimilarFiles, menuEditReorderNames, menuEditFindDuplicates, menuEditTagWithRegularExpression, menuEditUntagAllButCurrent, menuEditStartTagOrUntag, menuEditCompleteTag, menuEditCompleteUntag, menuEditInvertTagged, menuEditSaveTags, menuEditRestoreTags, menuEditCopyToClipboardTagged, menuEditCopyAppendToClipboardTagged, menuEditCutToClipboardTagged, menuEditCopyNameTagged, menuEditPathList, menuEditCopyTagged, menuEditMoveTagged, menuEditDeleteTagged, menuEditDeleteAndRecycleTagged, menuEditDeleteTaggedWithoutRecycle, menuEditDeleteFileNow, menuEditDeleteFileNowWithoutRecycle, menuEditRename, menuEditRenameWithWildcards, menuEditRenameWithRegex, menuEditRenameToTitle, menuEditPasteFromClipboard, menuEditPasteCopy, menuEditPasteMove, menuEditStampTagged, menuEditHideTagged, menuEditShowTagged, menuEditReadOnlyTagged, menuEditReadWriteTagged, menuEditSystemTagged, menuEditGeneralTagged, menuEditShortPathToClipboard, menuEditFullFolderToClipboard, menuEditClearClipboard, menuEditExportClipboardToFile, menuEditAppendClipboard});
 
 menuNavigate = menu_Helper("&Navigate");
 menuNavigateJump = menu_Helper("&Jump ...", "Control+J", menuNavigateJump_Click);
@@ -1856,6 +1856,10 @@ menuMiscChatAboutFile = menu_Helper("Chat about File", "Shift+F12", MenuMiscChat
 // menuMiscConfigureTimer = menu_Helper("Configure Timer", "Control+F12", menuMiscConfigureTimer_Click);
 // NO KEY (21 November 2026, the AV group): Play Media plays in the Homer Player; Play List, which writes a play list and hands it to mpv's
 // own window, stays here for "start it and walk away". Control+Shift+L went to Path List to Clipboard.
+// PLAY LIST RETIRED (29 November 2026, the menu audit Jamal asked for: "commands with distinct functionality that could be
+// consolidated well are done so"). It wrote a play list of the marked files and played it in mpv's own window: Play Media
+// (Control+P) plays the marked files in the Homer Player, and Export Type (Control+Shift+X) writes the .m3u, as ruled on
+// 22 November. Made, with no key and on no menu, for a rollback, as the 25 November retirements are.
 menuMiscPlayList = menu_Helper("Play List", "", menuMiscPlayList_Click);
 // CONTROL+P PLAYS (9 November 2026), as in Windows Media Player; it was Alt+Shift+L, not a letter of its name.
 menuMiscPlayFolder = menu_Helper("Play Media", "Control+P", MenuMiscPlayFolder_Click);
@@ -1874,7 +1878,7 @@ menuMiscNetworkConnections = menu_Helper("Network Connections ...", "", MenuMisc
 // NO KEY (21 November 2026): formatting a disk is rare and cannot be undone, so it is on the Misc menu only.
 menuMiscVolumeFormat = menu_Helper("Volume Format ...", "", menuMiscVolumeFormat_Click);
 menuMiscWindowsControlPanel = menu_Helper("Windows Control Panel ...", "Control+Shift+W", MenuMiscWindowsControlPanel_Click);
-menuMisc.DropDownItems.AddRange(new ToolStripItem[] {menuMiscConfigurationOptions, menuMiscEnvironmentVariables, menuMiscRecycleToggle, menuMiscOpenRecycleBin, menuMiscDateOrder, menuMiscReverseDateOrder, menuMiscAlphaOrder, menuMiscReverseAlphaOrder, menuMiscSizeOrder, menuMiscReverseSizeOrder, menuMiscTypeOrder, menuMiscReverseTypeOrder, menuMiscSendToWordProcessor, menuMiscSendToTextEditor, menuMiscOutputTagged, menuMiscAppendTagged, menuMiscConvertEncodingTagged, menuMiscTranslateTagged, menuMiscExtractTagged, menuMiscMailAttachTagged, menuMiscZipTagged, menuMiscZipTaggedThenDelete, menuMiscZipList, menuMiscUnarchiveTagged, menuMiscUnarchiveTaggedWithoutSubfolders, menuMiscUnarchiveTaggedToSameName, menuMiscUnarchivePassword, menuMiscCommandPrompt, menuMiscExplorerDir, menuMiscOpenInDbDo, menuMiscWebDownload, menuMiscEvaluate, menuMiscConvertUnits, menuMiscStartTimer, menuMiscStopTimer, menuMiscChatWithAI, menuMiscChatAboutFile, menuMiscPlayList, menuMiscPlayFolder, menuMiscRecordPlayback, menuMiscIterateProcesses, menuMiscInquireDifferences, menuMiscNetworkConnections, menuMiscVolumeFormat, menuMiscWindowsControlPanel, menuFilePrintTagged});
+menuMisc.DropDownItems.AddRange(new ToolStripItem[] {menuMiscConfigurationOptions, menuMiscEnvironmentVariables, menuMiscRecycleToggle, menuMiscOpenRecycleBin, menuMiscDateOrder, menuMiscReverseDateOrder, menuMiscAlphaOrder, menuMiscReverseAlphaOrder, menuMiscSizeOrder, menuMiscReverseSizeOrder, menuMiscTypeOrder, menuMiscReverseTypeOrder, menuMiscSendToWordProcessor, menuMiscSendToTextEditor, menuMiscOutputTagged, menuMiscAppendTagged, menuMiscConvertEncodingTagged, menuMiscTranslateTagged, menuMiscExtractTagged, menuMiscMailAttachTagged, menuMiscZipTagged, menuMiscZipTaggedThenDelete, menuMiscZipList, menuMiscUnarchiveTagged, menuMiscUnarchiveTaggedWithoutSubfolders, menuMiscUnarchiveTaggedToSameName, menuMiscUnarchivePassword, menuMiscCommandPrompt, menuMiscExplorerDir, menuMiscOpenInDbDo, menuMiscWebDownload, menuMiscEvaluate, menuMiscConvertUnits, menuMiscStartTimer, menuMiscStopTimer, menuMiscChatWithAI, menuMiscChatAboutFile, menuMiscPlayFolder, menuMiscRecordPlayback, menuMiscIterateProcesses, menuMiscInquireDifferences, menuMiscNetworkConnections, menuMiscVolumeFormat, menuMiscWindowsControlPanel, menuFilePrintTagged});
 // Say Unarchive Test is made with the Misc commands, beside its Unarchive family, and shown on the Say menu.
 menuQuery.DropDownItems.Add(menuMiscUnarchiveTest);
 
@@ -7971,7 +7975,7 @@ App.say(sTitle);
 if (Homer.Media.mpvProgram().Length == 0) {
 Homer.LbcAsk.show("mpv was not found, so there is nothing to play with.\r\n\r\n"
 + "Run installMpv.cmd in the FileDir folder, or install FileDir again and mark the mpv box. "
-+ "Play List still writes a play list without it.\r\n\r\n"
++ "Export Type (Control+Shift+X), with m3u, still writes a play list without it.\r\n\r\n"
 + "If mpv IS installed, this is where FileDir looked. Send these lines and the search can be widened:\r\n\r\n"
 + Homer.Media.searchLog(), sTitle);
 return;
@@ -9328,7 +9332,7 @@ declareKey("menuNavigateKeywords", menuNavigateKeywords, Keys.Control | Keys.K);
 declareKey("menuQueryListTagged", menuQueryListTagged, Keys.Alt | Keys.Shift | Keys.L);
 declareKey("menuQueryListCurrent", menuQueryListCurrent, Keys.Control | Keys.L);
 declareKey("menuQueryListCurrentTagged", menuQueryListCurrentTagged);
-declareKey("menuMiscPlayList", menuMiscPlayList);
+// declareKey("menuMiscPlayList", menuMiscPlayList);  // retired 29 November 2026: on no menu
 declareKey("menuMiscRecordPlayback", menuMiscRecordPlayback, Keys.Control | Keys.Shift | Keys.P);
 declareKey("menuMiscPlayFolder", menuMiscPlayFolder, Keys.Control | Keys.P);
 declareKey("menuQueryListFiles", menuQueryListFiles);

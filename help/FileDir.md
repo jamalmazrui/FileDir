@@ -598,7 +598,7 @@ In the dialog that prompts for the announcement interval, another field is the s
 
 When the stop time is reached, FileDir plays some chimes and ends the timer. Such an alarm may be used either with or without intervening announcements of time intervals. A timer runs independently of other FileDir operations, so you can continue working in FileDir while using this capability.
 
-Use the Play List command, in the Misc menu, to create a .m3u file with references of marked items to play sequentially. Types may include .mp3, .wav, or .cda (the extension of a track on a standard audio CD). FileDir prompts for the name of the play list to create, defaulting to PlayList.m3u in the current directory. Focus is then placed on that file (if in the same directory), so you can simply press Enter to execute the play list. Note that if you want to play tracks on an audio CD, however, you need to save the play list in another directory that permits the creation of new files.
+To make a .m3u play list of the marked items, press Control+Shift+X, Export Type, and choose m3u. Types may include .mp3, .wav, or .cda (the extension of a track on a standard audio CD). FileDir prompts for the name of the play list to create, defaulting to PlayList.m3u in the current directory. Focus is then placed on that file (if in the same directory), so you can simply press Enter to play it. Note that if you want to play tracks on an audio CD, however, you need to save the play list in another directory that permits the creation of new files.
 
 Use the Environment Variables command, Control+E, to review or change such settings of Windows. Choose those of the current process, user, or system as a whole. Jump quickly to a particular variable based on its initial letter, e.g., Alt+P for the PATH setting that determines where Windows searches for an executable file that is not found in the current directory. Changes to process settings affect the current session of FileDir, but not the next time it is run. User settings take effect when you log in again. System settings take affect when you restart the computer.
 
@@ -822,14 +822,11 @@ button again, now named Stop capture, or Alt+Shift+R, to stop recording while
 the playing goes on. DbDo has the
 same two keys.
 
-Play List has no key now; find it in the Misc menu or with Alt+F10. To save a play
-list from the keyboard, press Control+Shift+X, Export Type, and choose the play
-list. Play List writes a .m3u play list of the marked files and plays it in mpv's own window, which comes
-to the front with mpv's own keys: space to pause, arrows to seek, angle brackets
-for the previous and next item, q to stop, and Control+V to add the address on
-the clipboard. Use it to keep a list, or to start something and walk away. Until
-21 November 2026 Play List was Control+Shift+L, and the Homer Player had a key of
-its own, Control+Shift+H; Play Media now does that job.
+To save a play list, press Control+Shift+X, Export Type, and choose m3u. Play
+Media plays the marked files, and Export Type writes them as a list, so the old
+Play List command, which did both, is retired. Until 21 November 2026 Play List
+was Control+Shift+L, and the Homer Player had a key of its own, Control+Shift+H;
+Play Media now does that job.
 
 In the Homer Player:
 

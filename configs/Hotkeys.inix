@@ -60,7 +60,6 @@ Read Lean Marked=Alt+Shift+L, Read the items' names in the marked items, from th
 Read Lean from Current=Control+L, Read the items' names from the current item on
 Read Lean Marked from Current=, Read the items' names in the marked items, from the current one on
 Say List Files=, Say the files in view, not the folders
-Play List=, Write a play list of the marked files, and play it in mpv's own window
 Play Media=Control+P, Play the marked files, a play list or linked document, the clipboard, or the folder in the Homer Player
 Record Playback=Control+Shift+P, Play as Play Media does, and record what plays to Music, Homer Player
 Move to Folder=Control+Shift+M, Move current or marked items to another folder

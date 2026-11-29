@@ -2,6 +2,11 @@
 
 
 
+## 29 November 2026, afternoon -- Play List retired
+
+- **Play List is retired.** It wrote a play list of the marked files and played it in mpv's own window. Play Media (Control+P) plays the marked files in the Homer Player, and Export Type (Control+Shift+X), with m3u, writes the play list, so one command no longer does the work of two.
+- **The Edit menu lists ReadWrite once.** It was added to the menu twice.
+
 ## 26 November 2026, before midnight -- Pick lists remember, everywhere
 
 - **Every pick list starts on your last choice, else the first item**, through the kit, and the memory now lasts after a restart for lists that had only remembered within one session.
