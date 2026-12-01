@@ -2,6 +2,10 @@
 
 
 
+## 1 December 2026 -- Office 97 formats read, not offered
+
+- **Export Type leaves out doc, ppt and xls.** The Office 97 formats are retired as targets across Homer Suite, so pressing d in Export Type's list reaches docx. FileDir still opens and converts such files.
+
 ## 30 November 2026, night -- Say Percent on Shift+5
 
 - **Shift+5 is Say Percent.** It says how far through the list the current item is, and how many there are: "12% of 74 items". It was Say Position's second key; now each command has one job, as in DbDo, where Shift+5 says the same of records. Say Position keeps Alt+Delete and the item's number. Both apps run the kit's one piece of code for it, so the two always say it the same way.

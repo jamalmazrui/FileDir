@@ -736,7 +736,8 @@ overwritten.
 Press **Control+Shift+X** for Export Type, X for Export, the key DbDo and EdSharp use for export too. FileDir looks at what the file is, offers a
 short list of what it can become, and converts the marked files, or the current
 one, keeping each root name. The result lands beside the original and nothing is
-ever overwritten.
+ever overwritten. The old Office 97 formats -- doc, ppt and xls -- are read but never offered as
+targets, so pressing d in the list reaches docx.
 
 This was Output to Text, which only ever wrote a .txt file, and then Output Type on Shift+O. Text is still one of
 the choices; the rest were not available before.
