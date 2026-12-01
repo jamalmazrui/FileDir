@@ -1780,9 +1780,10 @@ menuQueryYieldInOperatingSystem = menu_Helper("Say Yield in Operating System", "
 menuQueryStatus = menu_Helper("Say Timer", "Shift+Z", menuQueryStatus_Click);
 menuQueryCharacterEncoding = menu_Helper("Say Character Encoding", "Shift+2 or @", MenuQueryCharacterEncoding_Click);
 menuQueryPercentThrough = menu_Helper("Say Position", "Alt+Delete", menuQueryPercentThrough_Click);
-// SAY PERCENT (30 November 2026, Jamal): Shift+5, the key with the percent sign, says only how far through the list the
-// current item is and how many there are, "12% of 74 items", by the kit's shared SuiteCommands.sayPercent, as DbDo
-// does. Shift+5 had been Say Position's second key; each now has one job, and Say Position keeps Alt+Delete.
+// SAY PERCENT (30 November 2026, Jamal): Shift+5, the key with the percent sign, by the kit's shared
+// SuiteCommands.sayPercent, as DbDo does. Since kit 1.356.0 (1 December 2026, Jamal's pattern) it says "9 of 74",
+// then "12%", and Say Position on Alt+Delete says the same through SuiteCommands.sayPosition, so a position has one
+// wording across the suite; Alt+Delete stays as the suite's position key, as in EdSharp and JAWS.
 menuQuerySayPercent = menu_Helper("Say Percent", "Shift+5", menuQuerySayPercent_Click);
 // SHIFT+LETTER ONLY SAYS OR MOVES (16 November 2026, Jamal's phase). The Shift letters that actions gave up take
 // the same say commands as in DbDo, where FileDir has the same information: Say Filter (Shift+F), Say Marked
@@ -6011,7 +6012,7 @@ return;
 Homer.KeyMap.answer("Character Encoding", "encoding: " + Homer.Util.getFileEncodingName(sFile).ToUpper());
 } // menuQueryCharacterEncoding method
 
-// menuQuerySayPercent_Click: Shift+5. The proportion and the count; Say Position (Alt+Delete) has the item's number.
+// menuQuerySayPercent_Click: Shift+5. "9 of 74", then "12%", through the kit.
 void menuQuerySayPercent_Click(object sender, EventArgs e) {
 FolderWindow mdiChild = App.frame.getActiveChild();
 if (mdiChild == null) return;
@@ -6023,15 +6024,9 @@ void menuQueryPercentThrough_Click(object sender, EventArgs e) {
 FolderWindow mdiChild = App.frame.getActiveChild();
 if (mdiChild == null) return;
 
+// ONE POSITION, ONE WORDING (kit 1.356.0): the same answer as Say Percent, from the kit.
 int iCount = mdiChild.bs.Count;
-if (iCount == 0) App.say("No items.");
-else {
-int i = mdiChild.bs.Position;
-i++;
-double f = 100.0 * i / iCount;
-f = Math.Round(f, 1);
-App.say(String.Format("{0} of {1}, {2} percent through", i, iCount, f));
-}
+Homer.SuiteCommands.sayPosition(iCount == 0 ? 0 : mdiChild.bs.Position + 1, iCount, "item", "items");
 } // menuQueryPercentThrough_Click method
 
 // SAY FILTER AND ORDER (17 November 2026): the filter, then the order, each named, as DbDo's Shift+8 says them.

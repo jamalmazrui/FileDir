@@ -5,8 +5,8 @@
 ; and checks what Windows shows. It only says things and opens and closes the Alternate Menu, so it changes nothing.
 ; Play it by hand with: scripts\runMacro scripts\tests\sayBasics.inix
 
-; Say Position says how far down the list you are, or "No items" in an empty folder, so either passes (17 November 2026).
-; Say Percent (Shift+5) says "12 percent of 74 items", or "0 items" in an empty folder (30 November 2026).
+; Say Position and Say Percent both say "9 of 74", then "12%", a percent sign heard as "percent", or "0 items"
+; in an empty folder, so either passes (kit 1.356.0, 1 December 2026).
 
 FileTask = macroScript
 App = FileDir
@@ -16,9 +16,9 @@ Name = The Say family speaks, and the Key Describer describes
 Say Filter and Order
 Expect speech filter
 Say Position
-Expect speech percent | no items
+Expect speech percent | items
 Say Percent
-Expect speech percent of items | items
+Expect speech percent | items
 Alternate Menu
 Expect window Alternate Menu
 Press Escape

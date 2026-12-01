@@ -2,6 +2,10 @@
 
 
 
+## 1 December 2026, evening -- Say Percent says the number, then the percent
+
+- **Shift+5 says "6 of 20", then "30%".** Pressed twice, it spells "6 of 20, 30%" exactly, with the percent to one decimal place. Say Position (Alt+Delete) now says the same, from the same kit code as DbDo, so a position sounds the same in both programs.
+
 ## 1 December 2026 -- Office 97 formats read, not offered
 
 - **Export Type leaves out doc, ppt and xls.** The Office 97 formats are retired as targets across Homer Suite, so pressing d in Export Type's list reaches docx. FileDir still opens and converts such files.
