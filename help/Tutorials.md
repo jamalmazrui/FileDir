@@ -2112,8 +2112,8 @@ FileDir is one of the Homer Tools, free programs for working by ear: EdSharp for
    key you will press most.
 4. Press **Shift+S** for its size, **Shift+D** for its date, **Shift+T** for its
    type, and **Alt+P** for the full path.
-5. Press **Shift+5** to hear how far down the list you are: item so many of so
-   many.
+5. Press **Shift+5** to hear how far down the list you are, as a percent of how
+   many there are; Alt+Delete adds the item's number.
 6. Press **Enter** on a folder. A new window opens on it, and the first window
    is still there behind it.
 7. Press **Backspace** to open the folder above. Notice that this opened another

@@ -2,6 +2,10 @@
 
 
 
+## 30 November 2026, night -- Say Percent on Shift+5
+
+- **Shift+5 is Say Percent.** It says how far through the list the current item is, and how many there are: "12% of 74 items". It was Say Position's second key; now each command has one job, as in DbDo, where Shift+5 says the same of records. Say Position keeps Alt+Delete and the item's number. Both apps run the kit's one piece of code for it, so the two always say it the same way.
+
 ## 29 November 2026, afternoon -- Play List retired
 
 - **Play List is retired.** It wrote a play list of the marked files and played it in mpv's own window. Play Media (Control+P) plays the marked files in the Homer Player, and Export Type (Control+Shift+X), with m3u, writes the play list, so one command no longer does the work of two.

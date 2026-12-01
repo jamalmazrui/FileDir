@@ -1473,6 +1473,7 @@ public HomerToolStripMenuItem menuQueryYieldWithRegex;
 public HomerToolStripMenuItem menuQueryStatus;
 public HomerToolStripMenuItem menuQueryCharacterEncoding;
 public HomerToolStripMenuItem menuQueryPercentThrough;
+public HomerToolStripMenuItem menuQuerySayPercent;
 public HomerToolStripMenuItem menuQueryFilter;
 public HomerToolStripMenuItem menuQuerySayFilter;
 public HomerToolStripMenuItem menuQuerySayMarked;
@@ -1778,7 +1779,11 @@ menuQueryYieldInOperatingSystem = menu_Helper("Say Yield in Operating System", "
 // Alt+Shift+Z, says the timer, and Alt+Z is free.
 menuQueryStatus = menu_Helper("Say Timer", "Shift+Z", menuQueryStatus_Click);
 menuQueryCharacterEncoding = menu_Helper("Say Character Encoding", "Shift+2 or @", MenuQueryCharacterEncoding_Click);
-menuQueryPercentThrough = menu_Helper("Say Position", "Alt+Delete or Shift+5", menuQueryPercentThrough_Click);
+menuQueryPercentThrough = menu_Helper("Say Position", "Alt+Delete", menuQueryPercentThrough_Click);
+// SAY PERCENT (30 November 2026, Jamal): Shift+5, the key with the percent sign, says only how far through the list the
+// current item is and how many there are, "12% of 74 items", by the kit's shared SuiteCommands.sayPercent, as DbDo
+// does. Shift+5 had been Say Position's second key; each now has one job, and Say Position keeps Alt+Delete.
+menuQuerySayPercent = menu_Helper("Say Percent", "Shift+5", menuQuerySayPercent_Click);
 // SHIFT+LETTER ONLY SAYS OR MOVES (16 November 2026, Jamal's phase). The Shift letters that actions gave up take
 // the same say commands as in DbDo, where FileDir has the same information: Say Filter (Shift+F), Say Marked
 // (Shift+M) and Say Order (Shift+O). Say Filter and Order (Shift+8) still says both.
@@ -6006,6 +6011,14 @@ return;
 Homer.KeyMap.answer("Character Encoding", "encoding: " + Homer.Util.getFileEncodingName(sFile).ToUpper());
 } // menuQueryCharacterEncoding method
 
+// menuQuerySayPercent_Click: Shift+5. The proportion and the count; Say Position (Alt+Delete) has the item's number.
+void menuQuerySayPercent_Click(object sender, EventArgs e) {
+FolderWindow mdiChild = App.frame.getActiveChild();
+if (mdiChild == null) return;
+int iCount = mdiChild.bs.Count;
+Homer.SuiteCommands.sayPercent(iCount == 0 ? 0 : mdiChild.bs.Position + 1, iCount, "item", "items");
+} // menuQuerySayPercent_Click method
+
 void menuQueryPercentThrough_Click(object sender, EventArgs e) {
 FolderWindow mdiChild = App.frame.getActiveChild();
 if (mdiChild == null) return;
@@ -9396,7 +9409,8 @@ declareKey("menuQueryYieldOnDrive", menuQueryYieldOnDrive, Keys.Shift | Keys.Y);
 declareKey("menuQueryYieldWithRegex", menuQueryYieldWithRegex, Keys.Control | Keys.Shift | Keys.Y);
 declareKey("menuMiscZipTagged", menuMiscZipTagged, Keys.Control | Keys.Z);
 declareKey("menuQueryStatus", menuQueryStatus, Keys.Shift | Keys.Z);
-declareKey("menuQueryPercentThrough", menuQueryPercentThrough, Keys.Alt | Keys.Delete, Keys.Shift | Keys.D5);
+declareKey("menuQueryPercentThrough", menuQueryPercentThrough, Keys.Alt | Keys.Delete);
+declareKey("menuQuerySayPercent", menuQuerySayPercent, Keys.Shift | Keys.D5);
 declareKey("menuQueryCharacterEncoding", menuQueryCharacterEncoding, Keys.Shift | Keys.D2);
 declareKey("menuMiscConvertUnits", menuMiscConvertUnits, Keys.Control | Keys.D3);
 declareKey("menuQuerySayFilter", menuQuerySayFilter, Keys.Shift | Keys.F);
