@@ -1605,7 +1605,8 @@ menuFileGoToQuickFolder = menu_Helper("Go to Quick Folder", "`", menuFileGoToQui
 menuFileQuickShortcut = menu_Helper("Quick Shortcut ...", "Control+Shift+Q", menuFileQuickShortcut_Click);
 menuFileQuickURL = menu_Helper("Quick url ...", "Alt+Shift+Q", menuFileQuickURL_Click);
 menuFileFind = menu_Helper("File Find ...", "Alt+Shift+F", menuFileFind_Click);
-menuFileProperties = menu_Helper("Properties ...", "Alt+Enter", menuFileProperties_Click);
+// NO DOTS (3 December 2026): Properties only shows a window, so by Microsoft's rule it takes no ellipsis.
+menuFileProperties = menu_Helper("Properties", "Alt+Enter", menuFileProperties_Click);
 menuFileOpenItem = menu_Helper("Open Item", "Enter", MenuFileOpenItem_Click);
 menuFileGoToItem = menu_Helper("Go to Item", "Shift+Enter", MenuFileGoToItem_Click);
 // NO KEY, ON THE MISC MENU (9 November 2026): Control+P plays media in every Homer app.
@@ -1638,8 +1639,8 @@ menuEditTagToBottom = menu_Helper("Mark to Last", "Control+Shift+End or Shift+En
 menuEditUntagToBottom = menu_Helper("Unmark to Last", "Alt+Control+Shift+End or Alt+Shift+End", MenuEditUntagToBottom_Click);
 menuEditTagToTop = menu_Helper("Mark to First", "Control+Shift+Home or Shift+Home", MenuEditTagToTop_Click);
 menuEditUntagToTop = menu_Helper("Unmark to First", "Alt+Control+Shift+Home or Alt+Shift+Home", MenuEditUntagToTop_Click);
-menuEditTag = menu_Helper("Mark", "SemiColon", MenuEditTag_Click);
-menuEditUntag = menu_Helper("Unmark", "/ or Alt+Shift+NumPad5", MenuEditUntag_Click);
+menuEditTag = menu_Helper("Mark Item", "SemiColon", MenuEditTag_Click);
+menuEditUntag = menu_Helper("Unmark Item", "/ or Alt+Shift+NumPad5", MenuEditUntag_Click);
 menuEditToggleTag = menu_Helper("Toggle Mark", "Space or Control+Space", MenuEditToggleTag_Click);
 menuEditTagAll = menu_Helper("Mark &All", "Control+A", MenuEditTagAll_Click);
 menuEditUntagAll = menu_Helper("Unmark All", "Control+Shift+A", MenuEditUntagAll_Click);
@@ -1689,12 +1690,12 @@ menuEditPasteFromClipboard = menu_Helper("Paste", "Control+V", menuEditPasteFrom
 menuEditPasteCopy = menu_Helper("Paste Copy", "", menuEditPasteCopy_Click);
 menuEditPasteMove = menu_Helper("Paste Move", "Control+Shift+V", menuEditPasteMove_Click);
 menuEditStampTagged = menu_Helper("Stamp with Date and Time ...", "", menuEditStampTagged_Click);
-menuEditHideTagged = menu_Helper("Hide", "", menuEditHideTagged_Click);
-menuEditShowTagged = menu_Helper("Show", "", menuEditShowTagged_Click);
-menuEditReadOnlyTagged = menu_Helper("ReadOnly", "]", menuEditReadOnlyTagged_Click);
-menuEditReadWriteTagged = menu_Helper("ReadWrite", "[", menuEditReadWriteTagged_Click);
-menuEditSystemTagged = menu_Helper("System", "", menuEditSystemTagged_Click);
-menuEditGeneralTagged = menu_Helper("General", "", menuEditGeneralTagged_Click);
+menuEditHideTagged = menu_Helper("Hide Items", "", menuEditHideTagged_Click);
+menuEditShowTagged = menu_Helper("Show Items", "", menuEditShowTagged_Click);
+menuEditReadOnlyTagged = menu_Helper("Make Read Only", "]", menuEditReadOnlyTagged_Click);
+menuEditReadWriteTagged = menu_Helper("Make Writable", "[", menuEditReadWriteTagged_Click);
+menuEditSystemTagged = menu_Helper("Make System", "", menuEditSystemTagged_Click);
+menuEditGeneralTagged = menu_Helper("Make Ordinary", "", menuEditGeneralTagged_Click);
 // RETIRED INTO COPY (22 November 2026, Jamal's ruling: no two commands copy the same paths). Control+C puts the current or
 // marked items on the clipboard both as files and as their full paths in text, so Path to Clipboard only repeated it
 // for the current item. Off the menu, as Homer Player is; Alt+Shift+P is free, and "Path to Clipboard" in an old key
@@ -1708,14 +1709,16 @@ menuEditAppendClipboard = menu_Helper("Append Clipboard ...", "Control+Shift+Apo
 menuEdit.DropDownItems.AddRange(new ToolStripItem[] {menuEditTagAndNext, menuEditUntagAndNext, menuEditTagAndPrevious, menuEditUntagAndPrevious, menuEditTagToBottom, menuEditUntagToBottom, menuEditTagToTop, menuEditUntagToTop, menuEditTag, menuEditUntag, menuEditToggleTag, menuEditTagAll, menuEditUntagAll, menuEditTagAllFiles, menuEditTagDuplicateFiles, menuEditTagSimilarFiles, menuEditReorderNames, menuEditFindDuplicates, menuEditTagWithRegularExpression, menuEditUntagAllButCurrent, menuEditStartTagOrUntag, menuEditCompleteTag, menuEditCompleteUntag, menuEditInvertTagged, menuEditSaveTags, menuEditRestoreTags, menuEditCopyToClipboardTagged, menuEditCopyAppendToClipboardTagged, menuEditCutToClipboardTagged, menuEditCopyNameTagged, menuEditPathList, menuEditCopyTagged, menuEditMoveTagged, menuEditDeleteTagged, menuEditDeleteAndRecycleTagged, menuEditDeleteTaggedWithoutRecycle, menuEditDeleteFileNow, menuEditDeleteFileNowWithoutRecycle, menuEditRename, menuEditRenameWithWildcards, menuEditRenameWithRegex, menuEditRenameToTitle, menuEditPasteFromClipboard, menuEditPasteCopy, menuEditPasteMove, menuEditStampTagged, menuEditHideTagged, menuEditShowTagged, menuEditReadOnlyTagged, menuEditReadWriteTagged, menuEditSystemTagged, menuEditGeneralTagged, menuEditShortPathToClipboard, menuEditFullFolderToClipboard, menuEditClearClipboard, menuEditExportClipboardToFile, menuEditAppendClipboard});
 
 menuNavigate = menu_Helper("&Navigate");
-menuNavigateJump = menu_Helper("&Jump ...", "Control+J", menuNavigateJump_Click);
+// FORWARD JUMP AND FORWARD KEYWORDS (3 December 2026), as in DbDo: a command's name has two words at least, and the
+// pairs read Forward and Reverse. The old names still find them in the Alternate Menu (declareKeys).
+menuNavigateJump = menu_Helper("Forward &Jump ...", "Control+J", menuNavigateJump_Click);
 // REVERSE JUMP (21 November 2026, key groups), as in DbDo and as Reverse Keywords beside it.
 menuNavigateReverseJump = menu_Helper("Reverse Jump ...", "Control+Shift+J", menuNavigateReverseJump_Click);
 // RETIRED (25 November 2026, Jamal: "retire Alt+G and Alt+J for repeating a go-to or jump. Instead, use the F3 and
 // Shift+F3 mechanism."): Search Next (F3) repeats the last Jump or Keywords and calls these two to do it, so they stay
 // made, with no key and on no menu; Alt+J and Alt+K are free, as in DbDo.
 menuNavigateJumpAgain = menu_Helper("Jump Again", "", menuNavigateJumpAgain_Click);
-menuNavigateKeywords = menu_Helper("&Keywords ...", "Control+K", menuNavigateKeywords_Click);
+menuNavigateKeywords = menu_Helper("Forward &Keywords ...", "Control+K", menuNavigateKeywords_Click);
 menuNavigateKeywordsAgain = menu_Helper("Keywords Again", "", menuNavigateKeywordsAgain_Click);
 menuNavigateKeywordsBack = menu_Helper("Reverse Keywords", "Control+Shift+K", menuNavigateKeywordsBack_Click);
 menuNavigateSearchAgain = menu_Helper("Search Next", "F3", menuNavigateSearchAgain_Click);
@@ -1829,15 +1832,15 @@ menuMiscBurnTagged = menu_Helper("Burn to CD", "", menuMiscBurnTagged_Click);
 // unbound and off the menu.
 // MAIL STAYS ON CONTROL+M (24 November 2026, Jamal): Control+M is Mail in every Homer app -- EdSharp, FileDir and DbDo's
 // Mail Record -- and Semicolon and Slash are the marking keys.
-menuMiscMailAttachTagged = menu_Helper("Mail", "Control+M", menuMiscMailAttachTagged_Click);
+menuMiscMailAttachTagged = menu_Helper("Mail File", "Control+M", menuMiscMailAttachTagged_Click);
 // BATCH MAIL IS GONE (17 November 2026): it sent through SMTP with a stored user name and password, which Gmail,
 // Outlook.com and most mail services no longer accept, and mail sent one by one to a list now reads as spam.
 menuMiscBatchMail = null;
-menuMiscZipTagged = menu_Helper("Zip ...", "Control+Z", menuMiscZipTagged_Click);
+menuMiscZipTagged = menu_Helper("Zip Files ...", "Control+Z", menuMiscZipTagged_Click);
 menuMiscZipTaggedThenDelete = menu_Helper("Zip then Delete ...", "Control+Shift+Z or Control+Shift+Delete", menuMiscZipTaggedThenDelete_Click);
 // NO KEY (21 November 2026): Read Lean Marked took Alt+Shift+L. A zip made from a list file is rarely wanted.
 menuMiscZipList = menu_Helper("Zip List ...", "", menuMiscZipList_Click);
-menuMiscUnarchiveTagged = menu_Helper("Unarchive", "Control+U", menuMiscUnarchiveTagged_Click);
+menuMiscUnarchiveTagged = menu_Helper("Unarchive Files", "Control+U", menuMiscUnarchiveTagged_Click);
 menuMiscUnarchiveTaggedWithoutSubfolders = menu_Helper("Unarchive without Subfolders", "Alt+U", menuMiscUnarchiveTaggedWithoutSubfolders_Click);
 menuMiscUnarchiveTaggedToSameName = menu_Helper("Unarchive to Same Name", "Control+Shift+U", menuMiscUnarchiveTaggedToSameName_Click);
 // SAY UNARCHIVE TEST ON SHIFT+U (17 November 2026, Jamal's ask for a useful Shift+letter): it changes nothing and
@@ -1896,7 +1899,7 @@ menuQuery.DropDownItems.Add(menuMiscUnarchiveTest);
 // opens maximized; they also held four F11 keys, the version family. Burning a CD is rare work now. They stay made, with
 // no key and on no menu, so the code is there for a rollback; a command on no menu is not in the Alternate Menu either.
 menuWindowArrangeIcons = menu_Helper("Arrange Icons", "", menuWindowArrangeIcons_Click);
-menuWindowCascade = menu_Helper("Cascade", "", menuWindowCascade_Click);
+menuWindowCascade = menu_Helper("Cascade Windows", "", menuWindowCascade_Click);
 menuWindowTileHorizontal = menu_Helper("Tile Horizontal", "", menuWindowTileHorizontal_Click);
 menuWindowTileVertical = menu_Helper("Tile Vertical", "", menuWindowTileVertical_Click);
 menuWindowDriveA = menu_Helper("Drive A", "Alt+1", menuWindowDrive_Click);
@@ -1943,6 +1946,9 @@ menuHelp.DropDownItems.AddRange(new ToolStripItem[] {menuHelpAbout, menuHelpDocu
 
 menuMain.Items.AddRange(new ToolStripItem[] {menuFile, menuEdit, menuQuery, menuNavigate, menuMisc, menuHelp});
 menuMain.Dock = DockStyle.Top;
+// A description still pending when the menu closes is not spoken, and the next time the menu opens its first item is
+// described again (3 December 2026).
+menuMain.MenuDeactivate += delegate(object oSender, EventArgs evArgs) { Homer.MenuSpeech.cancel(); LastDescription = ""; };
 // No MdiWindowListItem: with no Window menu, F4 (Current Windows) lists the open windows.
 
 StatusStrip statusBar = new StatusStrip();
@@ -2045,10 +2051,10 @@ HomerToolStripMenuItem menu_Helper(string sText, string sKeys, EventHandler eh) 
 HomerToolStripMenuItem menuItem = new HomerToolStripMenuItem(sText, null, eh);
 // A command with no key -- the timer commands since 26 September 2026 -- is
 // named by its caption alone, which the menu already speaks.
-if (!String.IsNullOrEmpty(sKeys)) {
-menuItem.AccessibleName = (sText + "   " + sKeys).Replace("&", "");
-menuItem.ShortcutKeyDisplayString = sKeys;
-}
+// NO ACCESSIBLE NAME (3 December 2026), as in DbDo since November: a name set to the caption and key hid the access
+// letter from the screen reader, which then said each item's first letter instead. The reader takes the key from
+// ShortcutKeyDisplayString and the letter from the caption.
+if (!String.IsNullOrEmpty(sKeys)) menuItem.ShortcutKeyDisplayString = sKeys;
 
 // THE STATUS LINE FOR THE SELECTED ITEM (19 October 2026). Every item's Paint
 // handler used to scan every item of every menu on each repaint, so opening a
@@ -2061,6 +2067,9 @@ string sDescription = aSummary[2];
 if (sDescription != App.frame.LastDescription) {
 App.frame.statusLabel.Text = sDescription;
 App.frame.LastDescription = sDescription;
+// HEARD AS WELL AS SHOWN (3 December 2026): the kit's MenuSpeech says the description after a pause on the item,
+// queued behind the screen reader's own words for it, as DbDo does.
+Homer.MenuSpeech.focused(sDescription);
 }
 };
 
@@ -9210,7 +9219,23 @@ bKeysDeclared = true;
 Homer.KeyMap.addFormerName("Append File Contents", "Append to Clipboard");
 Homer.KeyMap.addFormerName("Say Unarchive Test", "Unarchive Test");
 Homer.KeyMap.addFormerName("Export Type", "Output Type");
-Homer.KeyMap.addFormerName("Mail", "Mail Body");
+Homer.KeyMap.addFormerName("Mail File", "Mail Body");
+// TWO WORDS AT LEAST (3 December 2026): a command's name says what it does, as Homer's menu rules ask; each old name
+// still finds its command in the Alternate Menu.
+Homer.KeyMap.addFormerName("Mark Item", "Mark");
+Homer.KeyMap.addFormerName("Unmark Item", "Unmark");
+Homer.KeyMap.addFormerName("Hide Items", "Hide");
+Homer.KeyMap.addFormerName("Show Items", "Show");
+Homer.KeyMap.addFormerName("Make Read Only", "ReadOnly");
+Homer.KeyMap.addFormerName("Make Writable", "ReadWrite");
+Homer.KeyMap.addFormerName("Make System", "System");
+Homer.KeyMap.addFormerName("Make Ordinary", "General");
+Homer.KeyMap.addFormerName("Mail File", "Mail");
+Homer.KeyMap.addFormerName("Zip Files", "Zip");
+Homer.KeyMap.addFormerName("Unarchive Files", "Unarchive");
+Homer.KeyMap.addFormerName("Cascade Windows", "Cascade");
+Homer.KeyMap.addFormerName("Forward Jump", "Jump");
+Homer.KeyMap.addFormerName("Forward Keywords", "Keywords");
 Homer.KeyMap.addFormerName("First Marked", "Beginning Marked");
 Homer.KeyMap.addFormerName("Last Marked", "End Marked");
 Homer.KeyMap.addFormerName("Mark to First", "Mark to Top");
@@ -9222,7 +9247,7 @@ Homer.KeyMap.addFormerName("Filter Items", "Set Filter");
 Homer.KeyMap.addFormerName("New Copy", "New Item Copy");
 Homer.KeyMap.addFormerName("Play Media", "Homer Player");
 Homer.KeyMap.addFormerName("Copy", "Path to Clipboard");
-Homer.KeyMap.addFormerName("Mail", "Mail Attachment");
+Homer.KeyMap.addFormerName("Mail File", "Mail Attachment");
 Homer.KeyMap.addFormerName("Say Character Encoding", "Character Encoding");
 Homer.KeyMap.addFormerName("Read Lean", "List");
 Homer.KeyMap.addFormerName("Read Lean", "Say List");
@@ -10055,6 +10080,9 @@ this.Click += eh;
 // THE COMMAND'S NAME WHILE IT RUNS (17 November 2026), for a question it asks, such as Marked or Current, whose title
 // then confirms the command. A key sets it through the kit's KeyMap; a menu click sets it here.
 protected override void OnClick(EventArgs e) {
+// CHOSEN, NOT DESCRIBED (3 December 2026): a menu description still waiting to be spoken is dropped before the
+// command runs, so it never talks over the command or the dialog it opens.
+Homer.MenuSpeech.cancel();
 string sWas = Homer.KeyMap.sRunningName;
 if (string.IsNullOrEmpty(sWas)) Homer.KeyMap.sRunningName = this.Name;
 try { base.OnClick(e); }

@@ -137,7 +137,7 @@ Note=Confirm the wording with a live run: buildTutorials -live.
 
 Say=Now Control plus Z only says what it would do.
 Key=Control+Z
-Hear=Control plus Z, Zip, add current or marked files to zip archive
+Hear=Control plus Z, Zip Files, add current or marked files to zip archive
 Note=Confirm the wording with a live run: buildTutorials -live.
 
 [step]

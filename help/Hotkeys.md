@@ -1,6 +1,6 @@
 ﻿# FileDir Hotkeys
 
-**Version 5.0.272**  
+**Version 5.0.273**  
 Copyright 2006-2026 by Jamal Mazrui  
 MIT License
 
@@ -64,8 +64,9 @@ Commands in alphabetical order.
 - **Find Duplicates in Tree**, Alt+Shift+J -- Find duplicate files in this folder and below
 - **First Marked**, Control+PageUp -- Go to the first marked item
 - **Folder to Clipboard**, no key -- Copy folder or archive being viewed to clipboard
+- **Forward Jump**, Control+J -- Go to the next item whose name holds the text
+- **Forward Keywords**, Control+K -- Go to the next item with the keywords in its content
 - **Frequently Asked Questions**, no key -- Open the answers to frequently asked questions
-- **General**, no key -- Make the current or marked items ordinary files, not system files
 - **Go Back**, Alt+LeftArrow -- Go to the folder visited before this one
 - **Go Forward**, Alt+RightArrow -- Go forward again after going back
 - **Go to Drive**, Alt+G -- Pick drive to open in same window
@@ -76,7 +77,7 @@ Commands in alphabetical order.
 - **Go to Root Folder**, Shift+Backslash -- Go to the current drive's root folder, in the same window
 - **Go to Special Folder**, Control+Shift+G -- Go to a Windows special folder you pick
 - **Go to Virtual Folder**, Alt+Shift+G -- Open a virtual folder definition in same window
-- **Hide**, no key -- Hide the current or marked items
+- **Hide Items**, no key -- Hide the current or marked items
 - **History of Changes**, Control+Shift+F1 -- Open the history of FileDir's changes, newest first
 - **Hotkey Summary**, no key -- List every command with its key and description
 - **Hotkeys**, no key -- Open the list of every command and key
@@ -84,19 +85,21 @@ Commands in alphabetical order.
 - **Inquire Differences**, Alt+Shift+I -- Make a report that compares the files in two folders
 - **Invert Marked**, Control+I -- Mark the unmarked items in view and unmark the marked ones
 - **Iterate Processes**, Alt+I -- List running processes and activate or terminate
-- **Jump**, Control+J -- Go to the next item whose name holds the text
 - **Key Describer Toggle**, Control+F1 -- Turn key describing on or off: a key says its command instead of running it
-- **Keywords**, Control+K -- Go to the next item with the keywords in its content
 - **Last Marked**, Control+PageDown -- Go to the last marked item
 - **Launch FileDir**, Alt+Control+F -- Start FileDir, or switch to it, from its desktop shortcut
 - **License**, no key -- Open the license
-- **Mail**, Control+M -- Email the current item or the marked ones as attachments, a lone file's text in the body as well
-- **Mark**, SemiColon -- Mark the current item
+- **Mail File**, Control+M -- Email the current item or the marked ones as attachments, a lone file's text in the body as well
+- **Make Ordinary**, no key -- Make the current or marked items ordinary files, not system files
+- **Make Read Only**, RightBracket -- Make the current or marked items read-only
+- **Make System**, no key -- Mark the current or marked items as system files
+- **Make Writable**, LeftBracket -- Make the current or marked items writable
 - **Mark All**, Control+A -- Mark every item in view
 - **Mark All Files**, Alt+Period -- Mark file items but not subfolders
 - **Mark and Next**, Shift+DownArrow or Shift+Period -- Mark the current item and go to the next
 - **Mark and Previous**, Shift+UpArrow -- Mark the current item and go to the previous
 - **Mark Duplicate Files**, Alt+Shift+Period -- Mark files whose content repeats an earlier file
+- **Mark Item**, SemiColon -- Mark the current item
 - **Mark Similar Files**, Alt+Shift+Comma -- Mark files that look like versions of another
 - **Mark to First**, Control+Shift+Home or Shift+Home -- Mark every item from the first to the current one
 - **Mark to Last**, Control+Shift+End or Shift+End -- Mark every item from the current one to the last
@@ -142,8 +145,6 @@ Commands in alphabetical order.
 - **Read Lean Marked**, Alt+Shift+L -- Read the items' names in the marked items, from the first
 - **Read Lean Marked from Current**, no key -- Read the items' names in the marked items, from the current one on
 - **ReadMe**, Alt+Shift+F1 -- Open the quick start
-- **ReadOnly**, RightBracket -- Make the current or marked items read-only
-- **ReadWrite**, LeftBracket -- Make the current or marked items writable
 - **Recent Folders**, Alt+R -- Pick a recent folder or shortcut to open
 - **Record Playback**, Control+Shift+P -- Play as Play Media does, and record what plays to Music, Homer Player
 - **Recycle Bin**, Control+B -- Open Windows Recycle Bin to recover deleted items
@@ -197,27 +198,26 @@ Commands in alphabetical order.
 - **Send to Word Processor**, Control+W -- Send the current file to your word processor
 - **SendTo Menu**, Control+F10 -- Send the current item or the marked ones to a Send To choice you pick
 - **Short Path to Clipboard**, no key -- Copy the current item's short path to the clipboard
-- **Show**, no key -- Show the current or marked items that are hidden
+- **Show Items**, no key -- Show the current or marked items that are hidden
 - **Show Type Extended**, Control+Shift+T -- Show every property of the current item
 - **Size Order**, Alt+S -- Sort items in size order
 - **Stamp with Date and Time**, no key -- Stamp the current or marked items with the date and time
 - **Start Mark or Unmark**, F8 -- Start marking or unmarking a range at the current item
 - **Stop Timer**, Alt+F2 -- Stop the timer and say how long it ran
-- **System**, no key -- Mark the current or marked items as system files
 - **Timer Toggle**, Alt+Shift+Z -- Start a timer, pause it or resume it
 - **Toggle Mark**, Space or Control+Space -- Mark or unmark the current item
 - **Translate File**, Alt+Shift+F7 -- Translate the marked files, or the current one, into another language
 - **Tutorials Transcript**, no key -- Open the text of the tutorials
 - **Type Order**, Alt+T -- Sort items by type and extension
-- **Unarchive**, Control+U -- Unzip current or marked files
+- **Unarchive Files**, Control+U -- Unzip current or marked files
 - **Unarchive Password**, Alt+Shift+U -- Set password to be used when creating, extracting, or viewing zip archives
 - **Unarchive to Same Name**, Control+Shift+U -- Unzip current or marked files to a folder named like the archive
 - **Unarchive without Subfolders**, Alt+U -- Unzip current or marked files without subfolder paths
-- **Unmark**, Slash or Alt+Shift+NumPad5 -- Unmark current item
 - **Unmark All**, Control+Shift+A -- Unmark every item in view
 - **Unmark All but Current**, Alt+Comma -- Unmark all but current item
 - **Unmark and Next**, Control+Shift+DownArrow or Shift+Comma -- Unmark the current item and go to the next
 - **Unmark and Previous**, Control+Shift+UpArrow -- Unmark the current item and go to the previous
+- **Unmark Item**, Slash or Alt+Shift+NumPad5 -- Unmark current item
 - **Unmark to First**, Alt+Control+Shift+Home or Alt+Shift+Home -- Unmark every item from the first to the current one
 - **Unmark to Last**, Alt+Control+Shift+End or Alt+Shift+End -- Unmark every item from the current one to the last
 - **Volume Format**, no key -- Format a disk or storage card
@@ -226,7 +226,7 @@ Commands in alphabetical order.
 - **Where Am I**, Control+Slash -- Say where you are, what has focus and its keys
 - **Windows Control Panel**, Control+Shift+W -- Launch Control Panel to configure Windows
 - **Yield with Regex**, Control+Shift+Y -- Count the matches of a regular expression in the marked files, and the files that hold them
-- **Zip**, Control+Z -- Add current or marked files to zip archive
+- **Zip Files**, Control+Z -- Add current or marked files to zip archive
 - **Zip List**, no key -- Create or update a zip archive based on a list of files or folders
 - **Zip then Delete**, Control+Shift+Z or Control+Shift+Delete -- Add current or marked files to zip archive, then delete originals
 
@@ -319,10 +319,10 @@ The same commands, in alphabetical order of the key that runs them.
 - **Control+F6** -- Next Sibling Folder: Open the next folder beside this one, by name
 - **Control+G** -- Go to Folder: Go to folder in same window
 - **Control+I** -- Invert Marked: Mark the unmarked items in view and unmark the marked ones
-- **Control+J** -- Jump: Go to the next item whose name holds the text
-- **Control+K** -- Keywords: Go to the next item with the keywords in its content
+- **Control+J** -- Forward Jump: Go to the next item whose name holds the text
+- **Control+K** -- Forward Keywords: Go to the next item with the keywords in its content
 - **Control+L** -- Read Lean from Current: Read the items' names from the current item on
-- **Control+M** -- Mail: Email the current item or the marked ones as attachments, a lone file's text in the body as well
+- **Control+M** -- Mail File: Email the current item or the marked ones as attachments, a lone file's text in the body as well
 - **Control+N** -- New Folder: Create new folder on disk
 - **Control+O** -- Open Folder: Open folder in new window
 - **Control+P** -- Play Media: Play the marked files, a play list or linked document, the clipboard, or the folder in the Homer Player
@@ -369,13 +369,13 @@ The same commands, in alphabetical order of the key that runs them.
 - **Control+Slash** -- Where Am I: Say where you are, what has focus and its keys
 - **Control+T** -- Send to Text Editor: Send the current file to your text editor
 - **Control+Tab** -- Next Window: Switch to the next window
-- **Control+U** -- Unarchive: Unzip current or marked files
+- **Control+U** -- Unarchive Files: Unzip current or marked files
 - **Control+UpArrow** -- Previous Marked: Go to the previous marked item
 - **Control+V** -- Paste: Paste the clipboard items into the current folder
 - **Control+W** -- Send to Word Processor: Send the current file to your word processor
 - **Control+X** -- Cut: Cut the current item or the marked ones to the clipboard
 - **Control+Y** -- Say Yield from Current: Say how many items there are from the current one on, and their total size
-- **Control+Z** -- Zip: Add current or marked files to zip archive
+- **Control+Z** -- Zip Files: Add current or marked files to zip archive
 - **Delete** -- Delete: Delete current or marked items and recycle according to setting
 - **Enter** -- Open Item: Open subfolder in new window, view zip archive, or launch file
 - **F1** -- Documentation: Open the FileDir guide
@@ -386,11 +386,11 @@ The same commands, in alphabetical order of the key that runs them.
 - **F4** -- Current Windows: Switch to a window you pick from the list
 - **F6** -- Next Pane: Go to the other pane, the folders or the files
 - **F8** -- Start Mark or Unmark: Start marking or unmarking a range at the current item
-- **LeftBracket** -- ReadWrite: Make the current or marked items writable
+- **LeftBracket** -- Make Writable: Make the current or marked items writable
 - **Period** -- Refresh Folder: or F5, Read the folder again from disk
 - **Question** -- Say What Content: Say the current file's text, or list what the folder holds
-- **RightBracket** -- ReadOnly: Make the current or marked items read-only
-- **SemiColon** -- Mark: Mark the current item
+- **RightBracket** -- Make Read Only: Make the current or marked items read-only
+- **SemiColon** -- Mark Item: Mark the current item
 - **Shift+2** -- Say Character Encoding: Say the current file's character encoding
 - **Shift+5** -- Say Percent: Say how far through the items in view the current one is, and their count
 - **Shift+8** -- Say Filter and Order: Say the filter and the order in force
@@ -417,7 +417,7 @@ The same commands, in alphabetical order of the key that runs them.
 - **Shift+UpArrow** -- Mark and Previous: Mark the current item and go to the previous
 - **Shift+Y** -- Say Yield on Drive: Say the current drive's total size and free space
 - **Shift+Z** -- Say Timer: Say whether the timer runs or is paused, and how long it has run
-- **Slash or Alt+Shift+NumPad5** -- Unmark: Unmark current item
+- **Slash or Alt+Shift+NumPad5** -- Unmark Item: Unmark current item
 - **Space or Control+Space** -- Toggle Mark: Mark or unmark the current item
 
 ## By First Modifier
@@ -544,13 +544,13 @@ Grouped by the modifier key a command starts with, which is often the quickest w
 - **Control+Equals** -- Evaluate Expression
 - **Control+F** -- Filter Items
 - **Control+PageUp** -- First Marked
+- **Control+J** -- Forward Jump
+- **Control+K** -- Forward Keywords
 - **Control+G** -- Go to Folder
 - **Control+I** -- Invert Marked
-- **Control+J** -- Jump
 - **Control+F1** -- Key Describer Toggle
-- **Control+K** -- Keywords
 - **Control+PageDown** -- Last Marked
-- **Control+M** -- Mail
+- **Control+M** -- Mail File
 - **Control+A** -- Mark All
 - **Control+N** -- New Folder
 - **Control+DownArrow** -- Next Marked
@@ -572,9 +572,9 @@ Grouped by the modifier key a command starts with, which is often the quickest w
 - **Control+T** -- Send to Text Editor
 - **Control+W** -- Send to Word Processor
 - **Control+F10** -- SendTo Menu
-- **Control+U** -- Unarchive
+- **Control+U** -- Unarchive Files
 - **Control+Slash** -- Where Am I
-- **Control+Z** -- Zip
+- **Control+Z** -- Zip Files
 
 ### Shift
 
@@ -621,16 +621,16 @@ Grouped by the modifier key a command starts with, which is often the quickest w
 - **Delete** -- Delete
 - **Comma** -- Go to Parent Folder
 - **Accent** -- Go to Quick Folder
-- **SemiColon** -- Mark
+- **RightBracket** -- Make Read Only
+- **LeftBracket** -- Make Writable
+- **SemiColon** -- Mark Item
 - **Enter** -- Open Item
 - **Backspace** -- Open Parent Folder
 - **Backslash** -- Open Root Folder
-- **RightBracket** -- ReadOnly
-- **LeftBracket** -- ReadWrite
 - **Period** -- Refresh Folder
 - **Apostrophe** -- Say Item Name
 - **Question** -- Say What Content
 - **Space or Control+Space** -- Toggle Mark
-- **Slash or Alt+Shift+NumPad5** -- Unmark
+- **Slash or Alt+Shift+NumPad5** -- Unmark Item
 
 End of Document

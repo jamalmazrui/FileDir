@@ -2,6 +2,15 @@
 
 
 
+## 3 December 2026 -- Forward Jump, and menus that say what they do
+
+- **Control+J is Forward Jump and Control+K Forward Keywords,** beside Reverse Jump and Reverse Keywords, as in DbDo: a command's name has at least two words. The keys and what they do are unchanged, and the old names still find them in the Alternate Menu.
+- **Pause on a menu item and FileDir says its description,** after your screen reader reads the item: the same words the status bar, Control+F1 and the Alternate Menu give. Arrowing on without a pause keeps it quiet, and choosing the item or closing the menu stops it. DbDo and EdSharp do the same.
+- **Your screen reader hears each item's real access letter.** Each menu item used to give the reader a name of its own, caption and key together, which hid the letter, so JAWS said the item's first letter instead. The key is still read after the name.
+- **Properties loses its three dots,** since it only shows a window; by Microsoft's rule, dots mean the command will ask you something first.
+- **Every command's name has at least two words,** so it says what it does: Cascade Windows, Hide Items, Mail File, Make Ordinary (once General), Make Read Only, Make System, Make Writable, Mark Item, Show Items, Unarchive Files, Unmark Item and Zip Files. The keys are unchanged, and the old names still find them in the Alternate Menu.
+- Needs HomerDev 1.369.0.
+
 ## 1 December 2026, evening -- Say Percent says the number, then the percent
 
 - **Shift+5 says "6 of 20", then "30%".** Pressed twice, it spells "6 of 20, 30%" exactly, with the percent to one decimal place. Say Position (Alt+Delete) now says the same, from the same kit code as DbDo, so a position sounds the same in both programs.

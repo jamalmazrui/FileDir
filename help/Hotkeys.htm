@@ -189,7 +189,7 @@
 <body>
 <main>
 <h1 id="filedir-hotkeys">FileDir Hotkeys</h1>
-<p><strong>Version 5.0.272</strong><br />
+<p><strong>Version 5.0.273</strong><br />
 Copyright 2006-2026 by Jamal Mazrui<br />
 MIT License</p>
 <p>Generated from Hotkeys.inix on 3 December 2026. Do not edit this
@@ -297,10 +297,12 @@ duplicate files in this folder and below</li>
 marked item</li>
 <li><strong>Folder to Clipboard</strong>, no key – Copy folder or
 archive being viewed to clipboard</li>
+<li><strong>Forward Jump</strong>, Control+J – Go to the next item whose
+name holds the text</li>
+<li><strong>Forward Keywords</strong>, Control+K – Go to the next item
+with the keywords in its content</li>
 <li><strong>Frequently Asked Questions</strong>, no key – Open the
 answers to frequently asked questions</li>
-<li><strong>General</strong>, no key – Make the current or marked items
-ordinary files, not system files</li>
 <li><strong>Go Back</strong>, Alt+LeftArrow – Go to the folder visited
 before this one</li>
 <li><strong>Go Forward</strong>, Alt+RightArrow – Go forward again after
@@ -321,7 +323,7 @@ current drive’s root folder, in the same window</li>
 Windows special folder you pick</li>
 <li><strong>Go to Virtual Folder</strong>, Alt+Shift+G – Open a virtual
 folder definition in same window</li>
-<li><strong>Hide</strong>, no key – Hide the current or marked
+<li><strong>Hide Items</strong>, no key – Hide the current or marked
 items</li>
 <li><strong>History of Changes</strong>, Control+Shift+F1 – Open the
 history of FileDir’s changes, newest first</li>
@@ -337,20 +339,24 @@ that compares the files in two folders</li>
 in view and unmark the marked ones</li>
 <li><strong>Iterate Processes</strong>, Alt+I – List running processes
 and activate or terminate</li>
-<li><strong>Jump</strong>, Control+J – Go to the next item whose name
-holds the text</li>
 <li><strong>Key Describer Toggle</strong>, Control+F1 – Turn key
 describing on or off: a key says its command instead of running it</li>
-<li><strong>Keywords</strong>, Control+K – Go to the next item with the
-keywords in its content</li>
 <li><strong>Last Marked</strong>, Control+PageDown – Go to the last
 marked item</li>
 <li><strong>Launch FileDir</strong>, Alt+Control+F – Start FileDir, or
 switch to it, from its desktop shortcut</li>
 <li><strong>License</strong>, no key – Open the license</li>
-<li><strong>Mail</strong>, Control+M – Email the current item or the
-marked ones as attachments, a lone file’s text in the body as well</li>
-<li><strong>Mark</strong>, SemiColon – Mark the current item</li>
+<li><strong>Mail File</strong>, Control+M – Email the current item or
+the marked ones as attachments, a lone file’s text in the body as
+well</li>
+<li><strong>Make Ordinary</strong>, no key – Make the current or marked
+items ordinary files, not system files</li>
+<li><strong>Make Read Only</strong>, RightBracket – Make the current or
+marked items read-only</li>
+<li><strong>Make System</strong>, no key – Mark the current or marked
+items as system files</li>
+<li><strong>Make Writable</strong>, LeftBracket – Make the current or
+marked items writable</li>
 <li><strong>Mark All</strong>, Control+A – Mark every item in view</li>
 <li><strong>Mark All Files</strong>, Alt+Period – Mark file items but
 not subfolders</li>
@@ -360,6 +366,7 @@ Mark the current item and go to the next</li>
 item and go to the previous</li>
 <li><strong>Mark Duplicate Files</strong>, Alt+Shift+Period – Mark files
 whose content repeats an earlier file</li>
+<li><strong>Mark Item</strong>, SemiColon – Mark the current item</li>
 <li><strong>Mark Similar Files</strong>, Alt+Shift+Comma – Mark files
 that look like versions of another</li>
 <li><strong>Mark to First</strong>, Control+Shift+Home or Shift+Home –
@@ -451,10 +458,6 @@ names in the marked items, from the first</li>
 <li><strong>Read Lean Marked from Current</strong>, no key – Read the
 items’ names in the marked items, from the current one on</li>
 <li><strong>ReadMe</strong>, Alt+Shift+F1 – Open the quick start</li>
-<li><strong>ReadOnly</strong>, RightBracket – Make the current or marked
-items read-only</li>
-<li><strong>ReadWrite</strong>, LeftBracket – Make the current or marked
-items writable</li>
 <li><strong>Recent Folders</strong>, Alt+R – Pick a recent folder or
 shortcut to open</li>
 <li><strong>Record Playback</strong>, Control+Shift+P – Play as Play
@@ -560,8 +563,8 @@ current file to your word processor</li>
 the marked ones to a Send To choice you pick</li>
 <li><strong>Short Path to Clipboard</strong>, no key – Copy the current
 item’s short path to the clipboard</li>
-<li><strong>Show</strong>, no key – Show the current or marked items
-that are hidden</li>
+<li><strong>Show Items</strong>, no key – Show the current or marked
+items that are hidden</li>
 <li><strong>Show Type Extended</strong>, Control+Shift+T – Show every
 property of the current item</li>
 <li><strong>Size Order</strong>, Alt+S – Sort items in size order</li>
@@ -571,8 +574,6 @@ current or marked items with the date and time</li>
 unmarking a range at the current item</li>
 <li><strong>Stop Timer</strong>, Alt+F2 – Stop the timer and say how
 long it ran</li>
-<li><strong>System</strong>, no key – Mark the current or marked items
-as system files</li>
 <li><strong>Timer Toggle</strong>, Alt+Shift+Z – Start a timer, pause it
 or resume it</li>
 <li><strong>Toggle Mark</strong>, Space or Control+Space – Mark or
@@ -583,16 +584,14 @@ files, or the current one, into another language</li>
 tutorials</li>
 <li><strong>Type Order</strong>, Alt+T – Sort items by type and
 extension</li>
-<li><strong>Unarchive</strong>, Control+U – Unzip current or marked
-files</li>
+<li><strong>Unarchive Files</strong>, Control+U – Unzip current or
+marked files</li>
 <li><strong>Unarchive Password</strong>, Alt+Shift+U – Set password to
 be used when creating, extracting, or viewing zip archives</li>
 <li><strong>Unarchive to Same Name</strong>, Control+Shift+U – Unzip
 current or marked files to a folder named like the archive</li>
 <li><strong>Unarchive without Subfolders</strong>, Alt+U – Unzip current
 or marked files without subfolder paths</li>
-<li><strong>Unmark</strong>, Slash or Alt+Shift+NumPad5 – Unmark current
-item</li>
 <li><strong>Unmark All</strong>, Control+Shift+A – Unmark every item in
 view</li>
 <li><strong>Unmark All but Current</strong>, Alt+Comma – Unmark all but
@@ -601,6 +600,8 @@ current item</li>
 Shift+Comma – Unmark the current item and go to the next</li>
 <li><strong>Unmark and Previous</strong>, Control+Shift+UpArrow – Unmark
 the current item and go to the previous</li>
+<li><strong>Unmark Item</strong>, Slash or Alt+Shift+NumPad5 – Unmark
+current item</li>
 <li><strong>Unmark to First</strong>, Alt+Control+Shift+Home or
 Alt+Shift+Home – Unmark every item from the first to the current
 one</li>
@@ -619,8 +620,8 @@ Control Panel to configure Windows</li>
 <li><strong>Yield with Regex</strong>, Control+Shift+Y – Count the
 matches of a regular expression in the marked files, and the files that
 hold them</li>
-<li><strong>Zip</strong>, Control+Z – Add current or marked files to zip
-archive</li>
+<li><strong>Zip Files</strong>, Control+Z – Add current or marked files
+to zip archive</li>
 <li><strong>Zip List</strong>, no key – Create or update a zip archive
 based on a list of files or folders</li>
 <li><strong>Zip then Delete</strong>, Control+Shift+Z or
@@ -797,14 +798,15 @@ folder beside this one, by name</li>
 window</li>
 <li><strong>Control+I</strong> – Invert Marked: Mark the unmarked items
 in view and unmark the marked ones</li>
-<li><strong>Control+J</strong> – Jump: Go to the next item whose name
-holds the text</li>
-<li><strong>Control+K</strong> – Keywords: Go to the next item with the
-keywords in its content</li>
+<li><strong>Control+J</strong> – Forward Jump: Go to the next item whose
+name holds the text</li>
+<li><strong>Control+K</strong> – Forward Keywords: Go to the next item
+with the keywords in its content</li>
 <li><strong>Control+L</strong> – Read Lean from Current: Read the items’
 names from the current item on</li>
-<li><strong>Control+M</strong> – Mail: Email the current item or the
-marked ones as attachments, a lone file’s text in the body as well</li>
+<li><strong>Control+M</strong> – Mail File: Email the current item or
+the marked ones as attachments, a lone file’s text in the body as
+well</li>
 <li><strong>Control+N</strong> – New Folder: Create new folder on
 disk</li>
 <li><strong>Control+O</strong> – Open Folder: Open folder in new
@@ -901,8 +903,8 @@ has focus and its keys</li>
 file to your text editor</li>
 <li><strong>Control+Tab</strong> – Next Window: Switch to the next
 window</li>
-<li><strong>Control+U</strong> – Unarchive: Unzip current or marked
-files</li>
+<li><strong>Control+U</strong> – Unarchive Files: Unzip current or
+marked files</li>
 <li><strong>Control+UpArrow</strong> – Previous Marked: Go to the
 previous marked item</li>
 <li><strong>Control+V</strong> – Paste: Paste the clipboard items into
@@ -913,8 +915,8 @@ current file to your word processor</li>
 ones to the clipboard</li>
 <li><strong>Control+Y</strong> – Say Yield from Current: Say how many
 items there are from the current one on, and their total size</li>
-<li><strong>Control+Z</strong> – Zip: Add current or marked files to zip
-archive</li>
+<li><strong>Control+Z</strong> – Zip Files: Add current or marked files
+to zip archive</li>
 <li><strong>Delete</strong> – Delete: Delete current or marked items and
 recycle according to setting</li>
 <li><strong>Enter</strong> – Open Item: Open subfolder in new window,
@@ -934,15 +936,15 @@ from the list</li>
 or the files</li>
 <li><strong>F8</strong> – Start Mark or Unmark: Start marking or
 unmarking a range at the current item</li>
-<li><strong>LeftBracket</strong> – ReadWrite: Make the current or marked
-items writable</li>
+<li><strong>LeftBracket</strong> – Make Writable: Make the current or
+marked items writable</li>
 <li><strong>Period</strong> – Refresh Folder: or F5, Read the folder
 again from disk</li>
 <li><strong>Question</strong> – Say What Content: Say the current file’s
 text, or list what the folder holds</li>
-<li><strong>RightBracket</strong> – ReadOnly: Make the current or marked
-items read-only</li>
-<li><strong>SemiColon</strong> – Mark: Mark the current item</li>
+<li><strong>RightBracket</strong> – Make Read Only: Make the current or
+marked items read-only</li>
+<li><strong>SemiColon</strong> – Mark Item: Mark the current item</li>
 <li><strong>Shift+2</strong> – Say Character Encoding: Say the current
 file’s character encoding</li>
 <li><strong>Shift+5</strong> – Say Percent: Say how far through the
@@ -993,8 +995,8 @@ item and go to the previous</li>
 drive’s total size and free space</li>
 <li><strong>Shift+Z</strong> – Say Timer: Say whether the timer runs or
 is paused, and how long it has run</li>
-<li><strong>Slash or Alt+Shift+NumPad5</strong> – Unmark: Unmark current
-item</li>
+<li><strong>Slash or Alt+Shift+NumPad5</strong> – Unmark Item: Unmark
+current item</li>
 <li><strong>Space or Control+Space</strong> – Toggle Mark: Mark or
 unmark the current item</li>
 </ul>
@@ -1127,13 +1129,13 @@ Delete</li>
 <li><strong>Control+Equals</strong> – Evaluate Expression</li>
 <li><strong>Control+F</strong> – Filter Items</li>
 <li><strong>Control+PageUp</strong> – First Marked</li>
+<li><strong>Control+J</strong> – Forward Jump</li>
+<li><strong>Control+K</strong> – Forward Keywords</li>
 <li><strong>Control+G</strong> – Go to Folder</li>
 <li><strong>Control+I</strong> – Invert Marked</li>
-<li><strong>Control+J</strong> – Jump</li>
 <li><strong>Control+F1</strong> – Key Describer Toggle</li>
-<li><strong>Control+K</strong> – Keywords</li>
 <li><strong>Control+PageDown</strong> – Last Marked</li>
-<li><strong>Control+M</strong> – Mail</li>
+<li><strong>Control+M</strong> – Mail File</li>
 <li><strong>Control+A</strong> – Mark All</li>
 <li><strong>Control+N</strong> – New Folder</li>
 <li><strong>Control+DownArrow</strong> – Next Marked</li>
@@ -1155,9 +1157,9 @@ Delete</li>
 <li><strong>Control+T</strong> – Send to Text Editor</li>
 <li><strong>Control+W</strong> – Send to Word Processor</li>
 <li><strong>Control+F10</strong> – SendTo Menu</li>
-<li><strong>Control+U</strong> – Unarchive</li>
+<li><strong>Control+U</strong> – Unarchive Files</li>
 <li><strong>Control+Slash</strong> – Where Am I</li>
-<li><strong>Control+Z</strong> – Zip</li>
+<li><strong>Control+Z</strong> – Zip Files</li>
 </ul>
 <h3 id="shift">Shift</h3>
 <ul>
@@ -1205,17 +1207,17 @@ Next</li>
 <li><strong>Delete</strong> – Delete</li>
 <li><strong>Comma</strong> – Go to Parent Folder</li>
 <li><strong>Accent</strong> – Go to Quick Folder</li>
-<li><strong>SemiColon</strong> – Mark</li>
+<li><strong>RightBracket</strong> – Make Read Only</li>
+<li><strong>LeftBracket</strong> – Make Writable</li>
+<li><strong>SemiColon</strong> – Mark Item</li>
 <li><strong>Enter</strong> – Open Item</li>
 <li><strong>Backspace</strong> – Open Parent Folder</li>
 <li><strong>Backslash</strong> – Open Root Folder</li>
-<li><strong>RightBracket</strong> – ReadOnly</li>
-<li><strong>LeftBracket</strong> – ReadWrite</li>
 <li><strong>Period</strong> – Refresh Folder</li>
 <li><strong>Apostrophe</strong> – Say Item Name</li>
 <li><strong>Question</strong> – Say What Content</li>
 <li><strong>Space or Control+Space</strong> – Toggle Mark</li>
-<li><strong>Slash or Alt+Shift+NumPad5</strong> – Unmark</li>
+<li><strong>Slash or Alt+Shift+NumPad5</strong> – Unmark Item</li>
 </ul>
 <p>End of Document</p>
 </main>

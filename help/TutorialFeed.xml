@@ -5,7 +5,7 @@
     <link>Tutorials.htm</link>
     <description>Short simulated walks through FileDir and the Player, for people who work by ear. Each one is a few minutes, with something to try at the end.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 27 Nov 2026 04:41:37 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 22:01:34 +0000</lastBuildDate>
     <itunes:author>Jamal Mazrui</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Technology"/>
@@ -24,7 +24,7 @@
       <description>FileDir is open on a folder of your own, such as Documents. Full transcript: Tutorials.htm#0a-1-user-interface</description>
       <link>Tutorials.htm#0a-1-user-interface</link>
       <guid isPermaLink="false">homer-tutorial_1_user_interface</guid>
-      <enclosure url="tutorials/1_User_Interface.mp3" length="1825601" type="audio/mpeg"/>
+      <enclosure url="tutorials/1_User_Interface.mp3" length="1833237" type="audio/mpeg"/>
       <itunes:duration>00:04:32</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
