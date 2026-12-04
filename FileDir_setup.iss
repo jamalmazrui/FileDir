@@ -272,71 +272,71 @@ FileName: "{app}\scripts\installExifTool.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelExifTool}"; \
-  Check: isInstallExifTool; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isInstallExifTool; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installFfmpeg.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelffmpeg}"; \
-  Check: isInstallffmpeg; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isInstallffmpeg; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installImageMagick.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelImageMagick}"; \
-  Check: isInstallImageMagick; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isInstallImageMagick; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installScreenReaderSupport.cmd"; \
   Parameters: "noPause jaws"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelJaws}"; \
-  Check: isInstallJaws; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isInstallJaws; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installMpv.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelmpv}"; \
-  Check: isInstallmpv; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isInstallmpv; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installScreenReaderSupport.cmd"; \
   Parameters: "noPause nvda"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelNvda}"; \
-  Check: isInstallNvda; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isInstallNvda; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installOllama.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelOllama}"; \
-  Check: isInstallOllama; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isInstallOllama; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installPandoc.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelPandoc}"; \
-  Check: isInstallPandoc; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isInstallPandoc; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installPdfTools.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelPdfTools}"; \
-  Check: isInstallPdfTools; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isInstallPdfTools; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installModels.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelModel}"; \
-  Check: isModelInstall; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isModelInstall; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installWhisper.cmd"; \
   Parameters: "noPause"; \
@@ -349,72 +349,72 @@ FileName: "{app}\scripts\installYtDlp.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelYtDlp}"; \
-  Check: isInstallYtDlp; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isInstallYtDlp; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 ; ---- 2. Update, marked ---------------------------------------------------------
 FileName: "{app}\scripts\installExifTool.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelExifTool}"; \
-  Check: isUpdateExifTool; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isUpdateExifTool; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installFfmpeg.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelffmpeg}"; \
-  Check: isUpdateffmpeg; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isUpdateffmpeg; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installImageMagick.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelImageMagick}"; \
-  Check: isUpdateImageMagick; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isUpdateImageMagick; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installScreenReaderSupport.cmd"; \
   Parameters: "noPause jaws"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelJaws}"; \
-  Check: isUpdateJaws; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isUpdateJaws; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installMpv.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelmpv}"; \
-  Check: isUpdatempv; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isUpdatempv; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installScreenReaderSupport.cmd"; \
   Parameters: "noPause nvda"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelNvda}"; \
-  Check: isUpdateNvda; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isUpdateNvda; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installOllama.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelOllama}"; \
-  Check: isUpdateOllama; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isUpdateOllama; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installPandoc.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelPandoc}"; \
-  Check: isUpdatePandoc; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isUpdatePandoc; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installPdfTools.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelPdfTools}"; \
-  Check: isUpdatePdfTools; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isUpdatePdfTools; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 FileName: "{app}\scripts\installWhisper.cmd"; \
   Parameters: "noPause"; \
@@ -427,79 +427,79 @@ FileName: "{app}\scripts\installYtDlp.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelYtDlp}"; \
-  Check: isUpdateYtDlp; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated skipifdoesntexist
+  Check: homerFinishRuns and isUpdateYtDlp; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 ; ---- 3. Reinstall, unmarked ----------------------------------------------------
 FileName: "{app}\scripts\installExifTool.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelExifTool}"; \
-  Check: isReinstallExifTool; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated unchecked skipifdoesntexist
+  Check: homerFinishRuns and isReinstallExifTool; \
+  Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
 
 FileName: "{app}\scripts\installFfmpeg.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelffmpeg}"; \
-  Check: isReinstallffmpeg; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated unchecked skipifdoesntexist
+  Check: homerFinishRuns and isReinstallffmpeg; \
+  Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
 
 FileName: "{app}\scripts\installImageMagick.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelImageMagick}"; \
-  Check: isReinstallImageMagick; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated unchecked skipifdoesntexist
+  Check: homerFinishRuns and isReinstallImageMagick; \
+  Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
 
 FileName: "{app}\scripts\installScreenReaderSupport.cmd"; \
   Parameters: "noPause jaws"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelJaws}"; \
-  Check: isReinstallJaws; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated unchecked skipifdoesntexist
+  Check: homerFinishRuns and isReinstallJaws; \
+  Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
 
 FileName: "{app}\scripts\installMpv.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelmpv}"; \
-  Check: isReinstallmpv; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated unchecked skipifdoesntexist
+  Check: homerFinishRuns and isReinstallmpv; \
+  Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
 
 FileName: "{app}\scripts\installScreenReaderSupport.cmd"; \
   Parameters: "noPause nvda"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelNvda}"; \
-  Check: isReinstallNvda; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated unchecked skipifdoesntexist
+  Check: homerFinishRuns and isReinstallNvda; \
+  Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
 
 FileName: "{app}\scripts\installOllama.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelOllama}"; \
-  Check: isReinstallOllama; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated unchecked skipifdoesntexist
+  Check: homerFinishRuns and isReinstallOllama; \
+  Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
 
 FileName: "{app}\scripts\installPandoc.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelPandoc}"; \
-  Check: isReinstallPandoc; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated unchecked skipifdoesntexist
+  Check: homerFinishRuns and isReinstallPandoc; \
+  Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
 
 FileName: "{app}\scripts\installPdfTools.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelPdfTools}"; \
-  Check: isReinstallPdfTools; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated unchecked skipifdoesntexist
+  Check: homerFinishRuns and isReinstallPdfTools; \
+  Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
 
 FileName: "{app}\scripts\installModels.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelModel}"; \
-  Check: isModelReinstall; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated unchecked skipifdoesntexist
+  Check: homerFinishRuns and isModelReinstall; \
+  Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
 
 FileName: "{app}\scripts\installWhisper.cmd"; \
   Parameters: "noPause"; \
@@ -512,8 +512,8 @@ FileName: "{app}\scripts\installYtDlp.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelYtDlp}"; \
-  Check: isReinstallYtDlp; \
-  Flags: postinstall skipifsilent runascurrentuser waituntilterminated unchecked skipifdoesntexist
+  Check: homerFinishRuns and isReinstallYtDlp; \
+  Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
 
 ; ---- 4. Launch, marked --------------------------------------------------------
 ; The entry only leaves a marker. The program starts from CurStepChanged(ssDone),
@@ -524,12 +524,12 @@ FileName: "{app}\scripts\installYtDlp.cmd"; \
 FileName: "{cmd}"; \
   Parameters: "/c md ""{localappdata}\{#AppName}\logs"" 2>nul & echo launch > ""{localappdata}\{#AppName}\logs\{#AppName}_launch.flag"""; \
   Description: "Launch {#AppName} (desktop hotkey {#HotKeyDisplay})"; \
-  Flags: postinstall skipifsilent runhidden runasoriginaluser
+  Flags: postinstall runhidden runasoriginaluser; Check: homerLaunchWanted
 
 ; ---- 5. Open the user guide, unmarked -----------------------------------------
 FileName: "{app}\help\FileDir.htm"; \
   Description: "Open the user guide (F1 in {#AppName})"; \
-  Flags: postinstall shellexec nowait skipifsilent skipifdoesntexist runasoriginaluser unchecked
+  Flags: postinstall shellexec nowait skipifdoesntexist runasoriginaluser unchecked; Check: homerFinishRuns
 
 [InstallDelete]
 ; FileDir.ini is not shipped any more (10 November 2026).
@@ -630,7 +630,11 @@ var
 //  a file that proves it (Inno constants allowed), three or four words of
 //  use, and the uninstall registry key name (or ''). Add a var above for each.
 function InitializeSetup(): Boolean;
+{ /DEFAULT IS ENTER ON EVERY SCREEN (kit 1.377.0, 4 December 2026): setup /default starts itself again silently
+   (homerStartForDefaults), and that run takes every default box, shows the Results box and then starts the program,
+   as the Homer Suite installer's /silent /default does for each app. }
 begin
+  if homerStartForDefaults() then begin Result := False; exit; end;
   //  Each line: name, winget id, an exe that answers --version, a file that
   //  proves it, what it is for in a few words, and the uninstall key name.
   //  Machine-wide tools go to their own default folders; an app upgrade must
