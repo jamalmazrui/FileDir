@@ -1559,6 +1559,7 @@ public HomerToolStripMenuItem menuHelpWhereAmI;
 public HomerToolStripMenuItem menuHelpKeyDescriber;
 public HomerToolStripMenuItem menuHelpHotKeys;
 public HomerToolStripMenuItem menuHelpContextMenu;
+public HomerToolStripMenuItem menuHelpWindowsContextMenu;
 public HomerToolStripMenuItem menuHelpExplorerMenu;
 public HomerToolStripMenuItem menuHelpSendToMenu;
 public HomerToolStripMenuItem menuHelpAlternateMenu;
@@ -1929,7 +1930,11 @@ menuHelpHotkeysPage = menu_Helper("Hotkeys", "", menuHelpHotkeysPage_Click);
 menuHelpKeyDescriber = menu_Helper("Key Describer Toggle", "Control+F1", MenuHelpKeyDescriber_Click);
 menuHelpHotKeys = menu_Helper("Hotkey Summary", "", MenuHelpHotKeys_Click);
 // BOTH KEYS SHOWN (15 November 2026): the Applications key opens it too, as /exportkeys showed.
-menuHelpContextMenu = menu_Helper("Context Menu ...", "Shift+F10 or Applications", MenuHelpContextMenu_Click);
+// THE HOMER CONTEXT MENU (3 December 2026, kit 1.376.0): Shift+F10 now offers the commands that have no key, each with
+// a trigger letter, the same in DbDo and EdSharp; what it opened before, the Windows context menu of the current item,
+// is Windows Context Menu, with no key of its own and W in the Context Menu.
+menuHelpContextMenu = menu_Helper("Context Menu", "Shift+F10 or Applications", MenuHelpContextMenu_Click);
+menuHelpWindowsContextMenu = menu_Helper("Windows Context Menu ...", "", MenuHelpWindowsContextMenu_Click);
 //menuHelpExplorerMenu = menu_Helper("Explorer Menu ...", "Alt+Shift+F10", MenuHelpExplorerMenu_Click);
 menuHelpSendToMenu = menu_Helper("SendTo Menu ...", "Control+F10", MenuHelpSendToMenu_Click);
 menuHelpAlternateMenu = menu_Helper("Alternate Menu ...", "Alt+F10", MenuHelpAlternateMenu_Click);
@@ -1941,7 +1946,7 @@ HomerToolStripMenuItem menuHelpTutorialsTranscript = menu_Helper("Tutorials Tran
 HomerToolStripMenuItem menuHelpAnnouncement = menu_Helper("Announcement", "", delegate(object oSender, EventArgs oArgs) { Homer.SuiteCommands.openHelp("Announce.htm"); });
 HomerToolStripMenuItem menuHelpDeveloperGuide = menu_Helper("Developer Guide", "", delegate(object oSender, EventArgs oArgs) { Homer.SuiteCommands.openHelp("Developer.htm"); });
 HomerToolStripMenuItem menuHelpLicense = menu_Helper("License", "", delegate(object oSender, EventArgs oArgs) { Homer.SuiteCommands.openHelp("License.htm"); });
-menuHelp.DropDownItems.AddRange(new ToolStripItem[] {menuHelpAbout, menuHelpDocumentation, menuHelpWhatThisDoes, menuHelpWhereAmI, menuHelpChangeHistory, menuHelpPlayTutorials, menuHelpReadMe, menuHelpHotkeysPage, menuHelpFrequentlyAskedQuestions, menuHelpTutorialsTranscript, menuHelpAnnouncement, menuHelpDeveloperGuide, menuHelpLicense, menuHelpKeyDescriber, menuHelpHotKeys, menuHelpContextMenu, menuHelpSendToMenu, menuHelpAlternateMenu, menuHelpElevateVersion, menuHelpCopyLog});
+menuHelp.DropDownItems.AddRange(new ToolStripItem[] {menuHelpAbout, menuHelpDocumentation, menuHelpWhatThisDoes, menuHelpWhereAmI, menuHelpChangeHistory, menuHelpPlayTutorials, menuHelpReadMe, menuHelpHotkeysPage, menuHelpFrequentlyAskedQuestions, menuHelpTutorialsTranscript, menuHelpAnnouncement, menuHelpDeveloperGuide, menuHelpLicense, menuHelpKeyDescriber, menuHelpHotKeys, menuHelpContextMenu, menuHelpWindowsContextMenu, menuHelpSendToMenu, menuHelpAlternateMenu, menuHelpElevateVersion, menuHelpCopyLog});
 //menuHelp.DropDownItems.AddRange(new ToolStripItem[] {menuHelpAbout, menuHelpDocumentation, menuHelpChangeHistory, menuHelpHotKeys, menuHelpContextMenu, menuHelpExplorerMenu, menuHelpSendToMenu, menuHelpAlternateMenu, menuHelpElevateVersion});
 
 menuMain.Items.AddRange(new ToolStripItem[] {menuFile, menuEdit, menuQuery, menuNavigate, menuMisc, menuHelp});
@@ -6410,8 +6415,32 @@ App.say(sName + " not found!");
 }
 } // menuMiscSendToTextEditor_Click method
 
-//void MenuHelpExplorerMenu_Click(object sender, EventArgs e) {
+// THE HOMER CONTEXT MENU (3 December 2026, kit 1.376.0). Jamal found Initial Change and Extension Change useful after
+// they lost Shift+I and Shift+X, and every key a Homer rule allows for I is taken (Alt+I, Alt+Shift+I, Control+I,
+// Control+Shift+I), while X's free Alt+X and Alt+Shift+X would clash with X meaning export. So Shift+F10 offers every
+// command that has no key, from the kit's SuiteCommands.showContextMenu: Initial Change is Shift+F10 then I, Extension
+// Change Shift+F10 then E, and Windows Context Menu, what Shift+F10 opened before, Shift+F10 then W. The rest are
+// grouped under File, Edit, Query and Help, as on the menu bar, each with its own letter. A chosen command runs as its
+// menu item would, so the Key Describer describes it when it is on.
 void MenuHelpContextMenu_Click(object sender, EventArgs e) {
+List<Homer.AlternateEntry> lEntries = Homer.SuiteCommands.alternateEntries(menuMain, delegate(ToolStripMenuItem mi) {
+HomerToolStripMenuItem hmi = mi as HomerToolStripMenuItem;
+return hmi == null ? "" : hmi.getKeySummary()[2].Trim();
+}, menuHelpContextMenu);
+Dictionary<string, char> dPinned = new Dictionary<string, char>(StringComparer.OrdinalIgnoreCase);
+dPinned["Extension Change"] = 'E';
+dPinned["Initial Change"] = 'I';
+dPinned["Windows Context Menu"] = 'W';
+Homer.SuiteCommands.showContextMenu(Homer.SuiteCommands.focusedControl(this), Homer.SuiteCommands.keylessEntries(lEntries), dPinned, delegate(Homer.AlternateEntry oChosen) {
+HomerToolStripMenuItem miChosen = oChosen.oItem as HomerToolStripMenuItem;
+if (miChosen != null && miChosen.Enabled) miChosen.clickOrDescribe();
+else Homer.SuiteCommands.runAlternateEntry(oChosen);
+});
+} // MenuHelpContextMenu_Click method
+
+//void MenuHelpExplorerMenu_Click(object sender, EventArgs e) {
+// WINDOWS CONTEXT MENU (3 December 2026): this was Context Menu, on Shift+F10, until the Homer Context Menu took that key.
+void MenuHelpWindowsContextMenu_Click(object sender, EventArgs e) {
 FolderWindow mdiChild = App.frame.getActiveChild();
 if (mdiChild == null) return;
 

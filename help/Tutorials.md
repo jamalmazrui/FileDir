@@ -620,7 +620,7 @@ Screen reader:
 
 ### Step 7
 
-Initial Change, on the Navigate menu, jumps to the next name starting with a different letter -- a fast way down a long folder; Extension Change, beside it, jumps to the next kind of file.
+Initial Change, Shift+F10 then I, jumps to the next name starting with a different letter -- a fast way down a long folder; Extension Change, Shift+F10 then E, jumps to the next kind of file.
 
 ### Step 8: Control+F
 
@@ -1759,7 +1759,7 @@ Initial Change.
 
 Screen reader:
 
-- The next name starting with a different letter, from the Navigate menu; Extension Change, beside it, for the next kind of file.
+- The next name starting with a different letter, Shift+F10 then I; Extension Change, Shift+F10 then E, for the next kind of file.
 
 ### Step 17
 

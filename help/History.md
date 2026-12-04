@@ -2,6 +2,12 @@
 
 
 
+## 3 December 2026, night -- Shift+F10 offers every command without a key
+
+- **Shift+F10, or the Applications key, opens the Homer Context Menu:** every command that has no key, each with a letter to press. Initial Change is Shift+F10 then I, and Extension Change is Shift+F10 then E, so both are two keys away again. The other commands are grouped as on the menu bar (Edit, File, Help, Query), each group under its usual letter. Pause on an item to hear its description. DbDo and EdSharp do the same.
+- **Windows Context Menu is what Shift+F10 used to open:** the actions Windows offers for the current item or the marked ones, with Open With. It is Shift+F10 then W, and on the Help menu.
+- Needs HomerDev 1.376.0.
+
 ## 3 December 2026 -- Forward Jump, and menus that say what they do
 
 - **Control+J is Forward Jump and Control+K Forward Keywords,** beside Reverse Jump and Reverse Keywords, as in DbDo: a command's name has at least two words. The keys and what they do are unchanged, and the old names still find them in the Alternate Menu.

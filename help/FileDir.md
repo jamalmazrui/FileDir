@@ -201,7 +201,7 @@ Navigate commands change the focus within a folder, based on a fixed increment o
 
 A group of Control keys navigate similarly within the set of marked items: Control+PageUp for First Marked, Control+PageDown for Last Marked, Control+DownArrow for Next Marked, and Control+UpArrow for Previous Marked (if any). These are DbDo's keys too. These commands let you review or inspect the subset of marked items. Alt+Shift+L also may be useful to hear all marked items.
 
-Initial Change, on the Navigate menu, jumps to the next item that starts with a different letter. Similarly, Extension Change, beside it, which jumps to the next file with a different extension. These commands are most useful when the sort order is by alpha/name or extension.
+Initial Change, Shift+F10 then I, jumps to the next item that starts with a different letter. Similarly, Extension Change, Shift+F10 then E, jumps to the next file with a different extension. Both are also on the Navigate menu. These commands are most useful when the sort order is by alpha/name or extension.
 
 ## Query Commands
 
@@ -394,7 +394,9 @@ With the optional JAWS scripts, you can toggle a speech setting of reading all o
 The main interface of FileDir is a ListBox containing items that are either folders or files, with folders listed first. The default order is by most recent date and time, so that a file most recently modified will appear before others and be convenient to locate. Subsequent sort order can be controlled by pressing Alt+A for alphabetic/name order, Alt+S for size order, Alt+D for date/time order, or Alt+T for type/extension order. Add the Shift key to reverse the order, e.g., Alt+Shift+S puts the largest file first (to query its precise size, press Shift+S). If you would prefer files to be listed before subfolders, change the DirsBeforeFiles configuration option to N for No.
 
 
-The Context Menu command, Shift+F10, lets you choose an action to perform on the current file based on those available for its type/extension (in the Windows registry). Also included is the OpenWith action, by which a default program may be associated with files of this type. The Send To Menu, Control+F10, lets you choose among SendTo shortcuts (installed by various applications) to perform on the current or marked files.
+The Context Menu, Shift+F10 or the Applications key, offers every command that has no key of its own, each with a letter to press. Initial Change is I, Extension Change is E, and Windows Context Menu is W; the rest are grouped as on the menu bar, so Shift+F10, F, then Z is Zip List on the File group. The same key does the same in DbDo and EdSharp, and a command that you give a key leaves the menu by itself.
+
+The Windows Context Menu command, Shift+F10 then W, lets you choose an action to perform on the current file based on those available for its type/extension (in the Windows registry). Also included is the OpenWith action, by which a default program may be associated with files of this type. The Send To Menu, Control+F10, lets you choose among SendTo shortcuts (installed by various applications) to perform on the current or marked files.
 
 Press Control+Backslash to go to a command prompt in a console mode window. Its current directory will be the same as in FileDir. You can enter DOS-style commands there. Press Alt+Slash (or Alt+Backslash with JAWS) to open the current directory in Windows Explorer.
 

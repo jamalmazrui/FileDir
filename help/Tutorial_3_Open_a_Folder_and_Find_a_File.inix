@@ -48,7 +48,7 @@ Hear=FileDir, List box
 
 [step]
 
-Say=Initial Change, on the Navigate menu, jumps to the next name starting with a different letter -- a fast way down a long folder; Extension Change, beside it, jumps to the next kind of file.
+Say=Initial Change, Shift+F10 then I, jumps to the next name starting with a different letter -- a fast way down a long folder; Extension Change, Shift+F10 then E, jumps to the next kind of file.
 Key=
 Hear=
 
