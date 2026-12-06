@@ -2,6 +2,10 @@
 
 
 
+## 6 December 2026 -- Question Mark reads at once
+
+- **Say What Content starts with the content.** Question Mark first said what kind of file the item was and how large, then read it. That preface is gone: the reading starts at once. A file with nothing to read still says what it is, and why. In a zip archive, the word "What" that came first is gone too.
+
 ## 4 December 2026 -- /default installs the optional tools too
 
 - **`setup /default` now takes every default, as Enter on every screen does:** the optional tools and models marked on the finish page are installed or updated, the Results box is shown, and FileDir starts when you close it. Until now a silent install skipped every optional component, so the Homer Suite installer installed FileDir alone, with none of its tools.

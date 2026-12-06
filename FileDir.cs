@@ -6103,7 +6103,6 @@ if (mdiChild == null) return;
 int i = mdiChild.bs.Position;
 string sPath = (string) mdiChild.tbl.DefaultView[i]["Path"];
 if (mdiChild.InZip) {
-App.say("What");
 string sZip = mdiChild.Text;
 string sDir = Path.GetTempFileName();
 App.lsTempFile.Add(sDir);
@@ -6139,18 +6138,22 @@ App.say(Homer.Util.stringPlural("Archive item", iCount));
 foreach (string s in lEntries) App.say(s);
 }
 else {
-// WHAT IT IS, THEN WHAT IT SAYS (kit 1.74.0). The kit recognizes the file by its
-// extension and its bytes -- a .inix or .m3u is text, a file with an unknown
-// extension is text when its bytes are -- and says so first, as its own
-// utterance. You asked, so it speaks even with Extra Speech off.
-Homer.Say.sayForced(Homer.Conversion.describe(sPath));
+// STRAIGHT TO THE CONTENT (6 December 2026, Jamal's ruling). Since kit 1.74.0 this
+// first said what the file is and how large, as its own utterance; that preface
+// came before every reading and was dropped. Question Mark now reads the content at
+// once. The description is said only when there is nothing to read, so a file
+// that cannot be read still says what it is. You asked, so it speaks even with
+// Extra Speech off.
 // PLAIN TEXT, NOT EVEN MARKDOWN (24 November 2026, Jamal's rule): the kit's toSpeech clears
 // pound signs, bullets, table bars, emphasis and link addresses from a document, so the
 // screen reader hears words; source code, settings and data are still spoken as written.
 string sWhy;
 string sContent = Homer.Conversion.toSpeech(sPath, out sWhy);
 if (sContent.Length > 0) Homer.Say.sayForced(Homer.Util.stringConvertQuotes(sContent));
-else if (sWhy.Length > 0) Homer.Say.sayForced(sWhy);
+else {
+Homer.Say.sayForced(Homer.Conversion.describe(sPath));
+if (sWhy.Length > 0) Homer.Say.sayForced(sWhy);
+}
 }
 }
 } // menuQueryWhat_Click method
