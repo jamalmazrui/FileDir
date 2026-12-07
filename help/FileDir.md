@@ -75,8 +75,9 @@ You do not have to download a new version by hand. Press F11 for the Elevate
 Version command, which asks the FileDir project on GitHub what the newest
 release is, tells you what you have and what is available, and offers to
 download and run the installer for you. FileDir also checks for a newer
-version by itself each time it starts, without a sound; when one is there, it
-says "Press F11 to elevate version." a few seconds after its window opens.
+version by itself each time it starts. A few seconds after its window opens, it
+says "F11 to elevate" when a newer one is there, or "Latest version" when
+FileDir is the newest.
 
 ## Introduction
 

@@ -122,7 +122,7 @@ rem corrections that followed it.
 rem 1.65.3: the kit's MediaPlayer.cs, with the move of the player's settings.
 rem 1.349.0 (1 December 2026): Export Type no longer offers the Office 97 formats doc, ppt and xls.
 rem 1.369.0 (3 December 2026): Homer.MenuSpeech, and the suite catalog's Forward Jump, Forward Keywords and Mail File.
-set "kitNeeded=1.411.0"
+set "kitNeeded=1.413.0"
 rem COMPARED IN CMD, WITH NO POWERSHELL AT ALL. Three attempts had PowerShell
 rem parse the two numbers, and every one reported a perfectly good version as
 rem unreadable -- the quoting between cmd and PowerShell was never right, and
