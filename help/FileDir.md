@@ -74,7 +74,9 @@ the change history.
 You do not have to download a new version by hand. Press F11 for the Elevate
 Version command, which asks the FileDir project on GitHub what the newest
 release is, tells you what you have and what is available, and offers to
-download and run the installer for you.
+download and run the installer for you. FileDir also checks for a newer
+version by itself each time it starts, without a sound; when one is there, it
+says "Press F11 to elevate version." a few seconds after its window opens.
 
 ## Introduction
 
@@ -189,7 +191,7 @@ Alt+R lists recent folders -- every folder or zip archive opened since the start
 
 Nine commands on the File menu, after Open Drive and Go to Drive, let you quickly open or go to an existing view on a drive. Drives A through I are associated with the digits 1 through 9. For example, press Alt+1 to go to Drive A or Alt+3 to go to Drive C.
 
-In general, FileDir checks if you are trying to open a folder that already has an open window. If so, it says "Returning and activates that window rather than creating a new one. Press F4 to pick one of the currently open windows from a standard ListBox. Alternatively, Control+Tab or Alt+RightArrow activates the next open window, and Control+Shift+Tab or Alt+LeftArrow activates the previous one. Press Shift+F4 or Alt+NumPad5 to hear the number and titles of all open windows. Press Control+F4 to close the current window, or Control+Shift+F4 to close all windows except the current one. Alt+F4 exits FileDir, and Alt+Shift+F4 restarts Windows (after confirming).
+In general, FileDir checks if you are trying to open a folder that already has an open window. If so, it says "Returning and activates that window rather than creating a new one. Press F4 to pick one of the currently open windows from a standard ListBox. Alternatively, Control+Tab activates the next open window, and Control+Shift+Tab the previous one. Alt+LeftArrow goes back to the folder you were in before, and Alt+RightArrow forward again, as in a browser. Press Shift+F4 or Alt+NumPad5 to hear the number and titles of all open windows. Press Control+F4 to close the current window, or Control+Shift+F4 to close all windows except the current one. Alt+F4 exits FileDir, and Alt+Shift+F4 restarts Windows (after confirming).
 
 As you type in the edit box for specifying a folder, it guesses the input desired based on existing paths, in the way a web browser completes an address as you type. If the path you ultimately entered is not found on disk, the dialog prompts whether to create it. This makes it convenient to copy, move, or unzip files to a new folder with a single command.
 
@@ -693,7 +695,10 @@ Press **Alt+LeftArrow** to return to the folder you were in before, and
 **Alt+RightArrow** to go forward again. They work as they do in a web browser:
 going somewhere new after going back discards the forward path, and a folder
 that has been deleted since you were there is stepped over rather than stopping
-you.
+you. A folder counts as a visit once its window has stayed in front for a
+moment, so a window that only flashes past, as one does when Go to Quick Folder
+closes a window and opens Quick, is not where Alt+LeftArrow takes you. Every
+Homer program with windows uses these two keys the same way.
 
 Press **Alt+R** for Recent Folders to pick from everywhere you have been this
 session, each folder listed once with the most recent first.

@@ -2,6 +2,11 @@
 
 
 
+## 6 December 2026, afternoon -- Alt+LeftArrow after a quick folder, and the version check at start
+
+- **Alt+LeftArrow returns to the folder you left for Quick.** Go to Quick Folder closes the current window and opens Quick, and in between Windows brought another open window to the front for an instant; FileDir took that instant for a visit, so Alt+LeftArrow went to the window that had flashed past. A folder now counts as a visit once its window has stayed in front a third of a second. The history is the kit's, so Alt+LeftArrow and Alt+RightArrow work the same way in every Homer program with windows.
+- **FileDir says when a newer version is out.** At start it checks the web without a sound; when a newer release is there, it says "Press F11 to elevate version."
+
 ## 6 December 2026 -- Question Mark reads at once
 
 - **Say What Content starts with the content.** Question Mark first said what kind of file the item was and how large, then read it. That preface is gone: the reading starts at once. A file with nothing to read still says what it is, and why. In a zip archive, the word "What" that came first is gone too.

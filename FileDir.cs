@@ -226,7 +226,8 @@ public static string sTextEditor = "EdSharp.exe";
 public static string sWordProcessor = "WinWord.exe";
 public static string sTempFile;
 public static List<string> lsTempFile = new List<string>();
-public static List<string> lsRecentDirs = new List<string>();
+// THE HISTORY IS THE KIT'S WindowHistory (6 December 2026), so Back and Forward work alike in every Homer MDI app.
+public static List<string> lsRecentDirs { get { return Homer.WindowHistory.lsVisits; } }
 
 // WHERE THE HISTORY IS KEPT, and why it needed rebuilding.
 //
@@ -240,35 +241,18 @@ public static List<string> lsRecentDirs = new List<string>();
 //
 // recordVisit is now called from the one place every arrival passes through, so
 // it does not matter how a folder was reached.
-public static int iHistoryAt = -1;
-public static bool bReplaying = false;
+// THE VISIT THAT FLASHED PAST (6 December 2026, Jamal: "if I pick a quick folder and then want to return to the folder
+// previously, Alt+LeftArrow does not get me there"). Go to Quick Folder closes the current window, then opens Quick;
+// in between, Windows brings another open window to the front for an instant, and that instant was recorded, so Back
+// from Quick went to the window that had flashed past. The kit's WindowHistory now records a folder only once its
+// window has stayed in front for a third of a second, and keeps the list, the place in it and the replay flag.
+public static int iHistoryAt { get { return Homer.WindowHistory.iAt; } set { Homer.WindowHistory.iAt = value; } }
+public static bool bReplaying { get { return Homer.WindowHistory.bReplaying; } set { Homer.WindowHistory.bReplaying = value; } }
 
 public static void recordVisit(string sPath) {
-// Add a folder to the history, unless this arrival IS the history moving.
-//
-// Going back must not itself be recorded, or Back and Forward would chase each
-// other: every step back would append a new entry and there would never be
-// anywhere forward to go. bReplaying says "this arrival came from the history",
-// and the pointer is moved by the command instead.
-if (bReplaying) return;
+// Add a folder to the history once it has stayed in front, unless this arrival IS the history moving.
 if (sPath == null || sPath.Trim().Length == 0) return;
-
-// Arriving where you already are is not a visit. Refreshing a folder, or
-// activating the window that is already in front, would otherwise fill the
-// history with the same entry.
-if (iHistoryAt >= 0 && iHistoryAt < lsRecentDirs.Count
-&& Homer.Util.stringEquiv(lsRecentDirs[iHistoryAt], sPath)) return;
-
-// Anything ahead of the current position is discarded, as a browser does:
-// going back three folders and then somewhere new makes a new branch, and the
-// old forward path is no longer reachable or wanted.
-if (iHistoryAt >= 0 && iHistoryAt < lsRecentDirs.Count - 1)
-lsRecentDirs.RemoveRange(iHistoryAt + 1, lsRecentDirs.Count - iHistoryAt - 1);
-
-lsRecentDirs.Add(sPath);
-// A long session should not grow without limit.
-while (lsRecentDirs.Count > 200) lsRecentDirs.RemoveAt(0);
-iHistoryAt = lsRecentDirs.Count - 1;
+Homer.WindowHistory.visit(sPath);
 } // recordVisit method
 
 public static string[] recentDistinct() {
@@ -2956,37 +2940,16 @@ goHistory_Helper(1, "forward");
 } // MenuFileGoForward_Click method
 
 void goHistory_Helper(int iStep, string sWay) {
-// Move one place along the history and go there.
-//
-// The arrival is marked as a replay, so recordVisit leaves the history alone
-// and the pointer is the only thing that moves. Without that, going back would
-// append the place it went to, and there would never be anywhere forward.
-int iWant = App.iHistoryAt + iStep;
-if (App.lsRecentDirs.Count == 0 || iWant < 0 || iWant >= App.lsRecentDirs.Count) {
-App.say("No folder " + sWay + ".", true);
-return;
-}
-
-// A folder deleted or a drive unplugged since the visit is stepped over rather
-// than reported as a dead end, so one stale entry does not block the way back.
-while (iWant >= 0 && iWant < App.lsRecentDirs.Count && !App.itemExists(App.lsRecentDirs[iWant]))
-iWant += iStep;
-if (iWant < 0 || iWant >= App.lsRecentDirs.Count) {
-App.say("No folder " + sWay + " that still exists.", true);
-return;
-}
-
-string sPath = App.lsRecentDirs[iWant];
-App.iHistoryAt = iWant;
+// Move one place along the history and go there, through the kit's WindowHistory: a folder closed since the visit is
+// opened again, and one deleted, or on a drive unplugged, is stepped over.
+Homer.WindowHistory.go(iStep,
+delegate(string sPath) { return App.itemExists(sPath); },
+delegate(string sPath) {
 App.say(Path.GetFileName(sPath.TrimEnd(Path.DirectorySeparatorChar)));
-App.bReplaying = true;
-try {
 activate_Helper(sPath);
-}
-finally {
-// Cleared whatever happened, or every later visit would go unrecorded.
-App.bReplaying = false;
-}
+return true;
+},
+"folder");
 } // goHistory_Helper method
 
 void menuFileRecentFolders_Click(object sender, EventArgs e) {
