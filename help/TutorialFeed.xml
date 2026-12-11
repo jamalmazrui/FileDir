@@ -5,7 +5,7 @@
     <link>Tutorials.htm</link>
     <description>Short simulated walks through FileDir and the Player, for people who work by ear. Each one is a few minutes, with something to try at the end.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 17:08:32 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 01:51:38 +0000</lastBuildDate>
     <itunes:author>Jamal Mazrui</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Technology"/>
@@ -96,8 +96,8 @@
       <description>Nothing is needed. Full transcript: Tutorials.htm#0i-9-conclusion</description>
       <link>Tutorials.htm#0i-9-conclusion</link>
       <guid isPermaLink="false">homer-tutorial_9_conclusion</guid>
-      <enclosure url="tutorials/9_Conclusion.mp3" length="1481607" type="audio/mpeg"/>
-      <itunes:duration>00:03:36</itunes:duration>
+      <enclosure url="tutorials/9_Conclusion.mp3" length="2049491" type="audio/mpeg"/>
+      <itunes:duration>00:05:03</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>

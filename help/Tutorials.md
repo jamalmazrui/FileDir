@@ -1825,19 +1825,121 @@ Screen reader:
 
 - The folder, the line, and how many files are marked; the bottom of the window. Shift plus Z says it.
 
-### Step 25
+### Step 25: Control+F1
 
-F1 opens the guide, the whole of FileDir in one document, from inside the program. Shift plus F1 says what the control with focus does. Control plus Shift plus F1 opens the history of changes. Alt plus F1 says the version.
+Last, help: built in, and the same in every Homer program. With the Key Describer on, Control plus F1, each help key says what it does instead of doing it.
 
-### Step 26
+Screen reader:
+
+- Key Describer On
+
+### Step 26: F1
+
+The guide.
+
+Screen reader:
+
+- Documentation|F1|Open the FileDir guide.
+
+The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
+
+### Step 27: Alt+Shift+F1
+
+The quick start.
+
+Screen reader:
+
+- ReadMe|Alt plus Shift plus F1|Open the quick start.
+
+The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
+
+### Step 28: Control+Shift+F1
+
+What changed, newest first.
+
+Screen reader:
+
+- History of Changes|Control plus Shift plus F1|Open the history of FileDir's changes, newest first.
+
+The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
+
+### Step 29: Alt+F1
+
+The version.
+
+Screen reader:
+
+- About|Alt plus F1|Say FileDir's version and release date.
+
+The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
+
+### Step 30: Shift+F1
+
+What the control or the item with focus is.
+
+Screen reader:
+
+- What This Does|Shift plus F1|Say what the control with focus does, or what the item you are on in a list is.
+
+The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
+
+### Step 31: Control+Slash
+
+Where you are; pressed twice, every key, in a window you can search.
+
+Screen reader:
+
+- Where Am I|Control plus slash|Say where you are, what has focus and its keys.
+
+The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
+
+### Step 32: Alt+F12
+
+These walks.
+
+Screen reader:
+
+- Play Tutorials|Alt plus F12|Play the spoken tutorials.
+
+The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
+
+### Step 33: Alt+F10
+
+Every command in one list, with its key, to search.
+
+Screen reader:
+
+- Alternate Menu|Alt plus F10|Pick any command from one list, in menu, name or key order.
+
+The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
+
+### Step 34: Shift+F10
+
+Commands that have no key, each with a letter.
+
+Screen reader:
+
+- Context Menu|Shift plus F10|Pick from a menu of the commands that have no key.
+
+The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
+
+### Step 35: Control+F1
+
+Control plus F1 again, and keys act again. The commands with no key, such as Hotkeys, the tutorials' text and this version's announcement, are on the Help menu and in Alt plus F10.
+
+Screen reader:
+
+- No Key Describer
+
+### Step 36
 
 The ReadMe is the short start; the guide is the reference; Hotkeys lists every key three ways. All three are in the help folder of the installation, and on the project's GitHub page.
 
-### Step 27
+### Step 37
 
 F11 checks for a newer version and offers to install it. The project is at github dot com, slash JamalMazrui, slash FileDir.
 
-### Step 28
+### Step 38
 
 FileDir is one of the Homer Tools, free programs for working by ear: EdSharp for text, FileDir for files, DbDo for data. They share their keys and their player, so learning one is most of learning the next.
 

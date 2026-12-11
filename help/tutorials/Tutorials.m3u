@@ -1,4 +1,4 @@
-﻿#EXTM3U
+#EXTM3U
 #EXTINF:156,0 - Overview
 0_Overview.mp3
 #EXTINF:272,1 - User Interface
@@ -17,5 +17,5 @@
 7_Convert_Between_Formats.mp3
 #EXTINF:213,8 - Ask About a File
 8_Ask_About_a_File.mp3
-#EXTINF:216,9 - Conclusion
+#EXTINF:303,9 - Conclusion
 9_Conclusion.mp3

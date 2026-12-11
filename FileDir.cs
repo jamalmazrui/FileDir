@@ -2237,6 +2237,21 @@ void menuFileGoToDrive_Click(object sender, EventArgs e) {
 openDrive_Helper("Go to drive");
 } // menuFileGoToDrive_Click method
 
+// SHIFT+F1 HELPERS FOR PICK LISTS (10 December 2026, Jamal: "Shift+F1 ... gives information about that specific
+// item"). The kit describes a path, a drive, a context menu's action and a Send To target by itself; this adds what
+// only FileDir knows.
+
+// folderHint_Helper: a list of folder names standing for whole paths: the path, then what the kit says of it.
+Func<string, string> folderHint_Helper(string[] aNames, string[] aPaths) {
+Func<string, string> fPath = Homer.LbcHints.valuesHint(aNames, aPaths);
+return delegate(string sItem) {
+int iAt = Array.IndexOf(aNames, sItem);
+string sPath = iAt >= 0 && iAt < aPaths.Length ? aPaths[iAt] : "";
+string sHint = fPath(sItem);
+return sPath.Length == 0 ? sHint : sPath + (sHint.Length > 0 ? ". " + sHint : "");
+};
+}
+
 void openDrive_Helper(string sLabel) {
 App.say(sLabel);
 bool bOpen = sLabel.StartsWith("Open") ? true : false;
@@ -2708,7 +2723,8 @@ iIndex = 0;
 App.sFileFindText = sText;
 App.sFileFindFilterText = sFilter;
 //Homer.LbcAsk.show(App.sFileFindText, App.sFileFindFilterText);
-sName = Homer.LbcAsk.listDialog("Pick", "", aNames, true, iIndex);
+// SHIFT+F1 ON A FOUND FILE (10 December 2026): its size and when it changed, from its path.
+sName = Homer.LbcAsk.listDialog("Pick", "", aNames, true, iIndex, Homer.LbcHints.valuesHint(aNames, aPaths));
 if (sName.Length == 0) return;
 
 int iName = Array.IndexOf(aNames, sName);
@@ -2967,7 +2983,8 @@ Array.Reverse(aDirs);
 aNames = new string[aDirs.Length];
 for (int i = 0; i < aNames.Length; i++) aNames[i] = (aDirs[i].EndsWith(@":\") ? aDirs[i] : Path.GetFileName(aDirs[i]));
 //Array.Sort(aDirs, aNames);
-sName = Homer.LbcAsk.listDialog("Pick", "", aNames, true, 0);
+// Shift+F1 on a recent folder: its whole path, then what it holds and when it changed (10 December 2026).
+sName = Homer.LbcAsk.listDialog("Pick", "", aNames, true, 0, folderHint_Helper(aNames, aDirs));
 if (sName.Length == 0) return;
 
 int iName = Array.IndexOf(aNames, sName);
@@ -3004,7 +3021,7 @@ j++;
 }
 string[]aPaths = sPathList.Trim().Split('\n');
 aNames = sNameList.Trim().Split('\n');
-sName = Homer.LbcAsk.listDialog("Pick", "", aNames, false, 0);
+sName = Homer.LbcAsk.listDialog("Pick", "", aNames, false, 0, Homer.LbcHints.valuesHint(aNames, aPaths));
 if (sName == "") return;
 
 int iIndex = Array.IndexOf(aNames, sName);
@@ -3043,7 +3060,8 @@ string[] aTitles = sTitleList.Trim().Split('\n');
 string[] aNames = new string[aTitles.Length];
 for (int i = 0; i < aNames.Length; i++) aNames[i] = (aTitles[i].EndsWith(@":\") ? aTitles[i] : Path.GetFileName(aTitles[i]));
 Array.Sort(aTitles, aNames);
-string sName = Homer.LbcAsk.listDialog("Pick", "", aNames, true, 0);
+// Shift+F1 on a window: the folder it shows, then what that folder holds (10 December 2026).
+string sName = Homer.LbcAsk.listDialog("Pick", "", aNames, true, 0, folderHint_Helper(aNames, aTitles));
 //string sName = Lbc.Pick("Pick", aNames, true, 0);
 if (sName == "") return;
 int iName = Array.IndexOf(aNames, sName);
@@ -6427,7 +6445,7 @@ aVerbs[aVerbs.Length - 1] = "Open With...";
 
 string[] aNames = new string[aVerbs.Length];
 for (int iVerb = 0; iVerb < aVerbs.Length; iVerb++) aNames[iVerb] = aVerbs[iVerb].Replace("&", "");
-string sName = Homer.LbcAsk.listDialog("Pick", "", aNames, true, 0);
+string sName = Homer.LbcAsk.listDialog("Pick", "", aNames, true, 0, Homer.LbcHints.verbHint);
 if (sName == "") return;
 
 int i = Array.IndexOf(aNames, sName);
@@ -6479,7 +6497,7 @@ string[]aLinks = Directory.GetFiles(sDir);
 string sNameList = "";
 foreach (string s in aLinks) sNameList += Path.GetFileNameWithoutExtension(s) + "\n";
 string[]aNames = sNameList.Trim().Split('\n');
-string sName = Homer.LbcAsk.listDialog("Pick", "", aNames, true, 0);
+string sName = Homer.LbcAsk.listDialog("Pick", "", aNames, true, 0, Homer.LbcHints.sendToHint);
 if (sName == "") return;
 
 int i = Array.IndexOf(aNames, sName);
@@ -6583,7 +6601,12 @@ int iFound = Array.IndexOf(aLabels, sRemembered);
 if (iFound >= 0) iIndex = iFound;
 }
 bool bSort = false;
-string sPicked = Homer.LbcAsk.pick("Pick", aLabels, bSort, iIndex);
+// Shift+F1 on a format: what it makes, and the tools the kit tries in order (10 December 2026).
+string sSourceForHint = sDriver;
+string sPicked = Homer.LbcAsk.pick("Pick", aLabels, null, bSort, iIndex, delegate(string sItem) {
+if (sItem.StartsWith("Play list")) return "Makes one .m3u play list of the sound and video files, to play them in order.";
+return Homer.Conversion.targetHint(sSourceForHint, sItem);
+});
 if (sPicked.Length == 0) return;
 App.writeValue(App.sIniFile, "Data", sKey, sPicked);
 int iTarget = Array.IndexOf(aLabels, sPicked);
@@ -7550,7 +7573,10 @@ string sWhat = App.readValue(App.sIniFile, "Data", "MediaDownloadWhat", aWhat[0]
 int iWhat = Array.IndexOf(aWhat, sWhat);
 if (iWhat < 0) iWhat = 0;
 bool bSort = false;
-sWhat = Homer.LbcAsk.pick("Pick", aWhat, bSort, iWhat);
+sWhat = Homer.LbcAsk.pick("Pick", aWhat, null, bSort, iWhat, delegate(string sItem) {
+return sItem.StartsWith("Sound") ? "Saves only the sound, as an MP3 file, which is smaller and plays anywhere."
+: "Saves the video with its sound, in the best quality offered.";
+});
 if (sWhat.Length == 0) return;
 App.writeValue(App.sIniFile, "Data", "MediaDownloadWhat", sWhat);
 
@@ -7606,7 +7632,10 @@ string sHow = App.readValue(App.sIniFile, "Data", "WebDownloadHow", aHow[0]);
 int iHow = Array.IndexOf(aHow, sHow);
 if (iHow < 0) iHow = 0;
 bool bSortHow = false;
-sHow = Homer.LbcAsk.pick("Pick", aHow, bSortHow, iHow);
+sHow = Homer.LbcAsk.pick("Pick", aHow, null, bSortHow, iHow, delegate(string sItem) {
+return sItem.StartsWith("Download") ? "Uses yt-dlp to save the video or sound this page plays, as a streaming site offers it."
+: "Lists every file this page links to, so you can choose which to download.";
+});
 if (sHow.Length == 0) return;
 App.writeValue(App.sIniFile, "Data", "WebDownloadHow", sHow);
 if (sHow == aHow[0]) {
@@ -9122,7 +9151,7 @@ App.say("No actions available for this file type.");
 return;
 }
 
-string sChoice = Homer.LbcAsk.listDialog("Pick", "", aVerbs, true, 0);
+string sChoice = Homer.LbcAsk.listDialog("Pick", "", aVerbs, true, 0, Homer.LbcHints.verbHint);
 if (sChoice == "") return;
 process.StartInfo.Verb = sChoice;
 if (mdiChild.InZip) {

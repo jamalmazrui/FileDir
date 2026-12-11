@@ -1,0 +1,28 @@
+﻿; itemHints.inix -- a live test of a new feature: Shift+F1 on an item of a pick list says what that item is.
+;
+; WHY (10 December 2026, Jamal: "Go ahead ... consistently and comprehensively"). Kit 1.441.0 describes a drive, a path
+; standing behind a name, a context menu's action and a Send To target; FileDir gives its own lists those describers.
+; This test opens Open Drive and listens for a drive's free space, then Current Windows and listens for the folder.
+;
+; New = the day the feature came: the kit plays a test this new after any change to FileDir's code, for three weeks.
+; Play it by hand with: scripts\runMacro scripts\tests\itemHints.inix
+
+FileTask = macroScript
+App = FileDir
+Name = Shift+F1 says what a pick list's item is
+Listen = 8
+New = 2026-12-10
+
+[steps]
+; OPEN DRIVE lists the drives by letter, kind and label; Shift+F1 says the drive's free space, size and file system.
+Open Drive
+Expect window Pick
+Press Shift+F1
+Expect speech free | drive | not ready
+Press Escape
+; CURRENT WINDOWS lists the open folder windows by name; Shift+F1 says the folder's path and what it holds.
+Current Windows
+Expect window Pick
+Press Shift+F1
+Expect speech folder | file
+Press Escape

@@ -68,8 +68,10 @@ already marked:
 - **Open the user guide.** This is the one box that is not marked to begin with.
 
 You can install a new version straight over an older one. Press Alt+F1 for the
-About box, which gives the version number and release date. Press Shift+F1 for
-the change history.
+About box, which gives the version number and release date. Press
+Control+Shift+F1 for the change history. Shift+F1 says what the control with
+focus does; in a pick list, such as Open Drive or Recent Folders, it says what
+the item you are on is, such as a drive's free space or a folder's contents.
 
 You do not have to download a new version by hand. Press F11 for the Elevate
 Version command, which asks the FileDir project on GitHub what the newest
