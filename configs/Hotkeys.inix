@@ -39,6 +39,7 @@ Filter Items=Control+F, Show only the items whose names match
 Clear Filter=Control+Shift+F, Show every item again, staying on the current one
 File Find=Alt+Shift+F, Find files by name and content in this folder and below, and go to one
 Web Download=Alt+Shift+W, Download files linked from a web page
+Save Main Content=, Save the main content of the marked web pages, or the current one, without menus and sidebars
 Go to Folder=Control+G, Go to folder in same window
 Go to Special Folder=Control+Shift+G, Go to a Windows special folder you pick
 Go to Virtual Folder=Alt+Shift+G, Open a virtual folder definition in same window

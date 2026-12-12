@@ -2,6 +2,11 @@
 
 
 
+## 12 December 2026 -- the main content of web pages
+
+- **The question mark reads a web page's article.** On a saved web page, Say What Content now says the page's title and then its main content, without the menus, banners, sidebars and footers that came first before. It uses the kit's own code, with no outside program, so every Homer app that speaks a web page does the same.
+- **Save Main Content is new,** on the Misc menu and the Context Menu (Shift+F10). It saves the article of the marked web pages or internet shortcuts, or the current one, as a new page named with " main", the work KeyLine's mainly and mainer did. With no page marked or current, it asks for a web address.
+
 ## 11 December 2026, afternoon -- Shift+F1 in menus
 
 - **Shift+F1 on a menu item says its description.** Open any menu, or the Context Menu with Shift+F10, arrow to a command, and press Shift+F1: you hear what it does in full, the summary and then the longer description where there is one, as the Alternate Menu shows them. On a submenu it says how many items it holds. It works through the menu's own keyboard events, a supported part of Windows Forms, with nothing reaching below it.

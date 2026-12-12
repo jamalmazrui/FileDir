@@ -1503,6 +1503,7 @@ public HomerToolStripMenuItem menuMiscCommandPrompt;
 public HomerToolStripMenuItem menuMiscExplorerDir;
 public HomerToolStripMenuItem menuMiscOpenInDbDo;
 public HomerToolStripMenuItem menuMiscWebDownload;
+public HomerToolStripMenuItem menuMiscSaveMainContent;
 public HomerToolStripMenuItem menuMiscEvaluate;
 public HomerToolStripMenuItem menuMiscConvertUnits;
 public HomerToolStripMenuItem menuMiscStartTimer;
@@ -1836,6 +1837,9 @@ menuMiscCommandPrompt = menu_Helper("Open Command Prompt", "Control+Backslash", 
 menuMiscExplorerDir = menu_Helper("Open in Explorer", "Alt+Backslash", menuMiscExplorerDir_Click);
 menuMiscOpenInDbDo = menu_Helper("Open in DbDo", "Control+Shift+Backslash", menuMiscOpenInDbDo_Click);
 menuMiscWebDownload = menu_Helper("Web Download ...", "Alt+Shift+W", menuMiscWebDownload_Click);
+// SAVE MAIN CONTENT (12 December 2026, from KeyLine's mainly and mainer). No key: the Context Menu (Shift+F10) offers it,
+// as it does every command without one.
+menuMiscSaveMainContent = menu_Helper("Save Main Content ...", "", menuMiscSaveMainContent_Click);
 menuMiscEvaluate = menu_Helper("Evaluate Expression ...", "Control+Equals", menuMiscEvaluate_Click);
 menuMiscConvertUnits = menu_Helper("Convert Units ...", "Control+3", menuMiscConvertUnits_Click);
 // THE TIMER KEYS (15 November 2026, the keyboard audit's A15, agreed by Claude and ChatGPT). Alt+Control is for Windows
@@ -1872,7 +1876,7 @@ menuMiscNetworkConnections = menu_Helper("Network Connections ...", "", MenuMisc
 // NO KEY (21 November 2026): formatting a disk is rare and cannot be undone, so it is on the Misc menu only.
 menuMiscVolumeFormat = menu_Helper("Volume Format ...", "", menuMiscVolumeFormat_Click);
 menuMiscWindowsControlPanel = menu_Helper("Windows Control Panel ...", "Control+Shift+W", MenuMiscWindowsControlPanel_Click);
-menuMisc.DropDownItems.AddRange(new ToolStripItem[] {menuMiscConfigurationOptions, menuMiscEnvironmentVariables, menuMiscRecycleToggle, menuMiscOpenRecycleBin, menuMiscDateOrder, menuMiscReverseDateOrder, menuMiscAlphaOrder, menuMiscReverseAlphaOrder, menuMiscSizeOrder, menuMiscReverseSizeOrder, menuMiscTypeOrder, menuMiscReverseTypeOrder, menuMiscSendToWordProcessor, menuMiscSendToTextEditor, menuMiscOutputTagged, menuMiscAppendTagged, menuMiscConvertEncodingTagged, menuMiscTranslateTagged, menuMiscExtractTagged, menuMiscMailAttachTagged, menuMiscZipTagged, menuMiscZipTaggedThenDelete, menuMiscZipList, menuMiscUnarchiveTagged, menuMiscUnarchiveTaggedWithoutSubfolders, menuMiscUnarchiveTaggedToSameName, menuMiscUnarchivePassword, menuMiscCommandPrompt, menuMiscExplorerDir, menuMiscOpenInDbDo, menuMiscWebDownload, menuMiscEvaluate, menuMiscConvertUnits, menuMiscStartTimer, menuMiscStopTimer, menuMiscChatWithAI, menuMiscChatAboutFile, menuMiscPlayFolder, menuMiscRecordPlayback, menuMiscIterateProcesses, menuMiscInquireDifferences, menuMiscNetworkConnections, menuMiscVolumeFormat, menuMiscWindowsControlPanel, menuFilePrintTagged});
+menuMisc.DropDownItems.AddRange(new ToolStripItem[] {menuMiscConfigurationOptions, menuMiscEnvironmentVariables, menuMiscRecycleToggle, menuMiscOpenRecycleBin, menuMiscDateOrder, menuMiscReverseDateOrder, menuMiscAlphaOrder, menuMiscReverseAlphaOrder, menuMiscSizeOrder, menuMiscReverseSizeOrder, menuMiscTypeOrder, menuMiscReverseTypeOrder, menuMiscSendToWordProcessor, menuMiscSendToTextEditor, menuMiscOutputTagged, menuMiscAppendTagged, menuMiscConvertEncodingTagged, menuMiscTranslateTagged, menuMiscExtractTagged, menuMiscMailAttachTagged, menuMiscZipTagged, menuMiscZipTaggedThenDelete, menuMiscZipList, menuMiscUnarchiveTagged, menuMiscUnarchiveTaggedWithoutSubfolders, menuMiscUnarchiveTaggedToSameName, menuMiscUnarchivePassword, menuMiscCommandPrompt, menuMiscExplorerDir, menuMiscOpenInDbDo, menuMiscWebDownload, menuMiscSaveMainContent, menuMiscEvaluate, menuMiscConvertUnits, menuMiscStartTimer, menuMiscStopTimer, menuMiscChatWithAI, menuMiscChatAboutFile, menuMiscPlayFolder, menuMiscRecordPlayback, menuMiscIterateProcesses, menuMiscInquireDifferences, menuMiscNetworkConnections, menuMiscVolumeFormat, menuMiscWindowsControlPanel, menuFilePrintTagged});
 // Say Unarchive Test is made with the Misc commands, beside its Unarchive family, and shown on the Say menu.
 menuQuery.DropDownItems.Add(menuMiscUnarchiveTest);
 
@@ -6923,6 +6927,84 @@ if (lsParts.Count > 1)
 sAnswer = "(Answered from the first part of the file only; it was too long to send whole.)\r\n\r\n" + sAnswer;
 Homer.LbcAsk.answerDialog(sTitle, "&Answer", sAnswer.Trim());
 } // MenuMiscChatAboutFile_Click method
+
+void menuMiscSaveMainContent_Click(object sender, EventArgs e) {
+// SAVE MAIN CONTENT (12 December 2026, Jamal: "Try to incorporate the capabilities of these utilities in Homer apps").
+// KeyLine's mainly (Python's readability) and mainer (readabilipy, or Edge's immersive reader through Playwright) cut a
+// web page down to its article. This does it with the kit's own .NET code, PageHtml.mainContent, which the
+// question mark also uses to read a page: the page's main or article section, else the block that holds most of its
+// paragraph text, without menus, banners, sidebars and footers.
+//
+// What it works on: the marked items, or the current one (Marked or Current asks, as every batch command does). A saved
+// page (.htm, .html, .xhtml) is read from disk; an internet shortcut (.url) is fetched from its address. When none of
+// them is either, it asks for a web address, as mainer took one. Each result is "<name> main.htm" in this folder, a
+// Homer page with the page's title as its heading; a name already taken gets another. Nothing is overwritten.
+if (abortInZip()) return;
+string sTitle = "Save Main Content";
+App.say(sTitle);
+FolderWindow mdiChild = App.frame.getActiveChild();
+if (mdiChild == null) return;
+string sDir = Path_Helper();
+if (File.Exists(sDir)) sDir = Path.GetDirectoryName(sDir);
+if (!Directory.Exists(sDir)) sDir = Directory.GetCurrentDirectory();
+string[] aDirs, aFiles;
+string[] aPaths = list_Helper(out aDirs, out aFiles, 1);
+List<string> lsPages = new List<string>();
+foreach (string sPath in aPaths) {
+string sExt = Path.GetExtension(sPath).ToLowerInvariant();
+if (File.Exists(sPath) && (sExt == ".htm" || sExt == ".html" || sExt == ".xhtml" || sExt == ".url")) lsPages.Add(sPath);
+}
+if (lsPages.Count == 0) {
+string sAddress = "";
+try { if (Clipboard.ContainsText() && Regex.IsMatch(Clipboard.GetText().Trim(), @"^https?://\S+$", RegexOptions.IgnoreCase)) sAddress = Clipboard.GetText().Trim(); } catch (Exception) { }
+sAddress = Homer.LbcAsk.input(sTitle, "&Web address", sAddress, "MainContentAddress").Trim();
+if (sAddress.Length == 0) return;
+if (!Regex.IsMatch(sAddress, @"^https?://", RegexOptions.IgnoreCase)) sAddress = "https://" + sAddress;
+lsPages.Add(sAddress);
+}
+int iDone = 0, iFailed = 0;
+string sLast = "";
+for (int i = 0; i < lsPages.Count; i++) {
+string sSource = lsPages[i];
+try {
+string sRaw, sName;
+if (Regex.IsMatch(sSource, @"^https?://", RegexOptions.IgnoreCase) || Path.GetExtension(sSource).ToLowerInvariant() == ".url") {
+string sAddress = sSource;
+if (File.Exists(sSource)) {
+Match oUrl = Regex.Match(File.ReadAllText(sSource), @"^\s*URL\s*=\s*(\S+)", RegexOptions.Multiline | RegexOptions.IgnoreCase);
+if (!oUrl.Success) { App.say(Path.GetFileName(sSource) + " holds no web address"); iFailed++; continue; }
+sAddress = oUrl.Groups[1].Value;
+}
+App.say("Fetching " + (lsPages.Count > 1 ? (i + 1) + " of " + lsPages.Count : sAddress));
+string sFinal;
+sRaw = Homer.Web.getPage(sAddress, out sFinal);
+sName = Homer.PageHtml.pageTitle(sRaw);
+if (sName.Length == 0) sName = File.Exists(sSource) ? Path.GetFileNameWithoutExtension(sSource) : Homer.Web.nameFromUrl(sAddress);
+}
+else {
+if (lsPages.Count > 1) App.say((i + 1) + " of " + lsPages.Count);
+sRaw = Homer.PageHtml.readPage(sSource);
+sName = Path.GetFileNameWithoutExtension(sSource);
+}
+sName = Homer.Web.sanitizeName(sName).Trim();
+if (sName.Length == 0) sName = "page";
+if (sName.Length > 80) sName = sName.Substring(0, 80).Trim();
+string sTarget = Homer.Web.uniquePath(Path.Combine(sDir, sName + " main.htm"));
+string sHow = Homer.PageHtml.convertMainFromHtml(sRaw, sTarget, sName);
+Homer.Log.info(sTitle + ": " + sSource + " -> " + sTarget + ", found by " + sHow);
+sLast = sTarget;
+iDone++;
+}
+catch (Exception ex) {
+Homer.Log.info(sTitle + ": " + sSource + " failed: " + ex.Message);
+App.say(Path.GetFileName(sSource) + ": " + ex.Message);
+iFailed++;
+}
+}
+refreshFolder_Helper(mdiChild);
+if (iDone == 1 && sLast.Length > 0) App.say("Saved " + Path.GetFileName(sLast) + (iFailed > 0 ? ", " + iFailed + " failed" : ""), true);
+else App.say(Homer.Util.stringPlural("page", iDone) + " saved" + (iFailed > 0 ? ", " + iFailed + " failed" : ""), true);
+} // menuMiscSaveMainContent_Click method
 
 void MenuMiscTranslateTagged_Click(object sender, EventArgs e) {
 // Translate the tagged files, or the current one, with a language model
