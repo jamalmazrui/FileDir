@@ -394,7 +394,7 @@ Shift+Space tells you what items are currently checked. Alt+A says the address o
 
 ## Miscellaneous Commands
 
-Miscellaneous commands do not fit neatly into previous categories. Use the Edit Settings command, Alt+Shift+E, to configure FileDir options such as the word processor invoked with Control+W or the text editor invoked with Control+T. To change the settings file itself in your text editor, press the Settings file button in that dialog, Alt+F.
+Miscellaneous commands do not fit neatly into previous categories. Use the Edit Settings command, Alt+Shift+E, to configure FileDir options such as the word processor invoked with Control+W or the text editor invoked with Control+T. In the Text Editor and Word Processor fields, Control+F2, F4 or Alt+DownArrow opens the Windows Open dialog to choose the program; in RecycleWithDelete, DirsBeforeFiles and ZipOpener, the same keys offer Yes or No. To change the settings file itself in your text editor, press the Settings file button in that dialog, Alt+F.
 
 With the optional JAWS scripts, you can toggle a speech setting of reading all or no punctuation using JAWSKey plus the grave accent at the top left of the main keypad (U.S. keyboard). All punctuation is useful when reading carefully for details, whereas no punctuation is useful when reading quickly for concepts.
 

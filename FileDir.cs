@@ -6174,7 +6174,12 @@ void menuMiscOptions_Click(object sender, EventArgs e) {
 string[] aFields = {"&Text Editor", "&Word Processor", "&LogInUserName", "&Password", "&SenderAddress", "&OutgoingServer", "&UnarchivePassword", "&RecycleWithDelete", "&DirsBeforeFiles", "&ZipOpener"};
 string[] aValues = {App.sTextEditor, App.sWordProcessor, App.sUserName, App.sPassword, App.sSenderAddress, App.sOutgoingServer, App.sUnarchivePassword, (App.Recycle ? "y" : "n"), (App.DirsBeforeFiles ? "y" : "n"), (App.bZipOpener ? "y" : "n")};
 string sFileButton;
-string[] sResultList = Homer.LbcAsk.settingsDialog("Edit Settings", aFields, aValues, new string[] {"Settings &file"}, out sFileButton);
+// CONTROL+F2 PICKS A VALUE (12 December 2026, kit 1.456.0), as in every Homer app's Edit Settings: the two programs
+// in the Windows Open dialog, the three yes-or-no settings from Yes and No; the sign-in fields stay typed.
+Homer.LbcAsk.SettingPicker pickProgram = Homer.LbcAsk.filePicker();
+Homer.LbcAsk.SettingPicker pickYesNo = Homer.LbcAsk.yesNoPicker();
+Homer.LbcAsk.SettingPicker[] aPickers = {pickProgram, pickProgram, null, null, null, null, null, pickYesNo, pickYesNo, pickYesNo};
+string[] sResultList = Homer.LbcAsk.settingsDialog("Edit Settings", aFields, aValues, new string[] {"Settings &file"}, aPickers, out sFileButton);
 if (sFileButton != "") {
 menuMiscManualOptions_Click(sender, e);
 return;

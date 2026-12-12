@@ -1,6 +1,6 @@
 ﻿# FileDir Hotkeys
 
-**Version 5.0.283**  
+**Version 5.0.284**  
 Copyright 2006-2026 by Jamal Mazrui  
 MIT License
 

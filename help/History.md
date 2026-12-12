@@ -2,6 +2,10 @@
 
 
 
+## 12 December 2026, afternoon -- picking settings
+
+- **Control+F2 picks a value in Edit Settings.** In the Text Editor and Word Processor fields it opens the Windows Open dialog to choose the program, and in RecycleWithDelete, DirsBeforeFiles and ZipOpener it offers Yes or No. F4 and Alt+DownArrow do the same, and typing still works, as in EdSharp and DbDo. Needs HomerDev 1.456.0.
+
 ## 12 December 2026 -- the main content of web pages
 
 - **The question mark reads a web page's article.** On a saved web page, Say What Content now says the page's title and then its main content, without the menus, banners, sidebars and footers that came first before. It uses the kit's own code, with no outside program, so every Homer app that speaks a web page does the same.
