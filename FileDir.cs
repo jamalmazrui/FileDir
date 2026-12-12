@@ -1980,6 +1980,14 @@ this.KeyPreview = true;
 //this.Load += delegate(object sender, EventArgs e) {FolderWindow form = new FolderWindow(this, sDir, sOrder, sFilter, sZip);};
 this.Load += delegate(object sender, EventArgs e) {FolderWindow mdiChild = new FolderWindow(this, sDir, sOrder, sFilter, sZip, aPaths);};
 this.MainMenuStrip = menuMain;
+// SHIFT+F1 ON A MENU ITEM (11 December 2026): the item's description, through the kit's MenuSpeech, which watches the
+// menu's own KeyDown, a supported Windows Forms event; the Context Menu (Shift+F10) is the kit's and watches itself.
+Homer.MenuSpeech.fDescribeItem = delegate(ToolStripItem oItem) {
+HomerToolStripMenuItem mi = oItem as HomerToolStripMenuItem;
+if (mi == null || mi.HasDropDownItems || string.IsNullOrEmpty(mi.Name)) return "";
+return mi.getKeySummary()[2];
+};
+Homer.MenuSpeech.watchHelp(menuMain);
 //this.Size = new Size(440, 600);
 this.Size = new Size(600, 600);
 this.WindowState = FormWindowState.Maximized;
