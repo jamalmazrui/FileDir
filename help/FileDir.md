@@ -1133,6 +1133,54 @@ one copy serves every program on the machine.
 If Ollama is not running when you press Alt+Shift+F7, FileDir says so and tells
 you what to run, rather than failing quietly.
 
+## Describing Pictures
+
+FileDir can describe your pictures in words, using a model that sees pictures,
+running on your own computer, and write each description into the picture
+itself. Nothing is uploaded. Because the words live inside the file, they go
+wherever the picture goes: a web page can use them as alternative text, a photo
+program shows them as the caption, and Windows shows them as the Title and
+Comments in a file's properties.
+
+Choose **Describe Images** from the Misc menu or the Context Menu (Shift+F10).
+It has no key of its own. FileDir describes the marked pictures, or the current
+one if nothing is marked. If some are marked and you are on another file, it
+asks whether you mean the marked items or the current one, as other commands do.
+
+Each picture gets two descriptions:
+
+- a short one, a sentence of alternative text, at most 250 characters
+- a longer one, two to four sentences, quoting any words the picture shows
+
+If a picture already has a description, from FileDir or any other program,
+FileDir asks before replacing it. Answer N to describe only the pictures that
+have none. The file's date is kept, so sorting by date is not upset.
+
+A model takes its time, often half a minute or more for each picture. FileDir
+says which picture it is on, with its number and percent, and every ten seconds
+says how long it has been working. You can keep moving around while you wait.
+For one picture, FileDir then says its short description. For several, it says
+how many were described.
+
+**Hearing a description.** Press the question mark (Say What Content) on a
+picture to hear its short description, then the longer one. This works for a
+description written by any program, not only FileDir.
+
+**What it works with.** JPEG, PNG, TIFF, WebP, HEIC and GIF pictures. A GIF has
+room only for the longer description. A BMP picture has nowhere to keep one,
+so it is skipped.
+
+**What it needs.** Ollama with a model that sees pictures. FileDir's setup
+program offers qwen2.5vl:7b (about 5.5 GB), the same model HomerScribe uses.
+ExifTool, which FileDir's setup also offers, writes the descriptions. A WebP,
+HEIC or GIF picture is shown to the model as a copy made by ImageMagick or
+ffmpeg, whichever is present.
+
+The model is told to describe only what it can see, to quote any words, and
+never to name a person from a face. A name in the file's own name, such as
+"Aunt Rose at the lake", is used where it fits what the model sees.
+
+
 ## Hotkey Summary
 
 Every FileDir command, its key, and what it does are listed in a separate

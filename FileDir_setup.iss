@@ -338,6 +338,13 @@ FileName: "{app}\scripts\installModels.cmd"; \
   Check: homerFinishRuns and isModelInstall; \
   Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
+FileName: "{app}\scripts\installModels.cmd"; \
+  Parameters: "noPause qwen2.5vl:7b"; \
+  WorkingDir: "{app}\scripts"; \
+  Description: "{code:labelVisionModel}"; \
+  Check: homerFinishRuns and isVisionModelInstall; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
+
 FileName: "{app}\scripts\installWhisper.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
@@ -499,6 +506,13 @@ FileName: "{app}\scripts\installModels.cmd"; \
   WorkingDir: "{app}\scripts"; \
   Description: "{code:labelModel}"; \
   Check: homerFinishRuns and isModelReinstall; \
+  Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
+
+FileName: "{app}\scripts\installModels.cmd"; \
+  Parameters: "noPause qwen2.5vl:7b"; \
+  WorkingDir: "{app}\scripts"; \
+  Description: "{code:labelVisionModel}"; \
+  Check: homerFinishRuns and isVisionModelReinstall; \
   Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
 
 FileName: "{app}\scripts\installWhisper.cmd"; \
@@ -776,6 +790,10 @@ function isReinstallYtDlp(): Boolean;         begin Result := homerIs(iYtDlp, 2)
 function labelModel(sParam: String): String;   begin Result := homerModelLabel('qwen2.5:7b', 'translates text', 'about 4.7 GB'); end;
 function isModelInstall(): Boolean;            begin Result := homerModelIs('qwen2.5:7b', False); end;
 function isModelReinstall(): Boolean;          begin Result := homerModelIs('qwen2.5:7b', True); end;
+// The vision model, for Describe Images (5.0.290): the one HomerScribe uses, so a computer with both fetches it once.
+function labelVisionModel(sParam: String): String;   begin Result := homerModelLabel('qwen2.5vl:7b', 'describes pictures', 'about 5.5 GB'); end;
+function isVisionModelInstall(): Boolean;            begin Result := homerModelIs('qwen2.5vl:7b', False); end;
+function isVisionModelReinstall(): Boolean;          begin Result := homerModelIs('qwen2.5vl:7b', True); end;
 
 //  ---- the Results box: one line per marked box, probed after the scripts ran
 procedure addAction(sText: String);
@@ -829,6 +847,7 @@ begin
   addAction(homerOutcomeLine(iWhisper));
   addAction(homerOutcomeLine(iYtDlp));
   addAction(homerModelOutcomeLine('qwen2.5:7b', 'translates text', 'about 4.7 GB'));
+  addAction(homerModelOutcomeLine('qwen2.5vl:7b', 'describes pictures', 'about 5.5 GB'));
   sBody := '{#AppName} {#AppVersion} is installed.';
   if sActions <> '' then sBody := sBody + #13#10 + #13#10 + sActions;
   sBody := sBody + #13#10 + #13#10

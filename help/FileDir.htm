@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>FileDir</title>
   <style>
@@ -141,6 +141,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -164,27 +185,7 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }  </style>
+  </style>
 </head>
 <body>
 <main>
@@ -1782,6 +1783,51 @@ installation and those same models – one copy serves every program on
 the machine.</p>
 <p>If Ollama is not running when you press Alt+Shift+F7, FileDir says so
 and tells you what to run, rather than failing quietly.</p>
+<h2 id="describing-pictures">Describing Pictures</h2>
+<p>FileDir can describe your pictures in words, using a model that sees
+pictures, running on your own computer, and write each description into
+the picture itself. Nothing is uploaded. Because the words live inside
+the file, they go wherever the picture goes: a web page can use them as
+alternative text, a photo program shows them as the caption, and Windows
+shows them as the Title and Comments in a file’s properties.</p>
+<p>Choose <strong>Describe Images</strong> from the Misc menu or the
+Context Menu (Shift+F10). It has no key of its own. FileDir describes
+the marked pictures, or the current one if nothing is marked. If some
+are marked and you are on another file, it asks whether you mean the
+marked items or the current one, as other commands do.</p>
+<p>Each picture gets two descriptions:</p>
+<ul>
+<li>a short one, a sentence of alternative text, at most 250
+characters</li>
+<li>a longer one, two to four sentences, quoting any words the picture
+shows</li>
+</ul>
+<p>If a picture already has a description, from FileDir or any other
+program, FileDir asks before replacing it. Answer N to describe only the
+pictures that have none. The file’s date is kept, so sorting by date is
+not upset.</p>
+<p>A model takes its time, often half a minute or more for each picture.
+FileDir says which picture it is on, with its number and percent, and
+every ten seconds says how long it has been working. You can keep moving
+around while you wait. For one picture, FileDir then says its short
+description. For several, it says how many were described.</p>
+<p><strong>Hearing a description.</strong> Press the question mark (Say
+What Content) on a picture to hear its short description, then the
+longer one. This works for a description written by any program, not
+only FileDir.</p>
+<p><strong>What it works with.</strong> JPEG, PNG, TIFF, WebP, HEIC and
+GIF pictures. A GIF has room only for the longer description. A BMP
+picture has nowhere to keep one, so it is skipped.</p>
+<p><strong>What it needs.</strong> Ollama with a model that sees
+pictures. FileDir’s setup program offers qwen2.5vl:7b (about 5.5 GB),
+the same model HomerScribe uses. ExifTool, which FileDir’s setup also
+offers, writes the descriptions. A WebP, HEIC or GIF picture is shown to
+the model as a copy made by ImageMagick or ffmpeg, whichever is
+present.</p>
+<p>The model is told to describe only what it can see, to quote any
+words, and never to name a person from a face. A name in the file’s own
+name, such as “Aunt Rose at the lake”, is used where it fits what the
+model sees.</p>
 <h2 id="hotkey-summary">Hotkey Summary</h2>
 <p>Every FileDir command, its key, and what it does are listed in a
 separate document, <a href="Hotkeys.htm">Hotkeys</a>, which comes with

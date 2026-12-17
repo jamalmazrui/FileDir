@@ -1488,6 +1488,7 @@ public HomerToolStripMenuItem menuMiscOutputTagged;
 public HomerToolStripMenuItem menuMiscAppendTagged;
 public HomerToolStripMenuItem menuMiscConvertEncodingTagged;
 public HomerToolStripMenuItem menuMiscTranslateTagged;
+public HomerToolStripMenuItem menuMiscDescribeImages;
 public HomerToolStripMenuItem menuMiscExtractTagged;
 public HomerToolStripMenuItem menuMiscBurnTagged;
 public HomerToolStripMenuItem menuMiscMailAttachTagged;
@@ -1816,6 +1817,7 @@ menuMiscOutputTagged = menu_Helper("Export Type", "Control+Shift+X", MenuMiscOut
 menuMiscAppendTagged = menu_Helper("Append File Contents", "Alt+Shift+C", MenuMiscAppendTagged_Click);
 menuMiscConvertEncodingTagged = menu_Helper("Convert Encoding", "Control+2", MenuMiscConvertEncodingTagged_Click);
 menuMiscTranslateTagged = menu_Helper("Translate File", "Alt+Shift+F7", MenuMiscTranslateTagged_Click);
+menuMiscDescribeImages = menu_Helper("Describe Images", "", MenuMiscDescribeImages_Click);
 menuMiscExtractTagged = menu_Helper("Extract with Regex", "Control+Shift+E", MenuMiscExtractTagged_Click);
 menuMiscBurnTagged = menu_Helper("Burn to CD", "", menuMiscBurnTagged_Click);
 // ONE MAIL COMMAND (21 November 2026): Mail Attachment already put a lone file's text in the body as well as attaching
@@ -1881,7 +1883,7 @@ menuMiscNetworkConnections = menu_Helper("Network Connections ...", "", MenuMisc
 // NO KEY (21 November 2026): formatting a disk is rare and cannot be undone, so it is on the Misc menu only.
 menuMiscVolumeFormat = menu_Helper("Volume Format ...", "", menuMiscVolumeFormat_Click);
 menuMiscWindowsControlPanel = menu_Helper("Windows Control Panel ...", "Control+Shift+W", MenuMiscWindowsControlPanel_Click);
-menuMisc.DropDownItems.AddRange(new ToolStripItem[] {menuMiscConfigurationOptions, menuMiscEnvironmentVariables, menuMiscRecycleToggle, menuMiscOpenRecycleBin, menuMiscDateOrder, menuMiscReverseDateOrder, menuMiscAlphaOrder, menuMiscReverseAlphaOrder, menuMiscSizeOrder, menuMiscReverseSizeOrder, menuMiscTypeOrder, menuMiscReverseTypeOrder, menuMiscSendToWordProcessor, menuMiscSendToTextEditor, menuMiscOutputTagged, menuMiscAppendTagged, menuMiscConvertEncodingTagged, menuMiscTranslateTagged, menuMiscExtractTagged, menuMiscMailAttachTagged, menuMiscZipTagged, menuMiscZipTaggedThenDelete, menuMiscZipList, menuMiscUnarchiveTagged, menuMiscUnarchiveTaggedWithoutSubfolders, menuMiscUnarchiveTaggedToSameName, menuMiscUnarchivePassword, menuMiscCommandPrompt, menuMiscExplorerDir, menuMiscOpenInDbDo, menuMiscWebDownload, menuMiscSaveMainContent, menuMiscEvaluate, menuMiscConvertUnits, menuMiscStartTimer, menuMiscStopTimer, menuMiscChatWithAI, menuMiscChatAboutFile, menuMiscPlayFolder, menuMiscRecordPlayback, menuMiscIterateProcesses, menuMiscInquireDifferences, menuMiscNetworkConnections, menuMiscVolumeFormat, menuMiscWindowsControlPanel, menuFilePrintTagged});
+menuMisc.DropDownItems.AddRange(new ToolStripItem[] {menuMiscConfigurationOptions, menuMiscEnvironmentVariables, menuMiscRecycleToggle, menuMiscOpenRecycleBin, menuMiscDateOrder, menuMiscReverseDateOrder, menuMiscAlphaOrder, menuMiscReverseAlphaOrder, menuMiscSizeOrder, menuMiscReverseSizeOrder, menuMiscTypeOrder, menuMiscReverseTypeOrder, menuMiscSendToWordProcessor, menuMiscSendToTextEditor, menuMiscOutputTagged, menuMiscAppendTagged, menuMiscConvertEncodingTagged, menuMiscTranslateTagged, menuMiscDescribeImages, menuMiscExtractTagged, menuMiscMailAttachTagged, menuMiscZipTagged, menuMiscZipTaggedThenDelete, menuMiscZipList, menuMiscUnarchiveTagged, menuMiscUnarchiveTaggedWithoutSubfolders, menuMiscUnarchiveTaggedToSameName, menuMiscUnarchivePassword, menuMiscCommandPrompt, menuMiscExplorerDir, menuMiscOpenInDbDo, menuMiscWebDownload, menuMiscSaveMainContent, menuMiscEvaluate, menuMiscConvertUnits, menuMiscStartTimer, menuMiscStopTimer, menuMiscChatWithAI, menuMiscChatAboutFile, menuMiscPlayFolder, menuMiscRecordPlayback, menuMiscIterateProcesses, menuMiscInquireDifferences, menuMiscNetworkConnections, menuMiscVolumeFormat, menuMiscWindowsControlPanel, menuFilePrintTagged});
 // Say Unarchive Test is made with the Misc commands, beside its Unarchive family, and shown on the Say menu.
 menuQuery.DropDownItems.Add(menuMiscUnarchiveTest);
 
@@ -7092,6 +7094,121 @@ refreshFolder_Helper(mdiChild);
 if (iDone == 1 && sLast.Length > 0) App.say("Saved " + Path.GetFileName(sLast) + (iFailed > 0 ? ", " + iFailed + " failed" : ""), true);
 else App.say(Homer.Util.stringPlural("page", iDone) + " saved" + (iFailed > 0 ? ", " + iFailed + " failed" : ""), true);
 } // menuMiscSaveMainContent_Click method
+
+void MenuMiscDescribeImages_Click(object sender, EventArgs e) {
+// DESCRIBE IMAGES (5.0.290, 17 December 2026, Jamal's request for HomerScribe's picture descriptions in FileDir).
+// The current or marked pictures are described by a local vision model through Ollama, and the words are written
+// into each picture's own metadata -- the IPTC alt text and extended description fields made for accessibility,
+// the title and caption fields photo programs show, and the Title and Comments Windows shows -- so the description
+// goes wherever the picture goes. Nothing leaves the computer. The work is the kit's (Homer.Picture), so any Homer
+// app can do the same; Question Mark then speaks a picture's description, from any program that wrote one.
+if (abortInZip()) return;
+string sTitle = "Describe Images";
+// The window keeps answering while a picture is described, so the command must not start a second time over itself.
+if (bDescribing) {
+App.say("Still describing.", true);
+return;
+}
+App.say(sTitle);
+string[] aDirs, aFiles;
+string[] aPaths = list_Helper(out aDirs, out aFiles, 1);
+if (aPaths.Length == 0) return;
+System.Collections.Generic.List<string> lsPictures = new System.Collections.Generic.List<string>();
+int iNoRoom = 0;
+foreach (string sPath in aPaths) {
+if (!File.Exists(sPath)) continue;
+if (Homer.Picture.isDescribableImage(sPath)) lsPictures.Add(sPath);
+else if (Path.GetExtension(sPath).ToLower() == ".bmp") iNoRoom++;
+}
+if (lsPictures.Count == 0) {
+App.say(iNoRoom > 0 ? "A BMP picture has nowhere to keep a description." : "No pictures to describe.", true);
+return;
+}
+
+// Asked before anything slow: being told a download is needed beats waiting to find out.
+if (!Homer.Ollama.isRunning()) {
+Homer.LbcAsk.show("Ollama is not running on this computer, so nothing can be described.\n\nTo add it, run installOllama.cmd in the FileDir folder, or install FileDir again and mark the Ollama box.\n\nOllama is shared with EdSharp, DbDo and HomerScribe, so if you have installed it for one of those it is already here.", sTitle);
+return;
+}
+string sModel = Homer.Ollama.bestVisionModel();
+if (sModel.Length == 0) {
+Homer.LbcAsk.show("Ollama is running, but it has no model that sees pictures.\n\nInstall FileDir again and mark the qwen2.5vl:7b box, which describes pictures (about 5.5 GB). HomerScribe uses the same model, so a computer with both fetches it once.", sTitle);
+return;
+}
+
+// A description someone already wrote is not replaced without asking: it may be better than a model's.
+int iHeld = 0;
+System.Collections.Generic.List<string> lsHeld = new System.Collections.Generic.List<string>();
+foreach (string sPath in lsPictures) {
+string sShortHeld, sLongHeld;
+if (Homer.Picture.readImageDescription(sPath, out sShortHeld, out sLongHeld)) {
+iHeld++;
+lsHeld.Add(sPath);
+}
+}
+if (iHeld > 0) {
+string sQuestion = lsPictures.Count == 1 ? "This picture already has a description. Replace it?" : iHeld + " of " + lsPictures.Count + " pictures already have a description. Replace " + (iHeld == 1 ? "it" : "them") + "?";
+string sAnswer = Homer.LbcAsk.confirmDialog(sTitle, sQuestion, "N");
+if (sAnswer == "") return;
+if (sAnswer == "N") foreach (string sPath in lsHeld) lsPictures.Remove(sPath);
+if (lsPictures.Count == 0) {
+App.say("Nothing to describe.", true);
+return;
+}
+}
+
+App.say("Describing with " + sModel);
+bDescribing = true;
+try {
+int iDone = 0;
+int iFailed = 0;
+string sLastShort = "";
+for (int i = 0; i < lsPictures.Count; i++) {
+string sPath = lsPictures[i];
+string sName = Path.GetFileName(sPath);
+// Which picture of how many, and its percent: a model takes its time, and silence is indistinguishable from a hang.
+if (lsPictures.Count > 1) App.say(sName + ", " + (i + 1) + " of " + lsPictures.Count + ", " + (100 * i / lsPictures.Count) + "%");
+string sShort = "", sLong = "", sError = "";
+// The model runs on a worker, and the window keeps answering; every ten seconds the time so far is said.
+System.Threading.Tasks.Task<bool> task = System.Threading.Tasks.Task.Factory.StartNew(delegate() {
+return Homer.Picture.describeImage(sPath, out sShort, out sLong, out sError);
+});
+DateTime dtStart = DateTime.Now;
+DateTime dtSaid = dtStart;
+while (!task.Wait(200)) {
+Application.DoEvents();
+if ((DateTime.Now - dtSaid).TotalSeconds >= 10) {
+dtSaid = DateTime.Now;
+App.say(((int) (dtSaid - dtStart).TotalSeconds) + " sec");
+}
+}
+if (!task.Result) {
+App.say(sName + ": " + sError);
+iFailed++;
+continue;
+}
+string sWriteError;
+if (Homer.Picture.writeImageDescription(sPath, sShort, sLong, out sWriteError)) {
+iDone++;
+sLastShort = sShort;
+}
+else {
+App.say(sName + ": " + sWriteError);
+iFailed++;
+}
+}
+string sNoun = iDone == 1 ? "picture" : "pictures";
+// One picture: its description is the answer, said at once. A batch: the count, and Question Mark on each says it.
+if (lsPictures.Count == 1 && iDone == 1) App.say(sLastShort, true);
+else if (iFailed == 0) App.say(iDone + " " + sNoun + " described.", true);
+else App.say(iDone + " " + sNoun + " described, " + iFailed + " not done.", true);
+}
+finally {
+bDescribing = false;
+}
+} // MenuMiscDescribeImages_Click method
+
+bool bDescribing = false;
 
 void MenuMiscTranslateTagged_Click(object sender, EventArgs e) {
 // Translate the tagged files, or the current one, with a language model

@@ -10,6 +10,7 @@ Say Selected=Shift+Space, or JAWS+Shift+DownArrow, Say the marked items, or the 
 Append File Contents=Alt+Shift+C, Append the text of the marked files to the clipboard
 Convert Encoding=Control+2, Rewrite the marked text files in an encoding you pick
 Translate File=Alt+Shift+F7, Translate the marked files, or the current one, into another language
+Describe Images=, Describe the marked pictures, or the current one, inside each file
 Extract with Regex=Control+Shift+E, Copy every match of a regular expression in the marked files, to the clipboard
 Yield with Regex=Control+Shift+Y, Count the matches of a regular expression in the marked files, and the files that hold them
 Start Mark or Unmark=F8, Start marking or unmarking a range at the current item

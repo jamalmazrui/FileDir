@@ -2,6 +2,12 @@
 
 
 
+## 17 December 2026, afternoon -- describing pictures
+
+- **Describe Images is new,** on the Misc menu and the Context Menu (Shift+F10). It describes the marked pictures, or the current one, with a model that sees pictures running on your own computer, and writes the words into each picture: a short alternative text and a longer description, in the fields made for accessibility, the caption fields photo programs show, and the Title and Comments Windows shows. It asks before replacing a description a picture already has, and keeps the file's date. This is HomerScribe's picture description, now in the kit for every Homer app.
+- **The question mark says a picture's description,** from FileDir or any program that wrote one.
+- **Setup offers qwen2.5vl:7b,** the model that describes pictures, the same one HomerScribe uses. Needs HomerDev 1.469.23.
+
 ## 17 December 2026 -- the last of KeyLine's tidying commands
 
 - **Mark Nameless Files is new,** on the Edit menu and the Context Menu (Shift+F10). It marks files whose names hold no letters, such as 2-.htm, the leftovers of a downloaded web page, as KeyLine's delNameless did. Like Mark Duplicate Files and Mark Similar Files, it only marks; Delete Marked removes them after asking.

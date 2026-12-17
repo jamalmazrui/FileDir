@@ -1,6 +1,6 @@
 ﻿# FileDir Hotkeys
 
-**Version 5.0.289**  
+**Version 5.0.294**  
 Copyright 2006-2026 by Jamal Mazrui  
 MIT License
 
@@ -48,6 +48,7 @@ Commands in alphabetical order.
 - **Delete and Recycle File Now**, Control+D -- Delete current file item and recycle without confirmation
 - **Delete File Now**, Control+Shift+D -- Delete current file item permanently without confirmation
 - **Delete without Recycle**, Shift+Delete -- Delete current or marked items permanently
+- **Describe Images**, no key -- Describe the marked pictures, or the current one, inside each file
 - **Developer Guide**, no key -- Open the guide for developers
 - **Documentation**, F1 -- Open the FileDir guide
 - **Drive Letter**, Alt+1 -- through Alt+9, Open a window on the drive whose letter the digit stands for

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Hotkeys</title>
   <style>
@@ -141,6 +141,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -164,32 +185,12 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }  </style>
+  </style>
 </head>
 <body>
 <main>
 <h1 id="filedir-hotkeys">FileDir Hotkeys</h1>
-<p><strong>Version 5.0.289</strong><br />
+<p><strong>Version 5.0.294</strong><br />
 Copyright 2006-2026 by Jamal Mazrui<br />
 MIT License</p>
 <p>Generated from Hotkeys.inix on 17 December 2026. Do not edit this
@@ -267,6 +268,8 @@ current file item and recycle without confirmation</li>
 file item permanently without confirmation</li>
 <li><strong>Delete without Recycle</strong>, Shift+Delete – Delete
 current or marked items permanently</li>
+<li><strong>Describe Images</strong>, no key – Describe the marked
+pictures, or the current one, inside each file</li>
 <li><strong>Developer Guide</strong>, no key – Open the guide for
 developers</li>
 <li><strong>Documentation</strong>, F1 – Open the FileDir guide</li>

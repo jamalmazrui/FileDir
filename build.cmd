@@ -125,7 +125,7 @@ rem 1.369.0 (3 December 2026): Homer.MenuSpeech, and the suite catalog's Forward
 rem 1.451.0 (11 December 2026): MenuSpeech.watchHelp, Shift+F1 on a menu item, in the menu bar and the Context Menu.
 rem 1.456.0 (12 December 2026): Control+F2 picks a value in Edit Settings, LbcAsk.settingsDialog with SettingPicker.
 rem 1.469.22 (17 December 2026): Conversion.combineFiles, for Export Type's combined choices.
-set "kitNeeded=1.469.22"
+set "kitNeeded=1.469.23"
 rem COMPARED IN CMD, WITH NO POWERSHELL AT ALL. Three attempts had PowerShell
 rem parse the two numbers, and every one reported a perfectly good version as
 rem unreadable -- the quoting between cmd and PowerShell was never right, and
@@ -217,6 +217,8 @@ set "homerSources=!homerSources! "!homerDev!\exec\CSharp\Voice.cs""
 rem Quality.cs too (kit 1.92.0): extCheck's rules, which judge every file Conversion makes.
 set "homerSources=!homerSources! "!homerDev!\exec\CSharp\Quality.cs""
 set "homerSources=!homerSources! "!homerDev!\exec\CSharp\Table.cs""
+rem Picture.cs too (kit 1.469.23): Describe Images, and Say What Content speaking the description a picture holds.
+set "homerSources=!homerSources! "!homerDev!\exec\CSharp\Picture.cs""
 echo Homer modules: !homerSources!>> "%log%"
 rem ONE COPY OF A SHARED MODULE (8 October 2026, don't repeat yourself): FileDir
 rem compiled its own Media.cs and Mpv.cs, which had drifted from the kit's -- they
