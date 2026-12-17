@@ -124,7 +124,8 @@ rem 1.349.0 (1 December 2026): Export Type no longer offers the Office 97 format
 rem 1.369.0 (3 December 2026): Homer.MenuSpeech, and the suite catalog's Forward Jump, Forward Keywords and Mail File.
 rem 1.451.0 (11 December 2026): MenuSpeech.watchHelp, Shift+F1 on a menu item, in the menu bar and the Context Menu.
 rem 1.456.0 (12 December 2026): Control+F2 picks a value in Edit Settings, LbcAsk.settingsDialog with SettingPicker.
-set "kitNeeded=1.456.0"
+rem 1.469.22 (17 December 2026): Conversion.combineFiles, for Export Type's combined choices.
+set "kitNeeded=1.469.22"
 rem COMPARED IN CMD, WITH NO POWERSHELL AT ALL. Three attempts had PowerShell
 rem parse the two numbers, and every one reported a perfectly good version as
 rem unreadable -- the quoting between cmd and PowerShell was never right, and

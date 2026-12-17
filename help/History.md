@@ -2,6 +2,11 @@
 
 
 
+## 17 December 2026 -- the last of KeyLine's tidying commands
+
+- **Mark Nameless Files is new,** on the Edit menu and the Context Menu (Shift+F10). It marks files whose names hold no letters, such as 2-.htm, the leftovers of a downloaded web page, as KeyLine's delNameless did. Like Mark Duplicate Files and Mark Similar Files, it only marks; Delete Marked removes them after asking.
+- **Export Type can combine documents.** With two or more documents marked, Control+Shift+X also offers htm, docx or md "combined": one file of them all, in the order listed, each a section under its title, with a table of contents first. This is KeyLine's combine, with no new key. Needs HomerDev 1.469.22.
+
 ## 12 December 2026, afternoon -- picking settings
 
 - **Control+F2 picks a value in Edit Settings.** In the Text Editor and Word Processor fields it opens the Windows Open dialog to choose the program, and in RecycleWithDelete, DirsBeforeFiles and ZipOpener it offers Yes or No. F4 and Alt+DownArrow do the same, and typing still works, as in EdSharp and DbDo. Needs HomerDev 1.456.0.

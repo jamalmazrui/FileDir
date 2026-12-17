@@ -712,9 +712,9 @@ Window cycling is **Control+Tab** and **Control+Shift+Tab**.
 
 ## Tidying a Folder
 
-Three commands help with a folder that has collected copies and oddly sorted
-names. None of them deletes anything: they mark, and Delete Marked removes what
-you marked after asking.
+Four commands help with a folder that has collected copies, leftovers and oddly
+sorted names. None of them deletes anything: they mark, and Delete Marked removes
+what you marked after asking.
 
 Press **Alt+Shift+Period** for Mark Duplicate Files. It marks every file whose
 content is identical to one already in the list, keeping the first. Identical
@@ -735,6 +735,11 @@ content_2.pdf and content (3).pdf -- and marks all but the largest, since a
 partial download is smaller than the whole. A different extension is a different
 file. Names like chapter1 and chapter2 are left alone: those are a book's
 chapters, not copies.
+
+Mark Nameless Files, on the Edit menu and the Context Menu (Shift+F10), marks
+files whose names hold no letters at all, such as 2-.htm or (3).pdf, the
+leftovers a download of a whole web page tends to leave. A letter of any
+language counts as a name. Folders are left alone.
 
 Press **Control+F2** for Reorder Names, beside Rename on F2. It renames files so an alphabetical
 list reads in the order you mean. A single leading digit is padded with a zero,
@@ -773,6 +778,10 @@ What you are offered depends on what you are on:
   document, under its own heading.
 - **A play list.** When the current item or any marked item is sound or video, one choice is a .m3u play list of
   them, saved where you say. Only what can be played goes in. This is the keyboard way to make a play list.
+- **One combined document.** When two or more marked files are documents, three more choices join them into one
+  file: htm, docx or md, each marked "combined". The documents go in the order the list shows them, so sort first,
+  and use Reorder Names if numbers sort badly. Each document becomes a section headed by its title, and a table of
+  contents of the sections comes first. FileDir asks for the new file's name, starting from the folder's name.
 - **Pictures** can become PNG, JPEG, WebP, BMP, GIF, TIFF, a Windows icon or
   AVIF. With the image tools installed, iPhone photos (HEIC), camera raw files,
   SVG drawings and icons can be converted too — ffmpeg cannot read any of those.

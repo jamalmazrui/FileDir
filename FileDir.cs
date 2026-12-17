@@ -1364,6 +1364,7 @@ public HomerToolStripMenuItem menuEditUntagAll;
 public HomerToolStripMenuItem menuEditTagAllFiles;
 public HomerToolStripMenuItem menuEditTagDuplicateFiles;
 public HomerToolStripMenuItem menuEditTagSimilarFiles;
+public HomerToolStripMenuItem menuEditTagNamelessFiles;
 public HomerToolStripMenuItem menuEditReorderNames;
 public HomerToolStripMenuItem menuEditFindDuplicates;
 public HomerToolStripMenuItem menuEditTagWithRegularExpression;
@@ -1633,6 +1634,10 @@ menuEditUntagAll = menu_Helper("Unmark All", "Control+Shift+A", MenuEditUntagAll
 menuEditTagAllFiles = menu_Helper("Mark All Files", "Alt+.", MenuEditTagAllFiles_Click);
 menuEditTagDuplicateFiles = menu_Helper("Mark Duplicate Files", "Alt+Shift+.", MenuEditTagDuplicateFiles_Click);
 menuEditTagSimilarFiles = menu_Helper("Mark Similar Files", "Alt+Shift+,", MenuEditTagSimilarFiles_Click);
+// MARK NAMELESS FILES (17 December 2026, Jamal: "how much of the PlainKeys/KeyLine command line utilities have been
+// integrated in FileDir ... delNameless"). No key of its own, as he asked for "a minimum of extra keys": unbound, it is
+// on the Context Menu, Shift+F10, with the other tidying commands' work beside it on the Edit menu.
+menuEditTagNamelessFiles = menu_Helper("Mark Nameless Files", "", MenuEditTagNamelessFiles_Click);
 // CONTROL+F2 (21 November 2026): Reorder Names renames files, so it joins the F2 rename family on Control, the
 // modifier for commands that change data. Alt+Shift+K began no word of its name.
 menuEditReorderNames = menu_Helper("Reorder Names", "Control+F2", MenuEditReorderNames_Click);
@@ -1692,7 +1697,7 @@ menuEditFullFolderToClipboard = menu_Helper("Folder to Clipboard", "", menuEditF
 menuEditClearClipboard = menu_Helper("Clear Clipboard", "Alt+Shift+'", menuEditClearClipboard_Click);
 menuEditExportClipboardToFile = menu_Helper("Save Clipboard ...", "Control+Apostrophe", menuEditExportClipboardToFile_Click);
 menuEditAppendClipboard = menu_Helper("Append Clipboard ...", "Control+Shift+Apostrophe", menuEditAppendClipboard_Click);
-menuEdit.DropDownItems.AddRange(new ToolStripItem[] {menuEditTagAndNext, menuEditUntagAndNext, menuEditTagAndPrevious, menuEditUntagAndPrevious, menuEditTagToBottom, menuEditUntagToBottom, menuEditTagToTop, menuEditUntagToTop, menuEditTag, menuEditUntag, menuEditToggleTag, menuEditTagAll, menuEditUntagAll, menuEditTagAllFiles, menuEditTagDuplicateFiles, menuEditTagSimilarFiles, menuEditReorderNames, menuEditFindDuplicates, menuEditTagWithRegularExpression, menuEditUntagAllButCurrent, menuEditStartTagOrUntag, menuEditCompleteTag, menuEditCompleteUntag, menuEditInvertTagged, menuEditSaveTags, menuEditRestoreTags, menuEditCopyToClipboardTagged, menuEditCopyAppendToClipboardTagged, menuEditCutToClipboardTagged, menuEditCopyNameTagged, menuEditPathList, menuEditCopyTagged, menuEditMoveTagged, menuEditDeleteTagged, menuEditDeleteAndRecycleTagged, menuEditDeleteTaggedWithoutRecycle, menuEditDeleteFileNow, menuEditDeleteFileNowWithoutRecycle, menuEditRename, menuEditRenameWithWildcards, menuEditRenameWithRegex, menuEditRenameToTitle, menuEditPasteFromClipboard, menuEditPasteCopy, menuEditPasteMove, menuEditStampTagged, menuEditHideTagged, menuEditShowTagged, menuEditReadOnlyTagged, menuEditReadWriteTagged, menuEditSystemTagged, menuEditGeneralTagged, menuEditShortPathToClipboard, menuEditFullFolderToClipboard, menuEditClearClipboard, menuEditExportClipboardToFile, menuEditAppendClipboard});
+menuEdit.DropDownItems.AddRange(new ToolStripItem[] {menuEditTagAndNext, menuEditUntagAndNext, menuEditTagAndPrevious, menuEditUntagAndPrevious, menuEditTagToBottom, menuEditUntagToBottom, menuEditTagToTop, menuEditUntagToTop, menuEditTag, menuEditUntag, menuEditToggleTag, menuEditTagAll, menuEditUntagAll, menuEditTagAllFiles, menuEditTagDuplicateFiles, menuEditTagSimilarFiles, menuEditTagNamelessFiles, menuEditReorderNames, menuEditFindDuplicates, menuEditTagWithRegularExpression, menuEditUntagAllButCurrent, menuEditStartTagOrUntag, menuEditCompleteTag, menuEditCompleteUntag, menuEditInvertTagged, menuEditSaveTags, menuEditRestoreTags, menuEditCopyToClipboardTagged, menuEditCopyAppendToClipboardTagged, menuEditCutToClipboardTagged, menuEditCopyNameTagged, menuEditPathList, menuEditCopyTagged, menuEditMoveTagged, menuEditDeleteTagged, menuEditDeleteAndRecycleTagged, menuEditDeleteTaggedWithoutRecycle, menuEditDeleteFileNow, menuEditDeleteFileNowWithoutRecycle, menuEditRename, menuEditRenameWithWildcards, menuEditRenameWithRegex, menuEditRenameToTitle, menuEditPasteFromClipboard, menuEditPasteCopy, menuEditPasteMove, menuEditStampTagged, menuEditHideTagged, menuEditShowTagged, menuEditReadOnlyTagged, menuEditReadWriteTagged, menuEditSystemTagged, menuEditGeneralTagged, menuEditShortPathToClipboard, menuEditFullFolderToClipboard, menuEditClearClipboard, menuEditExportClipboardToFile, menuEditAppendClipboard});
 
 menuNavigate = menu_Helper("&Navigate");
 // FORWARD JUMP AND FORWARD KEYWORDS (3 December 2026), as in DbDo: a command's name has two words at least, and the
@@ -3448,6 +3453,34 @@ mdiChild.bs.EndEdit();
 if (iSimilar == 0) App.say("No similar files.", true);
 else App.say(Homer.Util.stringPlural("similar file", iSimilar) + " marked, keeping the largest of each. Nothing was deleted.", true);
 } // MenuEditTagSimilarFiles_Click method
+
+void MenuEditTagNamelessFiles_Click(object sender, EventArgs e) {
+// Mark files whose root name holds no letter at all -- 2-.htm, 1.jpg, (3).pdf -- the leftovers a download of a whole
+// page or a site tends to leave. This is KeyLine's delNameless brought inside FileDir, and like Mark Duplicate Files
+// and Mark Similar Files it only marks: Delete Marked removes what is marked, and asks first. Any letter of any
+// language counts as a name, so a file named in Greek or Chinese is not caught. Folders are left alone.
+if (abortInZip()) return;
+FolderWindow mdiChild = App.frame.getActiveChild();
+if (mdiChild == null) return;
+DataView view = mdiChild.tbl.DefaultView;
+int iNameless = 0;
+for (int i = 0; i < view.Count; i++) {
+string sPath = (string) view[i]["Path"];
+if (Directory.Exists(sPath) || !File.Exists(sPath)) continue;
+string sRoot = Path.GetFileNameWithoutExtension(sPath);
+bool bLetter = false;
+foreach (char c in sRoot) {
+if (Char.IsLetter(c)) { bLetter = true; break; }
+}
+if (bLetter) continue;
+App.say(Path.GetFileName(sPath));
+view[i]["Tagged"] = '>';
+iNameless++;
+}
+mdiChild.bs.EndEdit();
+if (iNameless == 0) App.say("No nameless files.", true);
+else App.say(Homer.Util.stringPlural("nameless file", iNameless) + " marked. Nothing was deleted.", true);
+} // MenuEditTagNamelessFiles_Click method
 
 void MenuEditReorderNames_Click(object sender, EventArgs e) {
 // Rename the tagged files, or all of them, so an alphabetical list reads in
@@ -6601,6 +6634,26 @@ aLabels = lsLabels.ToArray();
 aExtensions = lsExtensions.ToArray();
 }
 }
+// ONE COMBINED DOCUMENT FROM SEVERAL (17 December 2026, Jamal: KeyLine's combine, "integrated with a minimum of extra
+// keys"). When two or more of the marked files are documents, Export Type also offers to join them, in the order they
+// are listed, into one web page, Word document or Markdown file with a table of contents, as the play list is offered
+// for sound and video: no key of its own. The kit's combineFiles does the joining, so every Homer app joins alike.
+int iDocuments = 0;
+foreach (string sPath in aPaths) {
+if (File.Exists(sPath) && Homer.Conversion.canConvert(sPath, "combined.md")) iDocuments++;
+}
+if (iDocuments >= 2) {
+List<string> lsLabels = new List<string>(aLabels);
+List<string> lsExtensions = new List<string>(aExtensions);
+lsLabels.Add("htm, combined (one web page of them all)");
+lsExtensions.Add("combined:htm");
+lsLabels.Add("docx, combined (one Word document of them all)");
+lsExtensions.Add("combined:docx");
+lsLabels.Add("md, combined (one Markdown file of them all)");
+lsExtensions.Add("combined:md");
+aLabels = lsLabels.ToArray();
+aExtensions = lsExtensions.ToArray();
+}
 if (aLabels.Length == 0) {
 Homer.LbcAsk.show("FileDir does not know what " + Path.GetExtension(sDriver).ToLower()
 + " files can become.\n\nDocuments, legacy Office files, PDF, audio, video and pictures are all understood.", sTitle);
@@ -6622,6 +6675,7 @@ bool bSort = false;
 string sSourceForHint = sDriver;
 string sPicked = Homer.LbcAsk.pick("Pick", aLabels, null, bSort, iIndex, delegate(string sItem) {
 if (sItem.StartsWith("Play list")) return "Makes one .m3u play list of the sound and video files, to play them in order.";
+if (sItem.Contains(", combined (")) return "Joins the marked documents, in the order listed, into one file that starts with a table of contents.";
 return Homer.Conversion.targetHint(sSourceForHint, sItem);
 });
 if (sPicked.Length == 0) return;
@@ -6633,6 +6687,7 @@ string sExt = aExtensions[iTarget];
 // A PLAY LIST IS ONE FILE MADE FROM MANY, so it leaves the loop below alone.
 // Everything else here turns each tagged file into a file of its own.
 if (sExt == "m3u") { writePlaylist_Helper(aPaths); return; }
+if (sExt.StartsWith("combined:")) { combineDocuments_Helper(aPaths, sExt.Substring(9), mdiChild); return; }
 
 App.say("Writing " + sExt + " files");
 string sLastMade = "";
@@ -6686,6 +6741,33 @@ refreshFolder_Helper(mdiChild);
 // rather than a jump to nothing.
 if (sLastMade.Length > 0) goTo_Helper(sLastMade);
 } // MenuMiscOutputTagged_Click method
+
+void combineDocuments_Helper(string[] aPaths, string sExt, FolderWindow mdiChild) {
+// The marked documents, in the order listed, as one file. Its name is asked, starting from the folder's own name, as
+// KeyLine's combine took a target root name; nothing is overwritten unless the save box's own question is answered
+// yes. Sort the list first (Alt+A for names) to set the order; Reorder Names, Control+F2, pads numbers so it sorts well.
+List<string> lsSources = new List<string>();
+foreach (string sPath in aPaths) {
+if (File.Exists(sPath) && Homer.Conversion.canConvert(sPath, "combined.md")) lsSources.Add(sPath);
+}
+if (lsSources.Count < 2) { App.say("Two or more documents are needed to combine."); return; }
+string sDir = Path.GetDirectoryName(lsSources[0]);
+string sFolderName = Path.GetFileName(sDir.TrimEnd('\\'));
+if (sFolderName.Length == 0) sFolderName = "Combined";
+string sDefault = Homer.Web.uniquePath(Path.Combine(sDir, sFolderName + "." + sExt));
+string sFilter = sExt == "htm" ? "Web pages (*.htm)|*.htm" : sExt == "docx" ? "Word documents (*.docx)|*.docx" : "Markdown files (*.md)|*.md";
+string sTarget = Homer.LbcAsk.saveFileDialog("Combine", sDefault, sFilter, 0, true);
+if (sTarget.Length == 0) return;
+App.say("Combining " + Homer.Util.stringPlural("document", lsSources.Count));
+string sError;
+if (!Homer.Conversion.combineFiles(lsSources.ToArray(), sTarget, Path.GetFileNameWithoutExtension(sTarget), out sError)) {
+Homer.LbcAsk.show("The documents could not be combined.\r\n\r\n" + sError, "Export Type");
+return;
+}
+App.say(Path.GetFileName(sTarget) + " written.", true);
+refreshFolder_Helper(mdiChild);
+goTo_Helper(sTarget);
+} // combineDocuments_Helper method
 
 void MenuMiscAppendTagged_Click(object sender, EventArgs e) {
 // Append to Clipboard.  The text of every tagged file, one after another, so a

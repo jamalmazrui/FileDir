@@ -146,6 +146,7 @@ Unmark to First=Alt+Control+Shift+Home or Alt+Shift+Home, Unmark every item from
 Mark All Files=Alt+Period, Mark file items but not subfolders
 Mark Duplicate Files=Alt+Shift+Period, Mark files whose content repeats an earlier file
 Mark Similar Files=Alt+Shift+Comma, Mark files that look like versions of another
+Mark Nameless Files=, Mark files whose names hold no letters
 Reorder Names=Control+F2, Rename files so they list in a readable order
 Find Duplicates in Tree=Alt+Shift+J, Find duplicate files in this folder and below
 Mark with Regex=Control+Shift+Period, Mark files that match a regular expression
