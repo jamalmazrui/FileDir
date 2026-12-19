@@ -2,9 +2,9 @@
 
 [about]
 Title=7 - Convert and Combine Documents
-Intro=One want: documents in the form you need -- a Word file as a web page, a book's chapters as one file with a table of contents, a saved article without its menus -- without opening any of them. Control plus Shift plus X, X for Export, does the first two; Save Main Content, on the Context Menu, does the third. This walk assumes walks four and six.
+Intro=One want: documents in the form you need -- a Word file as a web page, a book's chapters as one file with a table of contents, a saved article without its menus -- without opening any of them. Control plus Shift plus X, X for Export, does the first two; Save Main Content, on the Context Menu, does the third, and Check Accessibility, beside it, finds what would trouble a reader before a document is shared. This walk assumes walks four and six.
 Setup=FileDir is open on a folder that holds report dot d o c x, three chapters as Word files, a subfolder and a saved web page.
-Homework=Mark the chapters of something you are writing, combine them into one Word document, and open it to hear its table of contents.
+Homework=Mark the chapters of something you are writing, combine them into one Word document, open it to hear its table of contents, and check it with Check Accessibility.
 
 
 [step]
@@ -122,14 +122,13 @@ Hear=
 
 [step]
 
-Say=Last, a saved web page, an article buried in menus, banners and sidebars. Control plus Shift plus A unmarks the chapters first, so the next command acts on the current page.
+Say=Before I share the book, I check it for accessibility problems. Control plus Shift plus A unmarks the chapters first, so the next command acts on the book alone.
 Key=Control+Shift+A
 Hear=Unmark All
-Note=Confirm the wording with a live run: buildTutorials -live.
 
 [step]
 
-Say=Save Main Content has no key. Shift plus F10 opens the Context Menu from walk six; M, Mike, opens its Misc group.
+Say=Check Accessibility has no key. Shift plus F10 opens the Context Menu from walk six; M, Mike, opens its Misc group.
 Key=Shift+F10
 Hear=Context Menu
 Hear=Extension Change, E
@@ -139,7 +138,42 @@ Hear=Extension Change, E
 Say=M.
 Key=M
 Hear=Misc submenu
-Hear=Describe Images, D
+Hear=Check Accessibility, A
+Note=Letters from the kit's Context Menu layout for FileDir. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=A, Alpha, is Check Accessibility.
+Key=A
+Hear=Check Accessibility
+Hear=Accessibility Check 2026-12-18 1930 dot h t m written.
+Note=The name carries the date and time it was made. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=The report opens in the browser. It uses the rules extCheck uses, for Word, Excel, PowerPoint and Markdown files: a summary first, then a heading for each file with problems, and one list item to each problem, saying the rule, where it is, and how to fix it. Marked files are checked together, and a kind of file the rules do not read is named at the end. Alt plus F4 closes the browser.
+Key=
+Hear=
+
+[step]
+
+Say=Last, a saved web page, an article buried in menus, banners and sidebars. I arrow to it.
+Key=
+Hear=
+
+[step]
+
+Say=Save Main Content is in the same Misc group. Shift plus F10.
+Key=Shift+F10
+Hear=Context Menu
+Hear=Extension Change, E
+
+[step]
+
+Say=M.
+Key=M
+Hear=Misc submenu
+Hear=Check Accessibility, A
 Note=Letters from the kit's Context Menu layout for FileDir. Confirm with a live run: buildTutorials -live.
 
 [step]
@@ -172,6 +206,12 @@ Hear=Export Type
 Say=Control plus Shift plus A.
 Key=
 Hear=Unmark All
+
+[step]
+
+Say=Shift plus F10, then M, then A.
+Key=
+Hear=Check Accessibility
 
 [step]
 

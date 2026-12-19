@@ -5,7 +5,7 @@
     <link>Tutorials.htm</link>
     <description>Short simulated walks through FileDir and the Player, for people who work by ear. Each one is a few minutes, with something to try at the end.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 19 Dec 2026 02:35:23 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 04:24:59 +0000</lastBuildDate>
     <itunes:author>Jamal Mazrui</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Technology"/>
@@ -78,8 +78,8 @@
       <description>FileDir is open on a folder that holds report dot d o c x, three chapters as Word files, a subfolder and a saved web page. Full transcript: Tutorials.htm#0g-7-convert-and-combine-documents</description>
       <link>Tutorials.htm#0g-7-convert-and-combine-documents</link>
       <guid isPermaLink="false">homer-tutorial_7_convert_and_combine_documents</guid>
-      <enclosure url="tutorials/7_Convert_and_Combine_Documents.mp3" length="1628540" type="audio/mpeg"/>
-      <itunes:duration>00:04:09</itunes:duration>
+      <enclosure url="tutorials/7_Convert_and_Combine_Documents.mp3" length="2001149" type="audio/mpeg"/>
+      <itunes:duration>00:05:03</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
     <item>
@@ -87,8 +87,8 @@
       <description>A model is installed for FileDir's AI commands, with the model that describes pictures, and the folder holds a long report, the article saved in walk seven, and the photos renamed in walk six. Full transcript: Tutorials.htm#0h-8-ask-about-files-and-pictures</description>
       <link>Tutorials.htm#0h-8-ask-about-files-and-pictures</link>
       <guid isPermaLink="false">homer-tutorial_8_ask_about_files_and_pictures</guid>
-      <enclosure url="tutorials/8_Ask_About_Files_and_Pictures.mp3" length="1584094" type="audio/mpeg"/>
-      <itunes:duration>00:04:03</itunes:duration>
+      <enclosure url="tutorials/8_Ask_About_Files_and_Pictures.mp3" length="1942110" type="audio/mpeg"/>
+      <itunes:duration>00:04:56</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
     <item>

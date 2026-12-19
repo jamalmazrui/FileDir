@@ -2,6 +2,10 @@
 
 
 
+## 18 December 2026, night -- the walks hear the new commands
+
+- **Walk 7 checks the combined book with Check Accessibility, and walk 8 ends with Computer Report.** Both walks also had the Misc group starting on Describe Images; it now starts on Check Accessibility, A, as the Context Menu lists it.
+
 ## 18 December 2026, afternoon -- checking documents for accessibility
 
 - **Check Accessibility, new, on the Misc menu and the Context Menu (Shift+F10, then M, then A).** Jamal asked for extCheck's kind of analysis on marked files. It checks the marked documents, or the current one -- Markdown, Word, Excel and PowerPoint -- by the rules extCheck uses, which already live in HomerDev, and opens a report in the browser: a summary, a heading for each file with problems, and one list item to a problem, with its fix. The report is made by HomerDev (1.469.40), so any Homer app can check files the same way.

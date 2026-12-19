@@ -1293,7 +1293,7 @@ Screen reader:
 
 ## 7 - Convert and Combine Documents
 
-One want: documents in the form you need -- a Word file as a web page, a book's chapters as one file with a table of contents, a saved article without its menus -- without opening any of them. Control plus Shift plus X, X for Export, does the first two; Save Main Content, on the Context Menu, does the third. This walk assumes walks four and six.
+One want: documents in the form you need -- a Word file as a web page, a book's chapters as one file with a table of contents, a saved article without its menus -- without opening any of them. Control plus Shift plus X, X for Export, does the first two; Save Main Content, on the Context Menu, does the third, and Check Accessibility, beside it, finds what would trouble a reader before a document is shared. This walk assumes walks four and six.
 
 **Before you start:** FileDir is open on a folder that holds report dot d o c x, three chapters as Word files, a subfolder and a saved web page.
 
@@ -1435,17 +1435,15 @@ One Word document: a table of contents first, then each chapter as a section und
 
 ### Step 17: Control+Shift+A
 
-Last, a saved web page, an article buried in menus, banners and sidebars. Control plus Shift plus A unmarks the chapters first, so the next command acts on the current page.
+Before I share the book, I check it for accessibility problems. Control plus Shift plus A unmarks the chapters first, so the next command acts on the book alone.
 
 Screen reader:
 
 - Unmark All
 
-Confirm the wording with a live run: buildTutorials -live.
-
 ### Step 18: Shift+F10
 
-Save Main Content has no key. Shift plus F10 opens the Context Menu from walk six; M, Mike, opens its Misc group.
+Check Accessibility has no key. Shift plus F10 opens the Context Menu from walk six; M, Mike, opens its Misc group.
 
 Screen reader:
 
@@ -1459,11 +1457,50 @@ M.
 Screen reader:
 
 - Misc submenu
-- Describe Images, D
+- Check Accessibility, A
 
 Letters from the kit's Context Menu layout for FileDir. Confirm with a live run: buildTutorials -live.
 
-### Step 20: S
+### Step 20: A
+
+A, Alpha, is Check Accessibility.
+
+Screen reader:
+
+- Check Accessibility
+- Accessibility Check 2026-12-18 1930 dot h t m written.
+
+The name carries the date and time it was made. Confirm with a live run: buildTutorials -live.
+
+### Step 21
+
+The report opens in the browser. It uses the rules extCheck uses, for Word, Excel, PowerPoint and Markdown files: a summary first, then a heading for each file with problems, and one list item to each problem, saying the rule, where it is, and how to fix it. Marked files are checked together, and a kind of file the rules do not read is named at the end. Alt plus F4 closes the browser.
+
+### Step 22
+
+Last, a saved web page, an article buried in menus, banners and sidebars. I arrow to it.
+
+### Step 23: Shift+F10
+
+Save Main Content is in the same Misc group. Shift plus F10.
+
+Screen reader:
+
+- Context Menu
+- Extension Change, E
+
+### Step 24: M
+
+M.
+
+Screen reader:
+
+- Misc submenu
+- Check Accessibility, A
+
+Letters from the kit's Context Menu layout for FileDir. Confirm with a live run: buildTutorials -live.
+
+### Step 25: S
 
 S, Sierra, is Save Main Content.
 
@@ -1472,15 +1509,15 @@ Screen reader:
 - Save Main Content
 - Saved Pasta recipe main dot h t m
 
-### Step 21
+### Step 26
 
 A new page, named with the word main, holds only the article. The question mark reads it, as walk eight shows. With no page current or marked, the command asks for a web address instead.
 
-### Step 22
+### Step 27
 
 What this walk taught. I say the key; the reader says what it does.
 
-### Step 23
+### Step 28
 
 Control plus Shift plus X.
 
@@ -1488,7 +1525,7 @@ Screen reader:
 
 - Export Type
 
-### Step 24
+### Step 29
 
 Control plus Shift plus A.
 
@@ -1496,7 +1533,15 @@ Screen reader:
 
 - Unmark All
 
-### Step 25
+### Step 30
+
+Shift plus F10, then M, then A.
+
+Screen reader:
+
+- Check Accessibility
+
+### Step 31
 
 Shift plus F10, then M, then S.
 
@@ -1504,7 +1549,7 @@ Screen reader:
 
 - Save Main Content
 
-### Step 26
+### Step 32
 
 What I did not have to do. Open each chapter and paste it into one document.
 
@@ -1512,7 +1557,7 @@ Screen reader:
 
 - The chapters were joined, with a table of contents.
 
-### Step 27
+### Step 33
 
 Delete the menus and sidebars from a saved page by hand.
 
@@ -1520,11 +1565,11 @@ Screen reader:
 
 - The article was kept, and the rest left out.
 
-**Something to try:** Mark the chapters of something you are writing, combine them into one Word document, and open it to hear its table of contents.
+**Something to try:** Mark the chapters of something you are writing, combine them into one Word document, open it to hear its table of contents, and check it with Check Accessibility.
 
 ## 8 - Ask About Files and Pictures
 
-One want: to know what a document says and what a photo shows, without opening either. The question mark reads a file at once; Shift plus F12 asks a model on this computer about it; Describe Images writes what a picture shows into the picture itself. This walk assumes walks six and seven.
+One want: to know what a document says and what a photo shows, without opening either. The question mark reads a file at once; Shift plus F12 asks a model on this computer about it; Describe Images writes what a picture shows into the picture itself; and Computer Report answers what this computer holds. This walk assumes walks six and seven.
 
 **Before you start:** A model is installed for FileDir's AI commands, with the model that describes pictures, and the folder holds a long report, the article saved in walk seven, and the photos renamed in walk six.
 
@@ -1633,7 +1678,7 @@ M, for Misc.
 Screen reader:
 
 - Misc submenu
-- Describe Images, D
+- Check Accessibility, A
 
 Letters from the kit's Context Menu layout for FileDir. Confirm with a live run: buildTutorials -live.
 
@@ -1673,7 +1718,7 @@ M.
 Screen reader:
 
 - Misc submenu
-- Describe Images, D
+- Check Accessibility, A
 
 ### Step 18: D
 
@@ -1706,11 +1751,45 @@ Screen reader:
 
 Confirm the wording with a live run: buildTutorials -live.
 
-### Step 21
+### Step 21: Shift+F10
+
+Last, a question about the computer itself: what it holds and how it is set up, as a program like Belarc Advisor reports it. Computer Report is in the same Misc group.
+
+Screen reader:
+
+- Context Menu
+- Extension Change, E
+
+### Step 22: M
+
+M.
+
+Screen reader:
+
+- Misc submenu
+- Check Accessibility, A
+
+### Step 23: C
+
+C, Charlie, is Computer Report. It says each part as it reads it.
+
+Screen reader:
+
+- Computer Report
+- Hardware
+- Computer Report HOMEPC 2026-12-18 dot h t m written.
+
+The parts spoken and the computer's name vary. Confirm with a live run: buildTutorials -live.
+
+### Step 24
+
+The report opens in the browser, with a Markdown copy beside it. It starts with a summary, then has a heading for each part: accessibility settings, drives, hardware, network, printers, security, software, startup programs, user accounts and Windows. It reads Windows itself, nothing leaves the computer, and license keys and passwords are left out.
+
+### Step 25
 
 What this walk taught. I say the key; the reader says what it does.
 
-### Step 22
+### Step 26
 
 Question mark.
 
@@ -1718,7 +1797,7 @@ Screen reader:
 
 - Say What Content
 
-### Step 23
+### Step 27
 
 Shift plus F12.
 
@@ -1726,7 +1805,7 @@ Screen reader:
 
 - Chat about File
 
-### Step 24
+### Step 28
 
 F12.
 
@@ -1734,7 +1813,7 @@ Screen reader:
 
 - Chat with AI
 
-### Step 25
+### Step 29
 
 Shift plus F10, then M, then D.
 
@@ -1742,7 +1821,15 @@ Screen reader:
 
 - Describe Images
 
-### Step 26
+### Step 30
+
+Shift plus F10, then M, then C.
+
+Screen reader:
+
+- Computer Report
+
+### Step 31
 
 What I did not have to do. Send a picture to a website to learn what it shows.
 
@@ -1750,7 +1837,7 @@ Screen reader:
 
 - The picture never left this computer.
 
-### Step 27
+### Step 32
 
 Type a description into every photo's properties.
 

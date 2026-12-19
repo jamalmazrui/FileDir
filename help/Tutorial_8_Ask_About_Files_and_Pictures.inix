@@ -2,7 +2,7 @@
 
 [about]
 Title=8 - Ask About Files and Pictures
-Intro=One want: to know what a document says and what a photo shows, without opening either. The question mark reads a file at once; Shift plus F12 asks a model on this computer about it; Describe Images writes what a picture shows into the picture itself. This walk assumes walks six and seven.
+Intro=One want: to know what a document says and what a photo shows, without opening either. The question mark reads a file at once; Shift plus F12 asks a model on this computer about it; Describe Images writes what a picture shows into the picture itself; and Computer Report answers what this computer holds. This walk assumes walks six and seven.
 Setup=A model is installed for FileDir's AI commands, with the model that describes pictures, and the folder holds a long report, the article saved in walk seven, and the photos renamed in walk six.
 Homework=Describe a photo of your own, then press the question mark on it to hear what was written into it.
 
@@ -90,7 +90,7 @@ Hear=Extension Change, E
 Say=M, for Misc.
 Key=M
 Hear=Misc submenu
-Hear=Describe Images, D
+Hear=Check Accessibility, A
 Note=Letters from the kit's Context Menu layout for FileDir. Confirm with a live run: buildTutorials -live.
 
 [step]
@@ -126,7 +126,7 @@ Hear=Extension Change, E
 Say=M.
 Key=M
 Hear=Misc submenu
-Hear=Describe Images, D
+Hear=Check Accessibility, A
 
 [step]
 
@@ -150,6 +150,35 @@ Say=And the question mark on a picture says its description, whoever wrote it.
 Key=Question
 Hear=A harbor at dawn, with fishing boats tied to a wooden pier.
 Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=Last, a question about the computer itself: what it holds and how it is set up, as a program like Belarc Advisor reports it. Computer Report is in the same Misc group.
+Key=Shift+F10
+Hear=Context Menu
+Hear=Extension Change, E
+
+[step]
+
+Say=M.
+Key=M
+Hear=Misc submenu
+Hear=Check Accessibility, A
+
+[step]
+
+Say=C, Charlie, is Computer Report. It says each part as it reads it.
+Key=C
+Hear=Computer Report
+Hear=Hardware
+Hear=Computer Report HOMEPC 2026-12-18 dot h t m written.
+Note=The parts spoken and the computer's name vary. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=The report opens in the browser, with a Markdown copy beside it. It starts with a summary, then has a heading for each part: accessibility settings, drives, hardware, network, printers, security, software, startup programs, user accounts and Windows. It reads Windows itself, nothing leaves the computer, and license keys and passwords are left out.
+Key=
+Hear=
 
 [step]
 
@@ -180,6 +209,12 @@ Hear=Chat with AI
 Say=Shift plus F10, then M, then D.
 Key=
 Hear=Describe Images
+
+[step]
+
+Say=Shift plus F10, then M, then C.
+Key=
+Hear=Computer Report
 
 [step]
 
