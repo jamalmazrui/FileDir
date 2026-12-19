@@ -1094,6 +1094,39 @@ format a disk or storage card. Press Control+Shift+W to launch Windows
 Control Panel. If you associated FileDir with folders rather than
 Windows Explorer, you may need to open Control Panel in this way rather
 than through the Windows Start Menu.</p>
+<p>Computer Report, on the Misc menu and the Context Menu (Shift+F10,
+then M, then C), tells you about the computer you are using, the way
+Belarc Advisor does, in a web page that opens in your browser. It starts
+with a summary: the computer’s name, maker and model, Windows edition,
+processor, memory, free space on the system drive, how long the computer
+has been running, and the screen readers and magnifiers installed. Then
+come sections in alphabetical order: accessibility (screen readers
+installed and running, high contrast, scaling and text size), drives,
+hardware (serial number, BIOS, processor, memory modules, graphics,
+displays, sound and battery), network connections, printers, security
+(antivirus, User Account Control and every installed Windows update),
+software (every installed program with its version, publisher and
+install date), startup programs, user accounts, and Windows itself
+(version, build, install date, language and time zone). The report is
+saved as Markdown and as a web page in the current folder, named for the
+computer and the date, and focus moves to it; when the folder cannot be
+written, it goes to your Documents folder. FileDir says which part it is
+gathering while it works. The report stays on your computer: nothing is
+sent anywhere, and it holds no passwords or license keys.</p>
+<p>Check Accessibility, on the Misc menu and the Context Menu
+(Shift+F10, then M, then A), checks the marked documents, or the current
+one, for accessibility problems, by the same rules extCheck uses. It
+reads Markdown, Word, Excel and PowerPoint files, and it looks for
+things like missing headings, a missing title or language, pictures
+without alternative text, tables without a header row, and vague link
+text such as “click here.” The report is saved in the current folder as
+Markdown and as a web page named Accessibility Check, with the date and
+time, and the web page opens in your browser. It starts with a summary.
+Then each file with problems has its own heading, and each problem is
+one list item that says the rule, where it is, what is wrong, and how to
+fix it. Files with no problem are listed together after them. Other
+kinds of files are named at the end; Export Type (Control+Shift+X) can
+turn many of them into a Word or Markdown file to check.</p>
 <p>Choose Network Connections on the Misc menu to manage network
 connections. A dialog lets you connect, disconnect, or restore mappings
 between physical storage and logical drives.</p>

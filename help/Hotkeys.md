@@ -1,6 +1,6 @@
 ﻿# FileDir Hotkeys
 
-**Version 5.0.295**  
+**Version 5.0.296**  
 Copyright 2006-2026 by Jamal Mazrui  
 MIT License
 
@@ -27,12 +27,14 @@ Commands in alphabetical order.
 - **Beginning File**, Alt+B or Alt+Home -- Go to beginning file item, skipping over folder items
 - **Chat about File**, Shift+F12 -- Ask the AI model on this computer about the current file
 - **Chat with AI**, F12 -- Ask the AI model on this computer a question
+- **Check Accessibility**, no key -- Check the marked documents, or the current one, by extCheck's rules, in a web page
 - **Clear Clipboard**, Alt+Shift+Apostrophe -- Empty the clipboard
 - **Clear Filter**, Control+Shift+F -- Show every item again, staying on the current one
 - **Close All but Current Window**, Control+Shift+F4 -- Close every window but the current one
 - **Close Window**, Control+F4 -- Close the current window
 - **Complete Mark**, Shift+F8 -- Mark every item from the range's start to the current one
 - **Complete Unmark**, Alt+Shift+F8 -- Unmark every item from the range's start to the current one
+- **Computer Report**, no key -- Report on this computer -- its hardware, Windows, programs, updates, network and screen readers -- as a web page
 - **Context Menu**, Shift+F10 or Applications -- Pick from a menu of the commands that have no key
 - **Convert Encoding**, Control+2 -- Rewrite the marked text files in an encoding you pick
 - **Convert Units**, Control+3 -- Convert between different units of measure and copy result to clipboard

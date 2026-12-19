@@ -6,45 +6,51 @@ Homework=Open the folder you use most, mark three files, and move them; then do 
 
 [step]
 
-Say=Four things to carry away, each with its key. A key is named for a word of its command, so it can be guessed.
+Say=What to carry away: a key is named for a word of its command, so it can be guessed. Then one thing from each task walk; I say it, and the reader gives the key.
 Key=
 Hear=
 
 [step]
 
-Say=Jump to a file by its name.
+Say=Walk two: the installer is a one-time visit; F11 brings each update.
 Key=
-Hear=Control plus J
+Hear=F11
 
 [step]
 
-Say=The semicolon marks, and every command then acts on all the marked files at once. Copy them.
-Key=
-Hear=Control plus Shift plus C
-
-[step]
-
-Say=Keywords finds by what is inside a file, not by its name.
-Key=
-Hear=Control plus K
-
-[step]
-
-Say=And the Homer Player is the same in every Homer program; play everything a page or a folder holds.
-Key=
-Hear=Control plus P
-
-[step]
-
-Say=One thing kept from each task walk. Walk three: a folder is a list; a letter, Jump, Initial Change and a filter get you down it.
+Say=Walk three: a folder is a list; a letter, Jump and a filter get you down it.
 Key=
 Hear=Control plus F
 
 [step]
 
-Say=Walk four: mark, then act -- copy, move, zip, delete -- and the clipboard carries files between folders.
+Say=Walk four: mark, then act -- copy, move, zip, delete -- on every marked file at once.
 Key=
 Hear=Control plus Shift plus M
+
+[step]
+
+Say=Walk five: everything a page or a folder holds, played in the Homer Player.
+Key=
+Hear=Control plus P
+
+[step]
+
+Say=Walk six: FileDir marks the copies for you, and deletes only after asking.
+Key=
+Hear=Alt plus Shift plus Period
+
+[step]
+
+Say=Walk seven: one file into another kind, or many into one.
+Key=
+Hear=Control plus Shift plus X
+
+[step]
+
+Say=Walk eight: a question about a file, answered on this computer.
+Key=
+Hear=Shift plus F12
 
 [step]
 
@@ -63,93 +69,81 @@ Hear=
 
 [step]
 
-Say=extra info.
+Say=combined document.
 Key=
-Hear=Everything known about the file or episode you are on, one field to a line. Alt plus X.
+Hear=One file made from the marked documents, with a table of contents. Control plus Shift plus X.
 
 [step]
 
-Say=Extra Info.
+Say=Context Menu.
 Key=
-Hear=More about the current file than its name: a document's title, a sound file's length, a web page's address. Alt plus X.
+Hear=The commands that have no key, each with a letter to press. Shift plus F10.
+
+[step]
+
+Say=duplicate.
+Key=
+Hear=A file whose bytes repeat an earlier file's. Alt plus Shift plus Period marks them.
 
 [step]
 
 Say=filter.
 Key=
-Hear=The folder narrowed to the files matching a pattern, until cleared. Control plus F.
-
-[step]
-
-Say=folder.
-Key=
-Hear=A list of files and folders, said with its path and its count as you arrive. Enter goes in; Backspace comes up.
+Hear=The folder narrowed to the names that match. Control plus F; Control plus Shift plus F clears it.
 
 [step]
 
 Say=Homer Player.
 Key=
-Hear=The player shared by the Homer Tools: a queue of tracks, transport on Control plus the arrows, Scroll Lock to pause, and Alt plus Shift plus R to record.
-
-[step]
-
-Say=hotkey summary.
-Key=
-Hear=Every command with its key, in a window to search. Control plus slash, pressed twice.
-
-[step]
-
-Say=Initial Change.
-Key=
-Hear=The next name starting with a different letter, Shift+F10 then I; Extension Change, Shift+F10 then E, for the next kind of file.
+Hear=The player every Homer program shares, for a queue of tracks. Control plus P.
 
 [step]
 
 Say=jump.
 Key=
-Hear=Reaching a file by the line the list shows: type a few letters of its name. Control plus J.
+Hear=Reaching a file by typing a few letters of its name. Control plus J; F3 finds the next.
 
 [step]
 
 Say=keywords.
 Key=
-Hear=A search across everything known about each file or episode: name, date, address, summary. Control plus K; F3 finds the next.
+Hear=A search across everything known about each file: name, title, text. Control plus K.
 
 [step]
 
-Say=play list.
+Say=marked.
 Key=
-Hear=Every media link a page holds, queued in the Homer Player. Control plus P.
+Hear=Chosen for the next command. The semicolon marks; Slash unmarks; Shift plus M says whether the current item is.
+
+[step]
+
+Say=nameless file.
+Key=
+Hear=A file whose name holds no letter, such as 2 dash dot h t m. Shift plus F10, then N, marks them.
 
 [step]
 
 Say=Quick folder.
 Key=
-Hear=Your favorites: files, folders and web links. Control plus Shift plus Q adds one; Control plus Q opens the folder.
+Hear=Your favorite files, folders and links. Control plus Q opens it.
 
 [step]
 
-Say=recent folders.
+Say=similar files.
 Key=
-Hear=Every folder opened this session, newest first. Alt plus R.
-
-[step]
-
-Say=rename.
-Key=
-Hear=A new name for the current file or folder. F2; Control plus R renames many with wildcards.
+Hear=Versions of one file, such as content and content dash 1. Alt plus Shift plus Comma marks all but the largest.
 
 [step]
 
 Say=sort.
 Key=
-Hear=The order of the list, by name, extension, size or date; the status line says it. Control plus S.
+Hear=The order of the list: Alt plus A by name, Alt plus D by date; Shift reverses it.
 
 [step]
 
-Say=status line.
+Say=yield.
 Key=
-Hear=The folder, the line, and how many files are marked; the bottom of the window. Shift plus Z says it.
+Hear=How many items there are, and their size. Alt plus Y for all; Alt plus Shift plus Y for the marked.
 
 
 ; ---- more information: help built in, and where to learn more ----
@@ -243,6 +237,6 @@ Hear=
 
 [step]
 
-Say=FileDir is one of the Homer Tools, free programs for working by ear: EdSharp for text, FileDir for files, DbDo for data. They share their keys and their player, so learning one is most of learning the next.
+Say=FileDir is one of the Homer Suite, free programs for working by ear: navigate files and directories with FileDir; create and edit documents with EdSharp; manage and query data with DbDo; browse and view pages with HomerView. They share their keys and their player, so learning one is most of learning the next.
 Key=
 Hear=

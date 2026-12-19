@@ -39,19 +39,19 @@ Base=
 
 [about]
 Title=0 - Overview
-Intro=What FileDir is, in a paragraph; the two reader keys every walk assumes; then the table of contents, one line per walk.
+Intro=What FileDir is, in a paragraph; the three reader keys every walk assumes; then the table of contents, one line per walk.
 Setup=Nothing is needed; this walk is listened to.
 Homework=Listen to the walks in order; each one assumes the ones before it.
 
 [step]
 
-Say=FileDir is a file manager for working by ear. A folder is a list you arrow through; a file is a line you hear;
+Say=Navigate files and directories with FileDir, a file manager for working by ear. A folder is a list you arrow through, and a file is a line you hear.
 Key=
 Hear=
 
 [step]
 
-Say=marking marks files for the next command; two searches find a file by its name or by everything known about it; and the Homer Player plays what a folder or a page holds. Every key is named for a word of its command, and every dialog works one way.
+Say=Marking chooses files for the next command; two searches find a file by its name or by what it holds; FileDir tidies a folder, converts and joins documents, and describes pictures; and the Homer Player plays what a page holds. Every key is named for a word of its command, and every dialog works one way.
 Key=
 Hear=
 
@@ -100,7 +100,7 @@ Hear=FileDir's window, the list you hear, the dialogs that all work one way, and
 
 Say=Two, Install and Launch.
 Key=
-Hear=The download, the installer's pages and boxes, and FileDir opening by itself.
+Hear=The download, the installer's pages, a box for each tool, and FileDir opening by itself.
 
 [step]
 
@@ -122,21 +122,21 @@ Hear=A podcast page's episodes found, queued and played; the two searches; extra
 
 [step]
 
-Say=Six, Rename Files to What Is Inside.
+Say=Six, Clean Up a Downloads Folder.
 Key=
-Hear=One want: files named by a camera or a scanner, called by what they are instead.
+Hear=Copies, versions and nameless leftovers marked and deleted, and files renamed after what is inside them.
 
 [step]
 
-Say=Seven, Convert Between Formats.
+Say=Seven, Convert and Combine Documents.
 Key=
-Hear=One want: a Word document as a web page, or a PDF as plain text, without opening either.
+Hear=A document made into another kind, chapters joined into one, and a saved article cleared of clutter.
 
 [step]
 
-Say=Eight, Ask About a File.
+Say=Eight, Ask About Files and Pictures.
 Key=
-Hear=One want: what is in a long document, without reading it all.
+Hear=A file read at once, a question asked about it, and a picture described in its own words.
 
 [step]
 

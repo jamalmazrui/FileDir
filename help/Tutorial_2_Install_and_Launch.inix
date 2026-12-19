@@ -12,7 +12,7 @@ Hear=FileDir Setup dialog
 
 [step]
 
-Say=Each page of the installer is a dialog like any other: Tab through it, Enter for Next. The last page is the finish page, with boxes for what else to install -- the screen reader scripts, and mpv, which the Homer Player plays with.
+Say=Each page of the installer is a dialog like any other: Tab through it, Enter for Next. The last page is the finish page, with a box for each tool FileDir can use, in alphabetical order.
 Key=Enter
 Hear=Next button
 
@@ -24,13 +24,33 @@ Hear=
 
 [step]
 
+Say=Down Arrow moves through the boxes. Each says its action first, then what the tool is for.
+Key=DownArrow
+Hear=Install ExifTool 13.30 (reads what a recording or photo knows about itself) check box, checked
+Note=The version number changes with each release of the tool. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=The two models for FileDir's AI commands have boxes too, with their size, since each is a few gigabytes: one translates and answers questions, the other describes pictures. Walk eight uses both.
+Key=DownArrow
+Hear=Install qwen2 point 5 v l colon 7 b (describes pictures, about 5 point 5 GB) check box, checked
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
 Say=Enter on Finish, and FileDir opens by itself on a folder. The desktop shortcut's key, Alt plus Control plus F, opens it from anywhere after that, and brings it forward if it is open already.
 Key=Enter
 Hear=FileDir, List box
 
 [step]
 
-Say=What the boxes mean. The screen reader scripts give FileDir's own speech its polish; Install when they are not there, Update when a newer set is available, Reinstall when they are current -- the word is the state. mpv is the player behind the Homer Player; the same three words say its state.
+Say=A few seconds later, FileDir checks the web for a newer version and says the answer: Latest version, or F11 to elevate when one is out.
+Key=
+Hear=Latest version
+
+[step]
+
+Say=What the boxes mean. The screen reader scripts give FileDir's own speech its polish. mpv plays for the Homer Player; Pandoc and the PDF tools convert documents; ffmpeg and ImageMagick convert sound, video and pictures; Ollama runs the models; Whisper turns speech into text. For each, the first word is its state: Install, Update or Reinstall.
 Key=
 Hear=
 

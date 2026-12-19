@@ -1,0 +1,194 @@
+﻿; Tutorial_8_Ask_About_Files_and_Pictures.inix -- what a file holds, and what a picture shows, without opening either.
+
+[about]
+Title=8 - Ask About Files and Pictures
+Intro=One want: to know what a document says and what a photo shows, without opening either. The question mark reads a file at once; Shift plus F12 asks a model on this computer about it; Describe Images writes what a picture shows into the picture itself. This walk assumes walks six and seven.
+Setup=A model is installed for FileDir's AI commands, with the model that describes pictures, and the folder holds a long report, the article saved in walk seven, and the photos renamed in walk six.
+Homework=Describe a photo of your own, then press the question mark on it to hear what was written into it.
+
+
+[step]
+
+Say=One want: to know what is in a file before deciding to open it. Nothing here leaves the computer.
+Key=
+Hear=
+
+[step]
+
+Say=The quickest look is the question mark, Say What Content. On the article saved in walk seven, it reads the title and then the article, at once.
+Key=Question
+Hear=Pasta recipe
+Hear=Bring a large pot of salted water to the boil.
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=Control stops the speech, as it does anywhere. On a Word file or a PDF the question mark reads the text; on a zip, it lists what the zip holds.
+Key=Control
+Hear=
+Note=The reader stops talking, silent until the next key.
+
+[step]
+
+Say=A long report is another matter: I want its gist. I arrow to it. Shift plus F12 is Chat about File: the question travels with the file's text.
+Key=Shift+F12
+Hear=Chat about File dialog
+Hear=Question: edit
+
+[step]
+
+Say=I type the question.
+Key=Summarize this in three sentences.
+Hear=Summarize this in three sentences.
+
+[step]
+
+Say=Enter asks.
+Key=Enter
+Hear=Asking qwen2 point 5 colon 7 b. This can take a while.
+Hear=Chat about File dialog
+Hear=Answer: read only edit, This is the quarterly budget report for the Seattle office.
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=The answer is in a box I can arrow through line by line. Down Arrow reads the next.
+Key=DownArrow
+Hear=Spending rose by 8 percent, mostly for travel.
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=An answer is a summary to check against the report, not a fact to rely on. Escape returns to the list.
+Key=Escape
+Hear=Quarterly report dot d o c x, 3 of 14
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=A planned misstep. F12 without Shift is Chat with AI, which brings no file along. Asked to summarize this, it would answer about nothing in particular.
+Key=F12
+Hear=Chat with AI dialog
+Hear=Question: edit
+
+[step]
+
+Say=Escape closes it unasked. Shift is what brings the file. F12 alone is for questions about nothing on disk, such as what an EPUB file is.
+Key=Escape
+Hear=Quarterly report dot d o c x, 3 of 14
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=Now the pictures. Walk six gave this one a name from its caption; I want to know what it shows, and to keep that in the file. Describe Images has no key, so it is on the Context Menu, under Misc, as Save Main Content was.
+Key=Shift+F10
+Hear=Context Menu
+Hear=Extension Change, E
+
+[step]
+
+Say=M, for Misc.
+Key=M
+Hear=Misc submenu
+Hear=Describe Images, D
+Note=Letters from the kit's Context Menu layout for FileDir. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=D, Delta.
+Key=D
+Hear=Describe Images
+Hear=Describing with qwen2 point 5 v l colon 7 b
+Hear=A harbor at dawn, with fishing boats tied to a wooden pier.
+Note=The last line is the short description, which FileDir says at once for one picture. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=The model that sees pictures runs on this computer. Its words went into the picture itself: a short alternative text and a longer description, in the fields made for accessibility, the caption photo programs show, and the Title and Comments Windows shows. The file's date was kept.
+Key=
+Hear=
+
+[step]
+
+Say=Marked pictures are described one after another, each with its count and percent, ending with how many were described. A first picture can take a minute while the model loads.
+Key=
+Hear=
+
+[step]
+
+Say=A planned misstep: Describe Images again on the same picture. Shift plus F10.
+Key=Shift+F10
+Hear=Context Menu
+Hear=Extension Change, E
+
+[step]
+
+Say=M.
+Key=M
+Hear=Misc submenu
+Hear=Describe Images, D
+
+[step]
+
+Say=D. The picture already has a description, so FileDir asks first.
+Key=D
+Hear=Describe Images
+Hear=Describe Images dialog
+Hear=This picture already has a description. Replace it?
+Hear=No button, Alt plus N
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=No has the focus, so Enter keeps what is there.
+Key=Enter
+Hear=Nothing to describe.
+
+[step]
+
+Say=And the question mark on a picture says its description, whoever wrote it.
+Key=Question
+Hear=A harbor at dawn, with fishing boats tied to a wooden pier.
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=What this walk taught. I say the key; the reader says what it does.
+Key=
+Hear=
+
+[step]
+
+Say=Question mark.
+Key=
+Hear=Say What Content
+
+[step]
+
+Say=Shift plus F12.
+Key=
+Hear=Chat about File
+
+[step]
+
+Say=F12.
+Key=
+Hear=Chat with AI
+
+[step]
+
+Say=Shift plus F10, then M, then D.
+Key=
+Hear=Describe Images
+
+[step]
+
+Say=What I did not have to do. Send a picture to a website to learn what it shows.
+Key=
+Hear=The picture never left this computer.
+
+[step]
+
+Say=Type a description into every photo's properties.
+Key=
+Hear=The description was written into each file.

@@ -21,9 +21,9 @@ command's name and what it does instead of running it.
 - [3 - Open a Folder and Find a File](#3-open-a-folder-and-find-a-file)
 - [4 - Mark Files and Copy Them](#4-mark-files-and-copy-them)
 - [5 - Play a Page's Media in the Homer Player](#5-play-a-pages-media-in-the-homer-player)
-- [6 - Rename Files to What Is Inside](#6-rename-files-to-what-is-inside)
-- [7 - Convert Between Formats](#7-convert-between-formats)
-- [8 - Ask About a File](#8-ask-about-a-file)
+- [6 - Clean Up a Downloads Folder](#6-clean-up-a-downloads-folder)
+- [7 - Convert and Combine Documents](#7-convert-and-combine-documents)
+- [8 - Ask About Files and Pictures](#8-ask-about-files-and-pictures)
 - [9 - Conclusion](#9-conclusion)
 - [1. Your First Five Minutes](#1-your-first-five-minutes)
 - [2. Finding Something in a Crowded Folder](#2-finding-something-in-a-crowded-folder)
@@ -41,17 +41,17 @@ command's name and what it does instead of running it.
 
 ## 0 - Overview
 
-What FileDir is, in a paragraph; the two reader keys every walk assumes; then the table of contents, one line per walk.
+What FileDir is, in a paragraph; the three reader keys every walk assumes; then the table of contents, one line per walk.
 
 **Before you start:** Nothing is needed; this walk is listened to.
 
 ### Step 1
 
-FileDir is a file manager for working by ear. A folder is a list you arrow through; a file is a line you hear;
+Navigate files and directories with FileDir, a file manager for working by ear. A folder is a list you arrow through, and a file is a line you hear.
 
 ### Step 2
 
-marking marks files for the next command; two searches find a file by its name or by everything known about it; and the Homer Player plays what a folder or a page holds. Every key is named for a word of its command, and every dialog works one way.
+Marking chooses files for the next command; two searches find a file by its name or by what it holds; FileDir tidies a folder, converts and joins documents, and describes pictures; and the Homer Player plays what a page holds. Every key is named for a word of its command, and every dialog works one way.
 
 ### Step 3
 
@@ -103,7 +103,7 @@ Two, Install and Launch.
 
 Screen reader:
 
-- The download, the installer's pages and boxes, and FileDir opening by itself.
+- The download, the installer's pages, a box for each tool, and FileDir opening by itself.
 
 ### Step 11
 
@@ -131,27 +131,27 @@ Screen reader:
 
 ### Step 14
 
-Six, Rename Files to What Is Inside.
+Six, Clean Up a Downloads Folder.
 
 Screen reader:
 
-- One want: files named by a camera or a scanner, called by what they are instead.
+- Copies, versions and nameless leftovers marked and deleted, and files renamed after what is inside them.
 
 ### Step 15
 
-Seven, Convert Between Formats.
+Seven, Convert and Combine Documents.
 
 Screen reader:
 
-- One want: a Word document as a web page, or a PDF as plain text, without opening either.
+- A document made into another kind, chapters joined into one, and a saved article cleared of clutter.
 
 ### Step 16
 
-Eight, Ask About a File.
+Eight, Ask About Files and Pictures.
 
 Screen reader:
 
-- One want: what is in a long document, without reading it all.
+- A file read at once, a question asked about it, and a picture described in its own words.
 
 ### Step 17
 
@@ -455,7 +455,7 @@ Screen reader:
 
 ### Step 2: Enter
 
-Each page of the installer is a dialog like any other: Tab through it, Enter for Next. The last page is the finish page, with boxes for what else to install -- the screen reader scripts, and mpv, which the Homer Player plays with.
+Each page of the installer is a dialog like any other: Tab through it, Enter for Next. The last page is the finish page, with a box for each tool FileDir can use, in alphabetical order.
 
 Screen reader:
 
@@ -465,7 +465,27 @@ Screen reader:
 
 A box that is marked will be done; Spacebar changes it. Install means it is not there yet; Update, that a newer one is available; Reinstall, that it is there and current.
 
-### Step 4: Enter
+### Step 4: DownArrow
+
+Down Arrow moves through the boxes. Each says its action first, then what the tool is for.
+
+Screen reader:
+
+- Install ExifTool 13.30 (reads what a recording or photo knows about itself) check box, checked
+
+The version number changes with each release of the tool. Confirm with a live run: buildTutorials -live.
+
+### Step 5: DownArrow
+
+The two models for FileDir's AI commands have boxes too, with their size, since each is a few gigabytes: one translates and answers questions, the other describes pictures. Walk eight uses both.
+
+Screen reader:
+
+- Install qwen2 point 5 v l colon 7 b (describes pictures, about 5 point 5 GB) check box, checked
+
+Confirm the wording with a live run: buildTutorials -live.
+
+### Step 6: Enter
 
 Enter on Finish, and FileDir opens by itself on a folder. The desktop shortcut's key, Alt plus Control plus F, opens it from anywhere after that, and brings it forward if it is open already.
 
@@ -473,19 +493,27 @@ Screen reader:
 
 - FileDir, List box
 
-### Step 5
+### Step 7
 
-What the boxes mean. The screen reader scripts give FileDir's own speech its polish; Install when they are not there, Update when a newer set is available, Reinstall when they are current -- the word is the state. mpv is the player behind the Homer Player; the same three words say its state.
+A few seconds later, FileDir checks the web for a newer version and says the answer: Latest version, or F11 to elevate when one is out.
 
-### Step 6
+Screen reader:
+
+- Latest version
+
+### Step 8
+
+What the boxes mean. The screen reader scripts give FileDir's own speech its polish. mpv plays for the Homer Player; Pandoc and the PDF tools convert documents; ffmpeg and ImageMagick convert sound, video and pictures; Ollama runs the models; Whisper turns speech into text. For each, the first word is its state: Install, Update or Reinstall.
+
+### Step 9
 
 The results box after Finish reports each item by name, one line each, and the same summary is saved in the logs folder under your local application data.
 
-### Step 7
+### Step 10
 
 Where things went. FileDir is in Program Files; its settings, its Quick folder and its logs are under your local application data, in a folder named FileDir. An update never touches them.
 
-### Step 8: F11
+### Step 11: F11
 
 F11 checks for a newer FileDir and offers to fetch and run it, so the installer is a one-time visit. Alt plus F1 says the version at any time.
 
@@ -493,7 +521,7 @@ Screen reader:
 
 - Elevate Version dialog
 
-### Step 9: Escape
+### Step 12: Escape
 
 Escape. To remove FileDir later, Windows Settings, Apps; your Quick folder and settings stay unless you delete them.
 
@@ -501,31 +529,31 @@ Screen reader:
 
 - FileDir, List box
 
-### Step 10
+### Step 13
 
 FileDir is one instance: Alt plus Control plus F never opens a second copy, it brings the one forward. The window it brings forward is the last folder you were in, with its marks as you left them.
 
-### Step 11
+### Step 14
 
 Before the installer, the download. The ReadMe on the project page has one link, FileDir underscore setup dot exe, and F11 inside an installed FileDir fetches the same file; a browser's download is the only time you touch a web page for FileDir.
 
-### Step 12
+### Step 15
 
 A planned misstep. Run the installer while FileDir is open, and it asks you to close it first, by name; close it, press Retry, and the installer carries on.
 
-### Step 13
+### Step 16
 
 The first run asks nothing. FileDir opens on the folder you were last in -- or on your Documents folder the first time -- and the reader says the folder's name and its count, then the first line.
 
-### Step 14
+### Step 17
 
 What the scripts give. With the screen reader scripts installed, the reader's own commands know FileDir's list: the line is read with its marks said as words, marked and folder, rather than as symbols.
 
-### Step 15
+### Step 18
 
 What to try first. Arrow the list, press Enter on a folder, press Backspace to come up, press F1. Five minutes of that, and walk three's keys are half known already.
 
-### Step 16: F11
+### Step 19: F11
 
 Updating later is F11 inside FileDir: it compares the installed version with the newest on the project page, says both, and offers to fetch and run the installer; the installer's finish page then shows the same boxes, each saying its state.
 
@@ -533,7 +561,7 @@ Screen reader:
 
 - FileDir 5.0 is the newest version. OK button
 
-### Step 17: Escape
+### Step 20: Escape
 
 Escape. Settings and the Quick folder survive every update; the installer puts the program in Program Files and leaves your local application data alone.
 
@@ -541,11 +569,11 @@ Screen reader:
 
 - FileDir, List box
 
-### Step 18
+### Step 21
 
 What this walk taught. I say the key; the reader says what it does.
 
-### Step 19
+### Step 22
 
 Alt plus Control plus F.
 
@@ -1018,442 +1046,519 @@ Screen reader:
 
 **Something to try:** Open a podcast page of your own, play an episode, pause it, and search the queue for a word.
 
-## 6 - Rename Files to What Is Inside
+## 6 - Clean Up a Downloads Folder
 
-One want: files named by a camera or a scanner, called by what they are instead. FileDir reads each marked file's own title -- a PDF's, a song's, a photograph's caption, a book's name -- and renames the file after it.
+One want: a Downloads folder full of copies, half-finished versions, nameless leftovers and names that say nothing, made tidy. FileDir marks each kind for you, deletes only after asking, and renames files after what is inside them. This walk assumes walks three and four.
 
-**Before you start:** A folder holds downloaded files with names that say nothing.
+**Before you start:** FileDir is open on your Downloads folder, which holds a few repeated downloads, a page saved with its leftovers, and pictures and PDFs with names such as IMG underscore 4021.
 
 ### Step 1
 
-One want: files with names that say nothing -- IMG underscore 4021, Scan 7 -- called by what they are. A file often carries its own title inside it; FileDir can read it and rename the file after it.
+One want: a Downloads folder I can find things in. It holds the same file downloaded twice, report dash 1 beside report, files named only with numbers, and pictures called IMG underscore something.
 
-### Step 2: Alt+Control+F
+### Step 2: Alt+Shift+Y
 
-Alt plus Control plus F opens FileDir on the folder it last showed.
-
-Screen reader:
-
-- FileDir
-
-### Step 3: Semicolon
-
-Walk four showed marking. I mark the files to rename: the semicolon marks the current one.
+Alt plus Shift plus Y, Y for Yield, says how many items are marked and their size. A clean start should have none.
 
 Screen reader:
 
-- Marked
+- Yield marked
+- No items.
 
-### Step 4: Semicolon
+### Step 3: Alt+Shift+Period
 
-Down Arrow to the next, and the semicolon again.
-
-Screen reader:
-
-- 2 marked files
-
-### Step 5: Control+Shift+I
-
-Control plus Shift plus I, I for Identify, renames each marked file after what is inside it. FileDir asks first, showing each old name beside its new one.
+First, exact copies. Alt plus Shift plus Period is Mark Duplicate Files. It compares the files byte by byte, keeps the first of each set, and marks the rest.
 
 Screen reader:
 
-- Rename to Identify Content dialog
+- report (1) dot p d f
+- budget copy dot x l s x
+- 2 duplicates marked. Nothing was deleted.
+
+### Step 4
+
+The reader named each file it marked, then the count. Nothing was deleted: marking only points, as in walk four.
+
+### Step 5: Alt+Shift+Comma
+
+Next, versions of the same thing: content dot p d f, content dash 1 dot p d f. Alt plus Shift plus Comma is Mark Similar Files, the key beside it. It keeps the largest of each group, since a broken download is the smaller one.
+
+Screen reader:
+
+- content dash 1 dot p d f
+- 1 similar file marked, keeping the largest of each. Nothing was deleted.
+
+### Step 6
+
+Chapter 1 and Part 2 are left alone. Only a number set off by a dash, a space or brackets counts as a copy.
+
+### Step 7: Shift+F10
+
+Last, the leftovers of a saved web page: files named 2 dash dot h t m, or just a number. Mark Nameless Files has no key of its own, so it is on the Context Menu. Shift plus F10 opens it.
+
+Screen reader:
+
+- Context Menu
+- Extension Change, E
+
+The menu's first line, sorted by name. Confirm with a live run: buildTutorials -live.
+
+### Step 8: N
+
+Each line has a letter. N, November, is Mark Nameless Files.
+
+Screen reader:
+
+- 2 dash dot h t m
+- 1 dot j p g
+- 2 nameless files marked. Nothing was deleted.
+
+N comes from the kit's Context Menu layout for FileDir's commands without keys. Confirm with a live run: buildTutorials -live.
+
+### Step 9: Alt+Shift+Y
+
+Alt plus Shift plus Y again.
+
+Screen reader:
+
+- Yield marked
+- 5 files
+- 3.2 megabytes
+
+### Step 10: Control+DownArrow
+
+Five marked. Before deleting, I listen to each one. Control plus Down Arrow goes to the next marked item.
+
+Screen reader:
+
+- report (1) dot p d f, marked, 4 of 38
 
 Confirm the wording with a live run: buildTutorials -live.
 
-### Step 6: Enter
+### Step 11: Slash
 
-It looked in the metadata first: a PDF's title, a song's name, a photograph's caption, choosing the longest title-like field, so Sunset over the Cascades wins over IMG underscore 4021. Enter accepts.
+A planned misstep. One of the nameless files, 1 dot j p g, is a photo I want to keep. I go to it with Control plus Down Arrow and press Slash, which unmarks.
 
 Screen reader:
 
-- 2 files renamed
+- Unmarked
+
+### Step 12: Delete
+
+Now Delete. With items marked, FileDir asks first whether to act on the marked ones or on the current one alone.
+
+Screen reader:
+
+- Delete recycle
+- FileDir dialog
+- The current item is not marked.
+- Marked items (4) button, Alt plus M
+
+Taken from the kit's Marked or Current dialog. Confirm with a live run: buildTutorials -live.
+
+### Step 13: Enter
+
+Enter chooses the marked items. Then a last check, with every name listed.
+
+Screen reader:
+
+- Confirm dialog
+- Sure? report (1) dot p d f, budget copy dot x l s x, content dash 1 dot p d f, 2 dash dot h t m
+- No button, Alt plus N
 
 Confirm the wording with a live run: buildTutorials -live.
 
-### Step 7: Semicolon
+### Step 14: Alt+Y
 
-A planned misstep: a text file with no metadata. FileDir falls back on its first line, which may be a date or a byline rather than a title. I mark one and try.
+No has the focus, so a stray Enter deletes nothing. Alt plus Y, Y for Yes, deletes.
 
 Screen reader:
 
-- Marked
+- report (1) dot p d f
+- Done!
 
-### Step 8: Control+Shift+I
+The reader says each name as it goes, then Done. Confirm with a live run: buildTutorials -live.
+
+### Step 15
+
+They went to the Recycle Bin. Control plus B opens it, if one was a mistake.
+
+### Step 16: Control+Shift+I
+
+Now the names that say nothing. I mark the pictures and PDFs with the semicolon, from walk four, then press Control plus Shift plus I, I for Identify: Rename to Identify Content.
+
+Screen reader:
+
+- Rename to Identify Content
+- Harbor at dawn dot j p g
+- Lease agreement 2026 dot p d f
+- 2 files renamed.
+
+Confirm the wording with a live run: buildTutorials -live.
+
+### Step 17
+
+It reads each file's own title, a photo's caption, a PDF's title, a song's name, and renames the file after it, saying each new name. It does not ask first; F2 renames any one by hand.
+
+### Step 18: Control+Shift+I
+
+A planned misstep: a scan with no title inside it. I press Control plus Shift plus I on it, and FileDir leaves it as it is and says why.
+
+Screen reader:
+
+- Rename to Identify Content
+- Not renamed. Scan 7 dot p d f: nothing inside it identifies its content
+
+### Step 19: Control+F2
+
+Last, order. Chapter 10 lists before Chapter 2, because the names sort letter by letter. Control plus F2 is Reorder Names, in the F2 family of renaming.
+
+Screen reader:
+
+- Reorder Names dialog
+- 12 names will change:
+- Rename button
+
+Confirm the wording with a live run: buildTutorials -live.
+
+### Step 20: Enter
+
+It lists each old name beside its new one before changing anything. Enter renames.
+
+Screen reader:
+
+- 12 files renamed.
+
+### Step 21
+
+What this walk taught. I say the key; the reader says what it does.
+
+### Step 22
+
+Alt plus Shift plus Period.
+
+Screen reader:
+
+- Mark Duplicate Files
+
+### Step 23
+
+Alt plus Shift plus Comma.
+
+Screen reader:
+
+- Mark Similar Files
+
+### Step 24
+
+Shift plus F10, then N.
+
+Screen reader:
+
+- Mark Nameless Files
+
+### Step 25
 
 Control plus Shift plus I.
 
 Screen reader:
 
-- Rename to Identify Content dialog
+- Rename to Identify Content
 
-Confirm the wording with a live run: buildTutorials -live.
+### Step 26
 
-### Step 9: Escape
-
-The proposed name is a date. Escape cancels, and nothing is renamed; F2 renames the file by hand instead.
+Control plus F2.
 
 Screen reader:
 
-- FileDir
+- Reorder Names
 
-Confirm the wording with a live run: buildTutorials -live.
+### Step 27
 
-### Step 10: Control+R
-
-When names follow a pattern, wildcards rename them all at once. Control plus R, Rename with Wildcards, asks for the pattern to find and the pattern to make.
+What I did not have to do. Open each file to find out whether it was a copy.
 
 Screen reader:
 
-- Rename with Wildcards dialog, From: edit
+- The bytes were compared for you.
 
-Confirm the wording with a live run: buildTutorials -live.
+### Step 28
 
-### Step 11: Escape
-
-Star dot jpeg, to star dot j p g, gives every JPEG the shorter extension in one step.
+Type a new name for every picture.
 
 Screen reader:
 
-- FileDir
+- Each name came from inside the file.
 
-Confirm the wording with a live run: buildTutorials -live.
+**Something to try:** Run the three Mark commands on your own Downloads folder, hear what each marked with Control plus Down Arrow, and delete only what you are sure of.
 
-### Step 12: Control+Shift+R
+## 7 - Convert and Combine Documents
 
-For anything a pattern can describe, Control plus Shift plus R, Rename with Regex, renames the current or marked items with a regular expression.
+One want: documents in the form you need -- a Word file as a web page, a book's chapters as one file with a table of contents, a saved article without its menus -- without opening any of them. Control plus Shift plus X, X for Export, does the first two; Save Main Content, on the Context Menu, does the third. This walk assumes walks four and six.
 
-Screen reader:
+**Before you start:** FileDir is open on a folder that holds report dot d o c x, three chapters as Word files, a subfolder and a saved web page.
 
-- Rename with Regex dialog, Source: edit
+### Step 1
 
-Confirm the wording with a live run: buildTutorials -live.
+One want: documents in the form I need, without opening them. First, a Word report as a web page.
 
-### Step 13: Escape
+### Step 2: Control+Shift+X
 
-Escape for now; regular expressions reward a careful first try on a few marked files.
-
-Screen reader:
-
-- FileDir
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 14: Control+F2
-
-Numbered files often sort wrongly by ear: Chapter 10 before Chapter 2. Control plus F2, Reorder Names, pads single leading digits, so the list reads in order.
+I arrow to the report. Control plus Shift plus X is Export Type, X for Export, as in DbDo and EdSharp.
 
 Screen reader:
 
-- Reorder Names dialog
+- Export Type
+- Pick dialog
+- htm, web page, 1 of 12
+
+The list's length depends on the conversions this computer has. Confirm with a live run: buildTutorials -live.
+
+### Step 3: DownArrow
+
+Each line starts with the extension, so a letter jumps to it, and the list holds only what this file can truly become. Down Arrow hears the next.
+
+Screen reader:
+
+- md, Markdown, 2 of 12
+
+Confirm the wording with a live run: buildTutorials -live.
+
+### Step 4: Shift+F1
+
+Shift plus F1 says what a line makes, and the tools FileDir tries, in order.
+
+Screen reader:
+
+- Makes a Markdown file. Tries Pandoc.
+
+The kit's targetHint gives the sentence. Confirm with a live run: buildTutorials -live.
+
+### Step 5: UpArrow
+
+I want the web page. Up Arrow back to it, and Enter converts.
+
+Screen reader:
+
+- htm, web page, 1 of 12
+
+### Step 6: Enter
+
+Enter.
+
+Screen reader:
+
+- Writing htm files
+- report dot d o c x, 1 of 1
+- 1 file written.
+
+### Step 7
+
+The web page lands beside the report with the same name, and focus moves to it. Nothing is ever overwritten: a second report dot h t m would get a number. FileDir remembers the choice, so a Word file next time starts on web page.
+
+### Step 8: Control+Shift+X
+
+A planned misstep. I press Control plus Shift plus X on a folder by mistake.
+
+Screen reader:
+
+- Export Type
+- No file to convert.
+
+### Step 9
+
+A folder is not converted, only the files in it. Nothing happened, and focus is where it was.
+
+### Step 10: Semicolon
+
+Now the chapters, three files to become one. Walk six's Reorder Names made sure they list in order. I mark all three with the semicolon.
+
+Screen reader:
+
+- Marked
+
+### Step 11: Control+Shift+X
+
+Control plus Shift plus X. With items marked, FileDir first asks which to act on, as Delete did in walk six.
+
+Screen reader:
+
+- Export Type
+- FileDir dialog
+- The current item is one of the marked.
+- Marked items (3) button, Alt plus M
+
+Taken from the kit's Marked or Current dialog. Confirm with a live run: buildTutorials -live.
+
+### Step 12: End
+
+Enter for the marked ones. With two or more documents marked, the list ends with three ways to join them. End goes to the last line.
+
+Screen reader:
+
+- md, combined, one Markdown file of them all, 15 of 15
+
+Confirm the wording with a live run: buildTutorials -live.
+
+### Step 13: UpArrow
+
+Up Arrow, to the Word document.
+
+Screen reader:
+
+- docx, combined, one Word document of them all, 14 of 15
+
+Confirm the wording with a live run: buildTutorials -live.
+
+### Step 14: Enter
+
+Enter. FileDir asks for the new file's name, starting from the folder's.
+
+Screen reader:
+
+- Combine dialog
+- File name: edit, Chapters dot d o c x
 
 Confirm the wording with a live run: buildTutorials -live.
 
 ### Step 15: Enter
 
-It shows each old name beside its new one before changing anything. Enter accepts.
+The name will do. Enter.
 
 Screen reader:
 
-- 12 files renamed
-
-Confirm the wording with a live run: buildTutorials -live.
+- Combining 3 documents
+- Chapters dot d o c x written.
 
 ### Step 16
 
-Every rename, of whatever kind, can be checked by ear first: each dialog lists what will change before it changes.
+One Word document: a table of contents first, then each chapter as a section under its title, in the order the list showed them. Alt plus A, Alpha Order, sets that order before combining.
 
-### Step 17: F2
+### Step 17: Control+Shift+A
 
-And one file at a time is always there. F2 renames the current item, with its name ready to edit.
+Last, a saved web page, an article buried in menus, banners and sidebars. Control plus Shift plus A unmarks the chapters first, so the next command acts on the current page.
 
 Screen reader:
 
-- Rename dialog, Name: edit, IMG underscore 4021 dot jpg
+- Unmark All
 
 Confirm the wording with a live run: buildTutorials -live.
 
-### Step 18: Harbor at dawn.jpg
+### Step 18: Shift+F10
 
-The name is selected, so typing replaces it. I type a name that says what the picture is.
-
-Screen reader:
-
-- Harbor at dawn.jpg
-
-### Step 19: Enter
-
-Enter, and the list says the new name at once, in its new place in the order.
+Save Main Content has no key. Shift plus F10 opens the Context Menu from walk six; M, Mike, opens its Misc group.
 
 Screen reader:
 
-- Harbor at dawn dot jpg
+- Context Menu
+- Extension Change, E
 
-Confirm the wording with a live run: buildTutorials -live.
+### Step 19: M
 
-### Step 20
+M.
 
-Keep the extension when renaming by hand, dot j p g here, so Windows still knows what kind of file it is.
+Screen reader:
+
+- Misc submenu
+- Describe Images, D
+
+Letters from the kit's Context Menu layout for FileDir. Confirm with a live run: buildTutorials -live.
+
+### Step 20: S
+
+S, Sierra, is Save Main Content.
+
+Screen reader:
+
+- Save Main Content
+- Saved Pasta recipe main dot h t m
 
 ### Step 21
 
-What this walk taught. I name the step; the reader gives the key.
+A new page, named with the word main, holds only the article. The question mark reads it, as walk eight shows. With no page current or marked, the command asks for a web address instead.
 
 ### Step 22
 
-Mark a file.
-
-Screen reader:
-
-- Semicolon
+What this walk taught. I say the key; the reader says what it does.
 
 ### Step 23
 
-Rename marked files after what is inside them.
+Control plus Shift plus X.
 
 Screen reader:
 
-- Control plus Shift plus I
+- Export Type
 
 ### Step 24
 
-Rename one file by hand.
+Control plus Shift plus A.
 
 Screen reader:
 
-- F2
+- Unmark All
 
-**Something to try:** Mark a few downloaded PDFs and rename them to what is inside; then check each new name with Down Arrow.
+### Step 25
 
-## 7 - Convert Between Formats
+Shift plus F10, then M, then S.
 
-One want: a Word document as a web page, or a PDF as plain text, without opening either. Control plus Shift plus X, X for Export, offers what the file can become and converts the marked files, or the current one, keeping each name.
+Screen reader:
 
-**Before you start:** A folder holds a Word document and a PDF.
+- Save Main Content
+
+### Step 26
+
+What I did not have to do. Open each chapter and paste it into one document.
+
+Screen reader:
+
+- The chapters were joined, with a table of contents.
+
+### Step 27
+
+Delete the menus and sidebars from a saved page by hand.
+
+Screen reader:
+
+- The article was kept, and the rest left out.
+
+**Something to try:** Mark the chapters of something you are writing, combine them into one Word document, and open it to hear its table of contents.
+
+## 8 - Ask About Files and Pictures
+
+One want: to know what a document says and what a photo shows, without opening either. The question mark reads a file at once; Shift plus F12 asks a model on this computer about it; Describe Images writes what a picture shows into the picture itself. This walk assumes walks six and seven.
+
+**Before you start:** A model is installed for FileDir's AI commands, with the model that describes pictures, and the folder holds a long report, the article saved in walk seven, and the photos renamed in walk six.
 
 ### Step 1
 
-One want: a document in another form -- a Word file as a web page, a PDF as plain text -- without opening it in anything.
+One want: to know what is in a file before deciding to open it. Nothing here leaves the computer.
 
-### Step 2: Alt+Control+F
+### Step 2: Question
 
-Alt plus Control plus F opens FileDir on the folder it last showed.
-
-Screen reader:
-
-- FileDir
-
-### Step 3: Control+Shift+X
-
-I arrow to a Word document. Control plus Shift plus X is Export Type, X for Export, as in DbDo and EdSharp.
+The quickest look is the question mark, Say What Content. On the article saved in walk seven, it reads the title and then the article, at once.
 
 Screen reader:
 
-- Export Type dialog
-- Web page
+- Pasta recipe
+- Bring a large pot of salted water to the boil.
 
 Confirm the wording with a live run: buildTutorials -live.
 
-### Step 4: Down Arrow
+### Step 3: Control
 
-FileDir looked at what the file is and offers only what it can become: for a document, Word, a web page, Markdown, plain text, EPUB and others. Down Arrow moves through them.
+Control stops the speech, as it does anywhere. On a Word file or a PDF the question mark reads the text; on a zip, it lists what the zip holds.
 
-Screen reader:
+The reader stops talking, silent until the next key.
 
-- Markdown
+### Step 4: Shift+F12
 
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 5: Up Arrow
-
-I want the web page. Up Arrow back to it, then Enter.
-
-Screen reader:
-
-- Web page
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 6: Enter
-
-Enter converts.
-
-Screen reader:
-
-- Converted to report dot h t m l
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 7: Control+Shift+X
-
-The new file lands beside the old one with the same root name, and nothing is ever overwritten. A planned misstep: a PDF offers fewer choices, because only its text can be read out of it. I arrow to one and press Control plus Shift plus X.
-
-Screen reader:
-
-- Export Type dialog
-- Plain text
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 8: Escape
-
-Plain text or a web page, and no more: a PDF is a printed page, read back. Escape leaves it as it is.
-
-Screen reader:
-
-- FileDir
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 9: Semicolon
-
-Marked files convert together. I mark three Word documents with the Semicolon.
-
-Screen reader:
-
-- 3 marked files
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 10: Enter
-
-Control plus Shift plus X, the web page, and Enter: all three convert, each beside its original.
-
-Screen reader:
-
-- Converted 3 files
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 11: Control+2
-
-Some text files are in an old character encoding, and their accented letters come out wrong. Control plus 2, Convert Encoding, rewrites the marked text files in the encoding you pick.
-
-Screen reader:
-
-- Convert Encoding dialog
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 12: Escape
-
-The original is kept beside each one, ending in dot b a k, so nothing is lost if the choice was wrong. Escape, for now.
-
-Screen reader:
-
-- FileDir
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 13: Alt+Shift+C
-
-Sometimes the text is wanted somewhere else, not as a file. Alt plus Shift plus C, Append File Contents, beside Copy Append on Alt plus C, adds the text of the marked files to the clipboard, one after another, converting each from its own format.
-
-Screen reader:
-
-- Appended 3 files to clipboard
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 14
-
-Then one paste in any program puts it all there: three documents' text in one email, for example.
-
-### Step 15: Control+Shift+X
-
-Export Type is not only for documents. On a sound file, Control plus Shift plus X offers other kinds of audio.
-
-Screen reader:
-
-- Export Type dialog
-- MP3 audio
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 16: Escape
-
-An MP3 plays almost anywhere, so it is the usual choice for sharing a recording. Escape, for now.
-
-Screen reader:
-
-- FileDir
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 17: Control+Shift+X
-
-On a picture, it offers other kinds of picture, and on a video, other kinds of video.
-
-Screen reader:
-
-- Export Type dialog
-- PNG picture
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 18: Escape
-
-In every case, the list holds only what that file can truly become, so there is no wrong choice to make. Escape.
-
-Screen reader:
-
-- FileDir
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 19
-
-What this walk taught. I name the step; the reader gives the key.
-
-### Step 20
-
-Choose what this file becomes.
-
-Screen reader:
-
-- Control plus Shift plus X
-
-### Step 21
-
-Leave without converting.
-
-Screen reader:
-
-- Escape
-
-**Something to try:** Convert a Markdown file of your own to a web page, then open the web page in your browser.
-
-## 8 - Ask About a File
-
-One want: what is in a long document, without reading it all. Shift plus F12 asks a model on this computer a question with the file's text attached; F12 asks a question about nothing in particular. The same keys as EdSharp.
-
-**Before you start:** A model is installed for FileDir's AI commands, and a folder holds a long document.
-
-### Step 1
-
-One want: to know what is in a long report before deciding to read it. FileDir can ask a language model running on this computer through Ollama, so the report is not sent anywhere for the answer.
-
-### Step 2: Alt+Control+F
-
-Alt plus Control plus F opens FileDir on the folder it last showed.
-
-Screen reader:
-
-- FileDir
-
-### Step 3: Shift+F12
-
-I arrow to the report. Shift plus F12 is Chat about File: the question travels with the file's text, converted from whatever it is, so a Word file or a PDF works as well as text.
+A long report is another matter: I want its gist. I arrow to it. Shift plus F12 is Chat about File: the question travels with the file's text.
 
 Screen reader:
 
 - Chat about File dialog
 - Question: edit
 
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 4: Summarize this in three sentences.
+### Step 5: Summarize this in three sentences.
 
 I type the question.
 
@@ -1461,183 +1566,199 @@ Screen reader:
 
 - Summarize this in three sentences.
 
-### Step 5: Enter
+### Step 6: Enter
 
 Enter asks.
 
 Screen reader:
 
-- Answer dialog
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 6: Down Arrow
-
-The answer opens in a window, in a box I can arrow through line by line. Down Arrow reads the first line.
-
-Screen reader:
-
-- This is a quarterly budget report for the Seattle office, dated June 2026.
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 7: Escape
-
-Control plus C copies a selection, and Escape, Enter or the Spacebar leaves, whichever is nearest the hand.
-
-Screen reader:
-
-- FileDir
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 8: F12
-
-A planned misstep: F12 without Shift is Chat with AI, which attaches nothing. Asking it to summarize this gets an answer about nothing in particular. Shift is what brings the file along.
-
-Screen reader:
-
-- Chat with AI dialog
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 9: Escape
-
-Escape closes it unasked.
-
-Screen reader:
-
-- FileDir
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 10: Control+Shift+T
-
-Not every question needs a model. Control plus Shift plus T, Show Type Extended, lists every property FileDir can find for the file, alphabetically: its dates, its size, its author and title.
-
-Screen reader:
-
-- Type Extended, read only edit
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 11: Escape
-
-Escape returns to the list.
-
-Screen reader:
-
-- FileDir
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 12: Question
-
-And the question mark, Say What Content, reads the file's own text aloud, or lists what is inside it if it is an archive.
-
-Screen reader:
-
-- Quarterly report. Summary. Revenue rose by 8 percent.
-
-Confirm the wording with a live run: buildTutorials -live.
-
-### Step 13
-
-When reading is not enough, the model can do what reading cannot: compare, summarize, pick out the dates or the names.
-
-### Step 14: Shift+F12
-
-A good question is a specific one. Shift plus F12 again, this time asking for every deadline in the report.
-
-Screen reader:
-
+- Asking qwen2 point 5 colon 7 b. This can take a while.
 - Chat about File dialog
-- Question: edit
+- Answer: read only edit, This is the quarterly budget report for the Seattle office.
 
 Confirm the wording with a live run: buildTutorials -live.
 
-### Step 15: List every deadline in this report, with its date.
+### Step 7: DownArrow
 
-I type the question.
-
-Screen reader:
-
-- List every deadline in this report, with its date.
-
-### Step 16: Enter
-
-Enter. The answer is a list, one deadline to a line, ready to copy into a calendar.
+The answer is in a box I can arrow through line by line. Down Arrow reads the next.
 
 Screen reader:
 
-- Answer dialog
+- Spending rose by 8 percent, mostly for travel.
 
 Confirm the wording with a live run: buildTutorials -live.
 
-### Step 17
+### Step 8: Escape
 
-The model runs on this computer, through Ollama, so the report is not sent anywhere; only the model itself was downloaded, once. An answer is a summary to check against the report, not a fact to rely on. The first answer can be slow while the model loads; later ones are quicker.
+An answer is a summary to check against the report, not a fact to rely on. Escape returns to the list.
 
-### Step 18: F12
+Screen reader:
 
-F12 has its own uses, for questions about nothing on disk: what a word means, how to phrase a sentence, what a file extension is for.
+- Quarterly report dot d o c x, 3 of 14
+
+Confirm the wording with a live run: buildTutorials -live.
+
+### Step 9: F12
+
+A planned misstep. F12 without Shift is Chat with AI, which brings no file along. Asked to summarize this, it would answer about nothing in particular.
 
 Screen reader:
 
 - Chat with AI dialog
 - Question: edit
 
-Confirm the wording with a live run: buildTutorials -live.
+### Step 10: Escape
 
-### Step 19: What is an EPUB file?
-
-I ask what an EPUB file is.
+Escape closes it unasked. Shift is what brings the file. F12 alone is for questions about nothing on disk, such as what an EPUB file is.
 
 Screen reader:
 
-- What is an EPUB file?
-
-### Step 20: Enter
-
-Enter, and the answer opens in the same kind of window as before.
-
-Screen reader:
-
-- Answer dialog
+- Quarterly report dot d o c x, 3 of 14
 
 Confirm the wording with a live run: buildTutorials -live.
 
-### Step 21: Control+A
+### Step 11: Shift+F10
 
-Control plus A selects the whole answer, and Control plus C copies it, to paste wherever it is needed.
+Now the pictures. Walk six gave this one a name from its caption; I want to know what it shows, and to keep that in the file. Describe Images has no key, so it is on the Context Menu, under Misc, as Save Main Content was.
 
 Screen reader:
 
-- selected
+- Context Menu
+- Extension Change, E
+
+### Step 12: M
+
+M, for Misc.
+
+Screen reader:
+
+- Misc submenu
+- Describe Images, D
+
+Letters from the kit's Context Menu layout for FileDir. Confirm with a live run: buildTutorials -live.
+
+### Step 13: D
+
+D, Delta.
+
+Screen reader:
+
+- Describe Images
+- Describing with qwen2 point 5 v l colon 7 b
+- A harbor at dawn, with fishing boats tied to a wooden pier.
+
+The last line is the short description, which FileDir says at once for one picture. Confirm with a live run: buildTutorials -live.
+
+### Step 14
+
+The model that sees pictures runs on this computer. Its words went into the picture itself: a short alternative text and a longer description, in the fields made for accessibility, the caption photo programs show, and the Title and Comments Windows shows. The file's date was kept.
+
+### Step 15
+
+Marked pictures are described one after another, each with its count and percent, ending with how many were described. A first picture can take a minute while the model loads.
+
+### Step 16: Shift+F10
+
+A planned misstep: Describe Images again on the same picture. Shift plus F10.
+
+Screen reader:
+
+- Context Menu
+- Extension Change, E
+
+### Step 17: M
+
+M.
+
+Screen reader:
+
+- Misc submenu
+- Describe Images, D
+
+### Step 18: D
+
+D. The picture already has a description, so FileDir asks first.
+
+Screen reader:
+
+- Describe Images
+- Describe Images dialog
+- This picture already has a description. Replace it?
+- No button, Alt plus N
 
 Confirm the wording with a live run: buildTutorials -live.
+
+### Step 19: Enter
+
+No has the focus, so Enter keeps what is there.
+
+Screen reader:
+
+- Nothing to describe.
+
+### Step 20: Question
+
+And the question mark on a picture says its description, whoever wrote it.
+
+Screen reader:
+
+- A harbor at dawn, with fishing boats tied to a wooden pier.
+
+Confirm the wording with a live run: buildTutorials -live.
+
+### Step 21
+
+What this walk taught. I say the key; the reader says what it does.
 
 ### Step 22
 
-What this walk taught. I name the step; the reader gives the key.
+Question mark.
+
+Screen reader:
+
+- Say What Content
 
 ### Step 23
 
-Ask about the file I am on.
+Shift plus F12.
 
 Screen reader:
 
-- Shift plus F12
+- Chat about File
 
 ### Step 24
 
-Ask a question about nothing in particular.
+F12.
 
 Screen reader:
 
-- F12
+- Chat with AI
 
-**Something to try:** Ask Shift plus F12 to list the dates in a document of your own.
+### Step 25
+
+Shift plus F10, then M, then D.
+
+Screen reader:
+
+- Describe Images
+
+### Step 26
+
+What I did not have to do. Send a picture to a website to learn what it shows.
+
+Screen reader:
+
+- The picture never left this computer.
+
+### Step 27
+
+Type a description into every photo's properties.
+
+Screen reader:
+
+- The description was written into each file.
+
+**Something to try:** Describe a photo of your own, then press the question mark on it to hear what was written into it.
 
 ## 9 - Conclusion
 
@@ -1647,35 +1768,35 @@ The conclusion and summary of the walks; the words FileDir uses, in two voices; 
 
 ### Step 1
 
-Four things to carry away, each with its key. A key is named for a word of its command, so it can be guessed.
+What to carry away: a key is named for a word of its command, so it can be guessed. Then one thing from each task walk; I say it, and the reader gives the key.
 
 ### Step 2
 
-Jump to a file by its name.
+Walk two: the installer is a one-time visit; F11 brings each update.
 
 Screen reader:
 
-- Control plus J
+- F11
 
 ### Step 3
 
-The semicolon marks, and every command then acts on all the marked files at once. Copy them.
+Walk three: a folder is a list; a letter, Jump and a filter get you down it.
 
 Screen reader:
 
-- Control plus Shift plus C
+- Control plus F
 
 ### Step 4
 
-Keywords finds by what is inside a file, not by its name.
+Walk four: mark, then act -- copy, move, zip, delete -- on every marked file at once.
 
 Screen reader:
 
-- Control plus K
+- Control plus Shift plus M
 
 ### Step 5
 
-And the Homer Player is the same in every Homer program; play everything a page or a folder holds.
+Walk five: everything a page or a folder holds, played in the Homer Player.
 
 Screen reader:
 
@@ -1683,107 +1804,107 @@ Screen reader:
 
 ### Step 6
 
-One thing kept from each task walk. Walk three: a folder is a list; a letter, Jump, Initial Change and a filter get you down it.
+Walk six: FileDir marks the copies for you, and deletes only after asking.
 
 Screen reader:
 
-- Control plus F
+- Alt plus Shift plus Period
 
 ### Step 7
 
-Walk four: mark, then act -- copy, move, zip, delete -- and the clipboard carries files between folders.
+Walk seven: one file into another kind, or many into one.
 
 Screen reader:
 
-- Control plus Shift plus M
+- Control plus Shift plus X
 
 ### Step 8
 
-Where the walks stop and the guide begins: scheduled jobs, the clipboard commands, the web links in the Quick folder, printing, and the settings that change what is said. F1 has all of it, in the same order as the menus.
+Walk eight: a question about a file, answered on this computer.
+
+Screen reader:
+
+- Shift plus F12
 
 ### Step 9
 
-Now the words FileDir uses, in alphabetical order. I say the term; the reader says what it means.
+Where the walks stop and the guide begins: scheduled jobs, the clipboard commands, the web links in the Quick folder, printing, and the settings that change what is said. F1 has all of it, in the same order as the menus.
 
 ### Step 10
 
-extra info.
-
-Screen reader:
-
-- Everything known about the file or episode you are on, one field to a line. Alt plus X.
+Now the words FileDir uses, in alphabetical order. I say the term; the reader says what it means.
 
 ### Step 11
 
-Extra Info.
+combined document.
 
 Screen reader:
 
-- More about the current file than its name: a document's title, a sound file's length, a web page's address. Alt plus X.
+- One file made from the marked documents, with a table of contents. Control plus Shift plus X.
 
 ### Step 12
+
+Context Menu.
+
+Screen reader:
+
+- The commands that have no key, each with a letter to press. Shift plus F10.
+
+### Step 13
+
+duplicate.
+
+Screen reader:
+
+- A file whose bytes repeat an earlier file's. Alt plus Shift plus Period marks them.
+
+### Step 14
 
 filter.
 
 Screen reader:
 
-- The folder narrowed to the files matching a pattern, until cleared. Control plus F.
+- The folder narrowed to the names that match. Control plus F; Control plus Shift plus F clears it.
 
-### Step 13
-
-folder.
-
-Screen reader:
-
-- A list of files and folders, said with its path and its count as you arrive. Enter goes in; Backspace comes up.
-
-### Step 14
+### Step 15
 
 Homer Player.
 
 Screen reader:
 
-- The player shared by the Homer Tools: a queue of tracks, transport on Control plus the arrows, Scroll Lock to pause, and Alt plus Shift plus R to record.
-
-### Step 15
-
-hotkey summary.
-
-Screen reader:
-
-- Every command with its key, in a window to search. Control plus slash, pressed twice.
+- The player every Homer program shares, for a queue of tracks. Control plus P.
 
 ### Step 16
-
-Initial Change.
-
-Screen reader:
-
-- The next name starting with a different letter, Shift+F10 then I; Extension Change, Shift+F10 then E, for the next kind of file.
-
-### Step 17
 
 jump.
 
 Screen reader:
 
-- Reaching a file by the line the list shows: type a few letters of its name. Control plus J.
+- Reaching a file by typing a few letters of its name. Control plus J; F3 finds the next.
 
-### Step 18
+### Step 17
 
 keywords.
 
 Screen reader:
 
-- A search across everything known about each file or episode: name, date, address, summary. Control plus K; F3 finds the next.
+- A search across everything known about each file: name, title, text. Control plus K.
 
-### Step 19
+### Step 18
 
-play list.
+marked.
 
 Screen reader:
 
-- Every media link a page holds, queued in the Homer Player. Control plus P.
+- Chosen for the next command. The semicolon marks; Slash unmarks; Shift plus M says whether the current item is.
+
+### Step 19
+
+nameless file.
+
+Screen reader:
+
+- A file whose name holds no letter, such as 2 dash dot h t m. Shift plus F10, then N, marks them.
 
 ### Step 20
 
@@ -1791,41 +1912,33 @@ Quick folder.
 
 Screen reader:
 
-- Your favorites: files, folders and web links. Control plus Shift plus Q adds one; Control plus Q opens the folder.
+- Your favorite files, folders and links. Control plus Q opens it.
 
 ### Step 21
 
-recent folders.
+similar files.
 
 Screen reader:
 
-- Every folder opened this session, newest first. Alt plus R.
+- Versions of one file, such as content and content dash 1. Alt plus Shift plus Comma marks all but the largest.
 
 ### Step 22
-
-rename.
-
-Screen reader:
-
-- A new name for the current file or folder. F2; Control plus R renames many with wildcards.
-
-### Step 23
 
 sort.
 
 Screen reader:
 
-- The order of the list, by name, extension, size or date; the status line says it. Control plus S.
+- The order of the list: Alt plus A by name, Alt plus D by date; Shift reverses it.
 
-### Step 24
+### Step 23
 
-status line.
+yield.
 
 Screen reader:
 
-- The folder, the line, and how many files are marked; the bottom of the window. Shift plus Z says it.
+- How many items there are, and their size. Alt plus Y for all; Alt plus Shift plus Y for the marked.
 
-### Step 25: Control+F1
+### Step 24: Control+F1
 
 Last, help: built in, and the same in every Homer program. With the Key Describer on, Control plus F1, each help key says what it does instead of doing it.
 
@@ -1833,7 +1946,7 @@ Screen reader:
 
 - Key Describer On
 
-### Step 26: F1
+### Step 25: F1
 
 The guide.
 
@@ -1843,7 +1956,7 @@ Screen reader:
 
 The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
 
-### Step 27: Alt+Shift+F1
+### Step 26: Alt+Shift+F1
 
 The quick start.
 
@@ -1853,7 +1966,7 @@ Screen reader:
 
 The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
 
-### Step 28: Control+Shift+F1
+### Step 27: Control+Shift+F1
 
 What changed, newest first.
 
@@ -1863,7 +1976,7 @@ Screen reader:
 
 The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
 
-### Step 29: Alt+F1
+### Step 28: Alt+F1
 
 The version.
 
@@ -1873,7 +1986,7 @@ Screen reader:
 
 The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
 
-### Step 30: Shift+F1
+### Step 29: Shift+F1
 
 What the control or the item with focus is.
 
@@ -1883,7 +1996,7 @@ Screen reader:
 
 The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
 
-### Step 31: Control+Slash
+### Step 30: Control+Slash
 
 Where you are; pressed twice, every key, in a window you can search.
 
@@ -1893,7 +2006,7 @@ Screen reader:
 
 The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
 
-### Step 32: Alt+F12
+### Step 31: Alt+F12
 
 These walks.
 
@@ -1903,7 +2016,7 @@ Screen reader:
 
 The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
 
-### Step 33: Alt+F10
+### Step 32: Alt+F10
 
 Every command in one list, with its key, to search.
 
@@ -1913,7 +2026,7 @@ Screen reader:
 
 The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
 
-### Step 34: Shift+F10
+### Step 33: Shift+F10
 
 Commands that have no key, each with a letter.
 
@@ -1923,7 +2036,7 @@ Screen reader:
 
 The Key Describer speaks the command, its key and what it does, and runs nothing (10 December 2026). Confirm the wording with a live run: buildTutorials -live.
 
-### Step 35: Control+F1
+### Step 34: Control+F1
 
 Control plus F1 again, and keys act again. The commands with no key, such as Hotkeys, the tutorials' text and this version's announcement, are on the Help menu and in Alt plus F10.
 
@@ -1931,17 +2044,17 @@ Screen reader:
 
 - No Key Describer
 
-### Step 36
+### Step 35
 
 The ReadMe is the short start; the guide is the reference; Hotkeys lists every key three ways. All three are in the help folder of the installation, and on the project's GitHub page.
 
-### Step 37
+### Step 36
 
 F11 checks for a newer version and offers to install it. The project is at github dot com, slash JamalMazrui, slash FileDir.
 
-### Step 38
+### Step 37
 
-FileDir is one of the Homer Tools, free programs for working by ear: EdSharp for text, FileDir for files, DbDo for data. They share their keys and their player, so learning one is most of learning the next.
+FileDir is one of the Homer Suite, free programs for working by ear: navigate files and directories with FileDir; create and edit documents with EdSharp; manage and query data with DbDo; browse and view pages with HomerView. They share their keys and their player, so learning one is most of learning the next.
 
 **Something to try:** Open the folder you use most, mark three files, and move them; then do one thing from each task walk.
 

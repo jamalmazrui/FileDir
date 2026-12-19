@@ -1,0 +1,205 @@
+﻿; Tutorial_6_Clean_Up_a_Downloads_Folder.inix -- copies, versions, leftovers and meaningless names, tidied by ear.
+
+[about]
+Title=6 - Clean Up a Downloads Folder
+Intro=One want: a Downloads folder full of copies, half-finished versions, nameless leftovers and names that say nothing, made tidy. FileDir marks each kind for you, deletes only after asking, and renames files after what is inside them. This walk assumes walks three and four.
+Setup=FileDir is open on your Downloads folder, which holds a few repeated downloads, a page saved with its leftovers, and pictures and PDFs with names such as IMG underscore 4021.
+Homework=Run the three Mark commands on your own Downloads folder, hear what each marked with Control plus Down Arrow, and delete only what you are sure of.
+
+
+[step]
+
+Say=One want: a Downloads folder I can find things in. It holds the same file downloaded twice, report dash 1 beside report, files named only with numbers, and pictures called IMG underscore something.
+Key=
+Hear=
+
+[step]
+
+Say=Alt plus Shift plus Y, Y for Yield, says how many items are marked and their size. A clean start should have none.
+Key=Alt+Shift+Y
+Hear=Yield marked
+Hear=No items.
+
+[step]
+
+Say=First, exact copies. Alt plus Shift plus Period is Mark Duplicate Files. It compares the files byte by byte, keeps the first of each set, and marks the rest.
+Key=Alt+Shift+Period
+Hear=report (1) dot p d f
+Hear=budget copy dot x l s x
+Hear=2 duplicates marked. Nothing was deleted.
+
+[step]
+
+Say=The reader named each file it marked, then the count. Nothing was deleted: marking only points, as in walk four.
+Key=
+Hear=
+
+[step]
+
+Say=Next, versions of the same thing: content dot p d f, content dash 1 dot p d f. Alt plus Shift plus Comma is Mark Similar Files, the key beside it. It keeps the largest of each group, since a broken download is the smaller one.
+Key=Alt+Shift+Comma
+Hear=content dash 1 dot p d f
+Hear=1 similar file marked, keeping the largest of each. Nothing was deleted.
+
+[step]
+
+Say=Chapter 1 and Part 2 are left alone. Only a number set off by a dash, a space or brackets counts as a copy.
+Key=
+Hear=
+
+[step]
+
+Say=Last, the leftovers of a saved web page: files named 2 dash dot h t m, or just a number. Mark Nameless Files has no key of its own, so it is on the Context Menu. Shift plus F10 opens it.
+Key=Shift+F10
+Hear=Context Menu
+Hear=Extension Change, E
+Note=The menu's first line, sorted by name. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=Each line has a letter. N, November, is Mark Nameless Files.
+Key=N
+Hear=2 dash dot h t m
+Hear=1 dot j p g
+Hear=2 nameless files marked. Nothing was deleted.
+Note=N comes from the kit's Context Menu layout for FileDir's commands without keys. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=Alt plus Shift plus Y again.
+Key=Alt+Shift+Y
+Hear=Yield marked
+Hear=5 files
+Hear=3.2 megabytes
+
+[step]
+
+Say=Five marked. Before deleting, I listen to each one. Control plus Down Arrow goes to the next marked item.
+Key=Control+DownArrow
+Hear=report (1) dot p d f, marked, 4 of 38
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=A planned misstep. One of the nameless files, 1 dot j p g, is a photo I want to keep. I go to it with Control plus Down Arrow and press Slash, which unmarks.
+Key=Slash
+Hear=Unmarked
+
+[step]
+
+Say=Now Delete. With items marked, FileDir asks first whether to act on the marked ones or on the current one alone.
+Key=Delete
+Hear=Delete recycle
+Hear=FileDir dialog
+Hear=The current item is not marked.
+Hear=Marked items (4) button, Alt plus M
+Note=Taken from the kit's Marked or Current dialog. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=Enter chooses the marked items. Then a last check, with every name listed.
+Key=Enter
+Hear=Confirm dialog
+Hear=Sure? report (1) dot p d f, budget copy dot x l s x, content dash 1 dot p d f, 2 dash dot h t m
+Hear=No button, Alt plus N
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=No has the focus, so a stray Enter deletes nothing. Alt plus Y, Y for Yes, deletes.
+Key=Alt+Y
+Hear=report (1) dot p d f
+Hear=Done!
+Note=The reader says each name as it goes, then Done. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=They went to the Recycle Bin. Control plus B opens it, if one was a mistake.
+Key=
+Hear=
+
+[step]
+
+Say=Now the names that say nothing. I mark the pictures and PDFs with the semicolon, from walk four, then press Control plus Shift plus I, I for Identify: Rename to Identify Content.
+Key=Control+Shift+I
+Hear=Rename to Identify Content
+Hear=Harbor at dawn dot j p g
+Hear=Lease agreement 2026 dot p d f
+Hear=2 files renamed.
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=It reads each file's own title, a photo's caption, a PDF's title, a song's name, and renames the file after it, saying each new name. It does not ask first; F2 renames any one by hand.
+Key=
+Hear=
+
+[step]
+
+Say=A planned misstep: a scan with no title inside it. I press Control plus Shift plus I on it, and FileDir leaves it as it is and says why.
+Key=Control+Shift+I
+Hear=Rename to Identify Content
+Hear=Not renamed. Scan 7 dot p d f: nothing inside it identifies its content
+
+[step]
+
+Say=Last, order. Chapter 10 lists before Chapter 2, because the names sort letter by letter. Control plus F2 is Reorder Names, in the F2 family of renaming.
+Key=Control+F2
+Hear=Reorder Names dialog
+Hear=12 names will change:
+Hear=Rename button
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=It lists each old name beside its new one before changing anything. Enter renames.
+Key=Enter
+Hear=12 files renamed.
+
+[step]
+
+Say=What this walk taught. I say the key; the reader says what it does.
+Key=
+Hear=
+
+[step]
+
+Say=Alt plus Shift plus Period.
+Key=
+Hear=Mark Duplicate Files
+
+[step]
+
+Say=Alt plus Shift plus Comma.
+Key=
+Hear=Mark Similar Files
+
+[step]
+
+Say=Shift plus F10, then N.
+Key=
+Hear=Mark Nameless Files
+
+[step]
+
+Say=Control plus Shift plus I.
+Key=
+Hear=Rename to Identify Content
+
+[step]
+
+Say=Control plus F2.
+Key=
+Hear=Reorder Names
+
+[step]
+
+Say=What I did not have to do. Open each file to find out whether it was a copy.
+Key=
+Hear=The bytes were compared for you.
+
+[step]
+
+Say=Type a new name for every picture.
+Key=
+Hear=Each name came from inside the file.

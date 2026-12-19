@@ -5,7 +5,7 @@
     <link>Tutorials.htm</link>
     <description>Short simulated walks through FileDir and the Player, for people who work by ear. Each one is a few minutes, with something to try at the end.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 01:51:38 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 02:35:23 +0000</lastBuildDate>
     <itunes:author>Jamal Mazrui</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Technology"/>
@@ -15,8 +15,8 @@
       <description>Nothing is needed; this walk is listened to. Full transcript: Tutorials.htm#0-0-overview</description>
       <link>Tutorials.htm#0-0-overview</link>
       <guid isPermaLink="false">homer-tutorial_0_overview</guid>
-      <enclosure url="tutorials/0_Overview.mp3" length="1070976" type="audio/mpeg"/>
-      <itunes:duration>00:02:36</itunes:duration>
+      <enclosure url="tutorials/0_Overview.mp3" length="1140276" type="audio/mpeg"/>
+      <itunes:duration>00:02:44</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
     <item>
@@ -33,8 +33,8 @@
       <description>The installer is downloaded, and your reader is running. Full transcript: Tutorials.htm#0b-2-install-and-launch</description>
       <link>Tutorials.htm#0b-2-install-and-launch</link>
       <guid isPermaLink="false">homer-tutorial_2_install_and_launch</guid>
-      <enclosure url="tutorials/2_Install_and_Launch.mp3" length="1490083" type="audio/mpeg"/>
-      <itunes:duration>00:03:27</itunes:duration>
+      <enclosure url="tutorials/2_Install_and_Launch.mp3" length="1805675" type="audio/mpeg"/>
+      <itunes:duration>00:04:10</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
     <item>
@@ -65,30 +65,30 @@
       <itunes:explicit>false</itunes:explicit>
     </item>
     <item>
-      <title>6 - Rename Files to What Is Inside</title>
-      <description>A folder holds downloaded files with names that say nothing. Full transcript: Tutorials.htm#0f-6-rename-files-to-what-is-inside</description>
-      <link>Tutorials.htm#0f-6-rename-files-to-what-is-inside</link>
-      <guid isPermaLink="false">homer-tutorial_6_rename_files_to_what_is_inside</guid>
-      <enclosure url="tutorials/6_Rename_Files_to_What_Is_Inside.mp3" length="1475817" type="audio/mpeg"/>
-      <itunes:duration>00:03:39</itunes:duration>
+      <title>6 - Clean Up a Downloads Folder</title>
+      <description>FileDir is open on your Downloads folder, which holds a few repeated downloads, a page saved with its leftovers, and pictures and PDFs with names such as IMG underscore 4021. Full transcript: Tutorials.htm#0f-6-clean-up-a-downloads-folder</description>
+      <link>Tutorials.htm#0f-6-clean-up-a-downloads-folder</link>
+      <guid isPermaLink="false">homer-tutorial_6_clean_up_a_downloads_folder</guid>
+      <enclosure url="tutorials/6_Clean_Up_a_Downloads_Folder.mp3" length="1990986" type="audio/mpeg"/>
+      <itunes:duration>00:05:00</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
     <item>
-      <title>7 - Convert Between Formats</title>
-      <description>A folder holds a Word document and a PDF. Full transcript: Tutorials.htm#0g-7-convert-between-formats</description>
-      <link>Tutorials.htm#0g-7-convert-between-formats</link>
-      <guid isPermaLink="false">homer-tutorial_7_convert_between_formats</guid>
-      <enclosure url="tutorials/7_Convert_Between_Formats.mp3" length="1330813" type="audio/mpeg"/>
-      <itunes:duration>00:03:20</itunes:duration>
+      <title>7 - Convert and Combine Documents</title>
+      <description>FileDir is open on a folder that holds report dot d o c x, three chapters as Word files, a subfolder and a saved web page. Full transcript: Tutorials.htm#0g-7-convert-and-combine-documents</description>
+      <link>Tutorials.htm#0g-7-convert-and-combine-documents</link>
+      <guid isPermaLink="false">homer-tutorial_7_convert_and_combine_documents</guid>
+      <enclosure url="tutorials/7_Convert_and_Combine_Documents.mp3" length="1628540" type="audio/mpeg"/>
+      <itunes:duration>00:04:09</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
     <item>
-      <title>8 - Ask About a File</title>
-      <description>A model is installed for FileDir's AI commands, and a folder holds a long document. Full transcript: Tutorials.htm#0h-8-ask-about-a-file</description>
-      <link>Tutorials.htm#0h-8-ask-about-a-file</link>
-      <guid isPermaLink="false">homer-tutorial_8_ask_about_a_file</guid>
-      <enclosure url="tutorials/8_Ask_About_a_File.mp3" length="1406377" type="audio/mpeg"/>
-      <itunes:duration>00:03:33</itunes:duration>
+      <title>8 - Ask About Files and Pictures</title>
+      <description>A model is installed for FileDir's AI commands, with the model that describes pictures, and the folder holds a long report, the article saved in walk seven, and the photos renamed in walk six. Full transcript: Tutorials.htm#0h-8-ask-about-files-and-pictures</description>
+      <link>Tutorials.htm#0h-8-ask-about-files-and-pictures</link>
+      <guid isPermaLink="false">homer-tutorial_8_ask_about_files_and_pictures</guid>
+      <enclosure url="tutorials/8_Ask_About_Files_and_Pictures.mp3" length="1584094" type="audio/mpeg"/>
+      <itunes:duration>00:04:03</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
     <item>
@@ -96,8 +96,8 @@
       <description>Nothing is needed. Full transcript: Tutorials.htm#0i-9-conclusion</description>
       <link>Tutorials.htm#0i-9-conclusion</link>
       <guid isPermaLink="false">homer-tutorial_9_conclusion</guid>
-      <enclosure url="tutorials/9_Conclusion.mp3" length="2049491" type="audio/mpeg"/>
-      <itunes:duration>00:05:03</itunes:duration>
+      <enclosure url="tutorials/9_Conclusion.mp3" length="1962884" type="audio/mpeg"/>
+      <itunes:duration>00:04:52</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>

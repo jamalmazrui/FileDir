@@ -2,6 +2,21 @@
 
 
 
+## 18 December 2026, afternoon -- checking documents for accessibility
+
+- **Check Accessibility, new, on the Misc menu and the Context Menu (Shift+F10, then M, then A).** Jamal asked for extCheck's kind of analysis on marked files. It checks the marked documents, or the current one -- Markdown, Word, Excel and PowerPoint -- by the rules extCheck uses, which already live in HomerDev, and opens a report in the browser: a summary, a heading for each file with problems, and one list item to a problem, with its fix. The report is made by HomerDev (1.469.40), so any Homer app can check files the same way.
+
+## 18 December 2026, late morning -- a report on this computer
+
+- **Computer Report, new, on the Misc menu and the Context Menu (Shift+F10, then M, then C).** It tells you about the computer you are using, the way Belarc Advisor does, in a web page that opens in your browser: a summary, then accessibility (screen readers and magnifiers installed and running, high contrast, scaling), drives, hardware, network, printers, security (antivirus and every installed Windows update), software, startup programs, user accounts and Windows. It does what KeyLine's listDrives, listInstalledPrograms and listStartupCommands did, and more. The report is saved in the current folder as Markdown and a web page, named for the computer and the date, and focus moves to it; FileDir says which part it is gathering while it works. Nothing is sent anywhere, and the report holds no passwords or license keys.
+
+## 17 December 2026, late night -- walks for the new commands
+
+- **Three walks are new, for what FileDir gained from KeyLine and HomerScribe.** Walk 6, Clean Up a Downloads Folder, marks duplicate, similar and nameless files, listens to each before Delete, then renames files after what is inside them and puts numbered names in order. Walk 7, Convert and Combine Documents, turns a Word file into a web page, joins marked chapters into one document with a table of contents, and saves a web page's main content. Walk 8, Ask About Files and Pictures, reads a file with the question mark, asks the model about it with Shift+F12, and describes a picture into the picture itself. They replace Rename Files to What Is Inside, Convert Between Formats and Ask About a File; the build removes the old scripts and audio.
+- **The walks say what FileDir really says.** Rename to Identify Content renames at once, saying each new name, rather than showing a list first; a PDF offers as many choices as a Word file; Export Type's list reads each format with its extension first; and Delete asks Marked or Current, then Sure, with No as the default.
+- **Walk 2 reads the finish page's boxes,** one per tool, with the two models among them, and hears "Latest version" a few seconds after FileDir opens.
+- **Walk 9's glossary** gains combined document, duplicate, marked, nameless file, similar files and yield; sort now names the keys that sort (Alt+A, Alt+D), and the status line, which no key reads whole, is gone. Walk 0's contents list the three new walks.
+
 ## 17 December 2026, afternoon -- describing pictures
 
 - **Describe Images is new,** on the Misc menu and the Context Menu (Shift+F10). It describes the marked pictures, or the current one, with a model that sees pictures running on your own computer, and writes the words into each picture: a short alternative text and a longer description, in the fields made for accessibility, the caption fields photo programs show, and the Title and Comments Windows shows. It asks before replacing a description a picture already has, and keeps the file's date. This is HomerScribe's picture description, now in the kit for every Homer app.

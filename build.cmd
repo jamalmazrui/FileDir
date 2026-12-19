@@ -125,7 +125,8 @@ rem 1.369.0 (3 December 2026): Homer.MenuSpeech, and the suite catalog's Forward
 rem 1.451.0 (11 December 2026): MenuSpeech.watchHelp, Shift+F1 on a menu item, in the menu bar and the Context Menu.
 rem 1.456.0 (12 December 2026): Control+F2 picks a value in Edit Settings, LbcAsk.settingsDialog with SettingPicker.
 rem 1.469.22 (17 December 2026): Conversion.combineFiles, for Export Type's combined choices.
-set "kitNeeded=1.469.23"
+rem 1.469.40 (18 December 2026): QualityCheck.canCheck and reportMarkdown, for Check Accessibility.
+set "kitNeeded=1.469.40"
 rem COMPARED IN CMD, WITH NO POWERSHELL AT ALL. Three attempts had PowerShell
 rem parse the two numbers, and every one reported a perfectly good version as
 rem unreadable -- the quoting between cmd and PowerShell was never right, and
@@ -207,6 +208,7 @@ rem THE SHARED CONVERSION CODE (kit 1.74.0): every file conversion goes through
 rem the kit's Conversion, its media half, and the Table class it uses. FileDir's
 rem own Convert.cs and Table.cs were the starting point and are retired below.
 set "homerSources=!homerSources! "!homerDev!\exec\CSharp\Conversion.cs""
+set "homerSources=!homerSources! "!homerDev!\exec\CSharp\ComputerReport.cs""
 set "homerSources=!homerSources! "!homerDev!\exec\CSharp\ConversionMedia.cs""
 rem ConversionPage.cs too (kit 1.87.1): every web page in the Homer page form, as in every app.
 set "homerSources=!homerSources! "!homerDev!\exec\CSharp\ConversionPage.cs""
@@ -745,6 +747,18 @@ rem FileDir's own retired scripts: the results box is the kit's now, and the
 rem three grouped tool installers became one script per component.
 for %%F in (summarizeSetup.cmd summarizeSetup.ps1 installMediaTools.cmd installImageTools.cmd installTranslateModel.cmd) do (
   if exist "scripts\%%F" del /q "scripts\%%F" && echo Removed retired scripts\%%F>> "%log%"
+)
+rem RETIRED WALKS (17 December 2026). Walks six to eight were rewritten for the
+rem commands taken from KeyLine and the picture descriptions: Rename Files to What
+rem Is Inside became Clean Up a Downloads Folder, Convert Between Formats became
+rem Convert and Combine Documents, and Ask About a File became Ask About Files and
+rem Pictures. An unzipped update adds the new files but cannot take the old ones
+rem away, so the build does, script and audio alike, before the walks are made.
+for %%F in (Tutorial_6_Rename_Files_to_What_Is_Inside Tutorial_7_Convert_Between_Formats Tutorial_8_Ask_About_a_File) do (
+  if exist "help\%%F.inix" del /q "help\%%F.inix" && echo Removed retired help\%%F.inix>> "%log%"
+)
+for %%F in (6_Rename_Files_to_What_Is_Inside 7_Convert_Between_Formats 8_Ask_About_a_File) do (
+  for %%E in (mp3 sha256) do if exist "help\tutorials\%%F.%%E" del /q "help\tutorials\%%F.%%E" && echo Removed retired help\tutorials\%%F.%%E>> "%log%"
 )
 
 rem ---- carried over to the Homer layout (September 2026) -------------------

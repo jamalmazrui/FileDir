@@ -1,0 +1,192 @@
+﻿; Tutorial_7_Convert_and_Combine_Documents.inix -- documents made into other kinds, joined into one, and web pages cleared of clutter.
+
+[about]
+Title=7 - Convert and Combine Documents
+Intro=One want: documents in the form you need -- a Word file as a web page, a book's chapters as one file with a table of contents, a saved article without its menus -- without opening any of them. Control plus Shift plus X, X for Export, does the first two; Save Main Content, on the Context Menu, does the third. This walk assumes walks four and six.
+Setup=FileDir is open on a folder that holds report dot d o c x, three chapters as Word files, a subfolder and a saved web page.
+Homework=Mark the chapters of something you are writing, combine them into one Word document, and open it to hear its table of contents.
+
+
+[step]
+
+Say=One want: documents in the form I need, without opening them. First, a Word report as a web page.
+Key=
+Hear=
+
+[step]
+
+Say=I arrow to the report. Control plus Shift plus X is Export Type, X for Export, as in DbDo and EdSharp.
+Key=Control+Shift+X
+Hear=Export Type
+Hear=Pick dialog
+Hear=htm, web page, 1 of 12
+Note=The list's length depends on the conversions this computer has. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=Each line starts with the extension, so a letter jumps to it, and the list holds only what this file can truly become. Down Arrow hears the next.
+Key=DownArrow
+Hear=md, Markdown, 2 of 12
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=Shift plus F1 says what a line makes, and the tools FileDir tries, in order.
+Key=Shift+F1
+Hear=Makes a Markdown file. Tries Pandoc.
+Note=The kit's targetHint gives the sentence. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=I want the web page. Up Arrow back to it, and Enter converts.
+Key=UpArrow
+Hear=htm, web page, 1 of 12
+
+[step]
+
+Say=Enter.
+Key=Enter
+Hear=Writing htm files
+Hear=report dot d o c x, 1 of 1
+Hear=1 file written.
+
+[step]
+
+Say=The web page lands beside the report with the same name, and focus moves to it. Nothing is ever overwritten: a second report dot h t m would get a number. FileDir remembers the choice, so a Word file next time starts on web page.
+Key=
+Hear=
+
+[step]
+
+Say=A planned misstep. I press Control plus Shift plus X on a folder by mistake.
+Key=Control+Shift+X
+Hear=Export Type
+Hear=No file to convert.
+
+[step]
+
+Say=A folder is not converted, only the files in it. Nothing happened, and focus is where it was.
+Key=
+Hear=
+
+[step]
+
+Say=Now the chapters, three files to become one. Walk six's Reorder Names made sure they list in order. I mark all three with the semicolon.
+Key=Semicolon
+Hear=Marked
+
+[step]
+
+Say=Control plus Shift plus X. With items marked, FileDir first asks which to act on, as Delete did in walk six.
+Key=Control+Shift+X
+Hear=Export Type
+Hear=FileDir dialog
+Hear=The current item is one of the marked.
+Hear=Marked items (3) button, Alt plus M
+Note=Taken from the kit's Marked or Current dialog. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=Enter for the marked ones. With two or more documents marked, the list ends with three ways to join them. End goes to the last line.
+Key=End
+Hear=md, combined, one Markdown file of them all, 15 of 15
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=Up Arrow, to the Word document.
+Key=UpArrow
+Hear=docx, combined, one Word document of them all, 14 of 15
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=Enter. FileDir asks for the new file's name, starting from the folder's.
+Key=Enter
+Hear=Combine dialog
+Hear=File name: edit, Chapters dot d o c x
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=The name will do. Enter.
+Key=Enter
+Hear=Combining 3 documents
+Hear=Chapters dot d o c x written.
+
+[step]
+
+Say=One Word document: a table of contents first, then each chapter as a section under its title, in the order the list showed them. Alt plus A, Alpha Order, sets that order before combining.
+Key=
+Hear=
+
+[step]
+
+Say=Last, a saved web page, an article buried in menus, banners and sidebars. Control plus Shift plus A unmarks the chapters first, so the next command acts on the current page.
+Key=Control+Shift+A
+Hear=Unmark All
+Note=Confirm the wording with a live run: buildTutorials -live.
+
+[step]
+
+Say=Save Main Content has no key. Shift plus F10 opens the Context Menu from walk six; M, Mike, opens its Misc group.
+Key=Shift+F10
+Hear=Context Menu
+Hear=Extension Change, E
+
+[step]
+
+Say=M.
+Key=M
+Hear=Misc submenu
+Hear=Describe Images, D
+Note=Letters from the kit's Context Menu layout for FileDir. Confirm with a live run: buildTutorials -live.
+
+[step]
+
+Say=S, Sierra, is Save Main Content.
+Key=S
+Hear=Save Main Content
+Hear=Saved Pasta recipe main dot h t m
+
+[step]
+
+Say=A new page, named with the word main, holds only the article. The question mark reads it, as walk eight shows. With no page current or marked, the command asks for a web address instead.
+Key=
+Hear=
+
+[step]
+
+Say=What this walk taught. I say the key; the reader says what it does.
+Key=
+Hear=
+
+[step]
+
+Say=Control plus Shift plus X.
+Key=
+Hear=Export Type
+
+[step]
+
+Say=Control plus Shift plus A.
+Key=
+Hear=Unmark All
+
+[step]
+
+Say=Shift plus F10, then M, then S.
+Key=
+Hear=Save Main Content
+
+[step]
+
+Say=What I did not have to do. Open each chapter and paste it into one document.
+Key=
+Hear=The chapters were joined, with a table of contents.
+
+[step]
+
+Say=Delete the menus and sidebars from a saved page by hand.
+Key=
+Hear=The article was kept, and the rest left out.

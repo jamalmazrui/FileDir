@@ -1489,6 +1489,7 @@ public HomerToolStripMenuItem menuMiscAppendTagged;
 public HomerToolStripMenuItem menuMiscConvertEncodingTagged;
 public HomerToolStripMenuItem menuMiscTranslateTagged;
 public HomerToolStripMenuItem menuMiscDescribeImages;
+public HomerToolStripMenuItem menuMiscCheckAccessibility;
 public HomerToolStripMenuItem menuMiscExtractTagged;
 public HomerToolStripMenuItem menuMiscBurnTagged;
 public HomerToolStripMenuItem menuMiscMailAttachTagged;
@@ -1506,6 +1507,7 @@ public HomerToolStripMenuItem menuMiscExplorerDir;
 public HomerToolStripMenuItem menuMiscOpenInDbDo;
 public HomerToolStripMenuItem menuMiscWebDownload;
 public HomerToolStripMenuItem menuMiscSaveMainContent;
+public HomerToolStripMenuItem menuMiscComputerReport;
 public HomerToolStripMenuItem menuMiscEvaluate;
 public HomerToolStripMenuItem menuMiscConvertUnits;
 public HomerToolStripMenuItem menuMiscStartTimer;
@@ -1818,6 +1820,7 @@ menuMiscAppendTagged = menu_Helper("Append File Contents", "Alt+Shift+C", MenuMi
 menuMiscConvertEncodingTagged = menu_Helper("Convert Encoding", "Control+2", MenuMiscConvertEncodingTagged_Click);
 menuMiscTranslateTagged = menu_Helper("Translate File", "Alt+Shift+F7", MenuMiscTranslateTagged_Click);
 menuMiscDescribeImages = menu_Helper("Describe Images", "", MenuMiscDescribeImages_Click);
+menuMiscCheckAccessibility = menu_Helper("Check Accessibility", "", menuMiscCheckAccessibility_Click);
 menuMiscExtractTagged = menu_Helper("Extract with Regex", "Control+Shift+E", MenuMiscExtractTagged_Click);
 menuMiscBurnTagged = menu_Helper("Burn to CD", "", menuMiscBurnTagged_Click);
 // ONE MAIL COMMAND (21 November 2026): Mail Attachment already put a lone file's text in the body as well as attaching
@@ -1847,6 +1850,7 @@ menuMiscWebDownload = menu_Helper("Web Download ...", "Alt+Shift+W", menuMiscWeb
 // SAVE MAIN CONTENT (12 December 2026, from KeyLine's mainly and mainer). No key: the Context Menu (Shift+F10) offers it,
 // as it does every command without one.
 menuMiscSaveMainContent = menu_Helper("Save Main Content ...", "", menuMiscSaveMainContent_Click);
+menuMiscComputerReport = menu_Helper("Computer Report", "", menuMiscComputerReport_Click);
 menuMiscEvaluate = menu_Helper("Evaluate Expression ...", "Control+Equals", menuMiscEvaluate_Click);
 menuMiscConvertUnits = menu_Helper("Convert Units ...", "Control+3", menuMiscConvertUnits_Click);
 // THE TIMER KEYS (15 November 2026, the keyboard audit's A15, agreed by Claude and ChatGPT). Alt+Control is for Windows
@@ -1883,7 +1887,7 @@ menuMiscNetworkConnections = menu_Helper("Network Connections ...", "", MenuMisc
 // NO KEY (21 November 2026): formatting a disk is rare and cannot be undone, so it is on the Misc menu only.
 menuMiscVolumeFormat = menu_Helper("Volume Format ...", "", menuMiscVolumeFormat_Click);
 menuMiscWindowsControlPanel = menu_Helper("Windows Control Panel ...", "Control+Shift+W", MenuMiscWindowsControlPanel_Click);
-menuMisc.DropDownItems.AddRange(new ToolStripItem[] {menuMiscConfigurationOptions, menuMiscEnvironmentVariables, menuMiscRecycleToggle, menuMiscOpenRecycleBin, menuMiscDateOrder, menuMiscReverseDateOrder, menuMiscAlphaOrder, menuMiscReverseAlphaOrder, menuMiscSizeOrder, menuMiscReverseSizeOrder, menuMiscTypeOrder, menuMiscReverseTypeOrder, menuMiscSendToWordProcessor, menuMiscSendToTextEditor, menuMiscOutputTagged, menuMiscAppendTagged, menuMiscConvertEncodingTagged, menuMiscTranslateTagged, menuMiscDescribeImages, menuMiscExtractTagged, menuMiscMailAttachTagged, menuMiscZipTagged, menuMiscZipTaggedThenDelete, menuMiscZipList, menuMiscUnarchiveTagged, menuMiscUnarchiveTaggedWithoutSubfolders, menuMiscUnarchiveTaggedToSameName, menuMiscUnarchivePassword, menuMiscCommandPrompt, menuMiscExplorerDir, menuMiscOpenInDbDo, menuMiscWebDownload, menuMiscSaveMainContent, menuMiscEvaluate, menuMiscConvertUnits, menuMiscStartTimer, menuMiscStopTimer, menuMiscChatWithAI, menuMiscChatAboutFile, menuMiscPlayFolder, menuMiscRecordPlayback, menuMiscIterateProcesses, menuMiscInquireDifferences, menuMiscNetworkConnections, menuMiscVolumeFormat, menuMiscWindowsControlPanel, menuFilePrintTagged});
+menuMisc.DropDownItems.AddRange(new ToolStripItem[] {menuMiscConfigurationOptions, menuMiscEnvironmentVariables, menuMiscRecycleToggle, menuMiscOpenRecycleBin, menuMiscDateOrder, menuMiscReverseDateOrder, menuMiscAlphaOrder, menuMiscReverseAlphaOrder, menuMiscSizeOrder, menuMiscReverseSizeOrder, menuMiscTypeOrder, menuMiscReverseTypeOrder, menuMiscSendToWordProcessor, menuMiscSendToTextEditor, menuMiscOutputTagged, menuMiscAppendTagged, menuMiscConvertEncodingTagged, menuMiscTranslateTagged, menuMiscDescribeImages, menuMiscCheckAccessibility, menuMiscExtractTagged, menuMiscMailAttachTagged, menuMiscZipTagged, menuMiscZipTaggedThenDelete, menuMiscZipList, menuMiscUnarchiveTagged, menuMiscUnarchiveTaggedWithoutSubfolders, menuMiscUnarchiveTaggedToSameName, menuMiscUnarchivePassword, menuMiscCommandPrompt, menuMiscExplorerDir, menuMiscOpenInDbDo, menuMiscWebDownload, menuMiscSaveMainContent, menuMiscEvaluate, menuMiscConvertUnits, menuMiscStartTimer, menuMiscStopTimer, menuMiscChatWithAI, menuMiscChatAboutFile, menuMiscPlayFolder, menuMiscRecordPlayback, menuMiscIterateProcesses, menuMiscInquireDifferences, menuMiscComputerReport, menuMiscNetworkConnections, menuMiscVolumeFormat, menuMiscWindowsControlPanel, menuFilePrintTagged});
 // Say Unarchive Test is made with the Misc commands, beside its Unarchive family, and shown on the Say menu.
 menuQuery.DropDownItems.Add(menuMiscUnarchiveTest);
 
@@ -7094,6 +7098,129 @@ refreshFolder_Helper(mdiChild);
 if (iDone == 1 && sLast.Length > 0) App.say("Saved " + Path.GetFileName(sLast) + (iFailed > 0 ? ", " + iFailed + " failed" : ""), true);
 else App.say(Homer.Util.stringPlural("page", iDone) + " saved" + (iFailed > 0 ? ", " + iFailed + " failed" : ""), true);
 } // menuMiscSaveMainContent_Click method
+
+// COMPUTER REPORT (18 December 2026). Jamal: "make sure that FileDir has a feature that reports extensive information
+// about the computer in use. Please analyze all KeyLine scripts along these lines, as well as a program called something
+// like BelArc Advisor." The kit's ComputerReport gathers it -- KeyLine's drives, installed programs and startup commands,
+// and what Belarc Advisor's profile holds: hardware, Windows, the network, accounts, installed updates and security --
+// with the screen readers and accessibility settings first after the summary. This command saves it as Markdown and a
+// web page in the current folder (Documents when the folder cannot be written), opens the web page in the browser, as
+// Belarc does, and leaves focus on it in the list. The gathering runs apart from the window, saying the section it has
+// reached at the kit's paced gaps, so a slow part (installed updates) never sounds hung.
+void menuMiscComputerReport_Click(object sender, EventArgs e) {
+string sTitle = "Computer Report";
+App.say(sTitle);
+FolderWindow mdiChild = App.frame.getActiveChild();
+string sDir = mdiChild == null || mdiChild.InZip ? "" : Directory.GetCurrentDirectory();
+bool bHere = sDir.Length > 0 && Directory.Exists(sDir) && folderWritable_Helper(sDir);
+if (!bHere) sDir = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+string sMarkdown = null, sSection = "", sSaid = "";
+Exception oFailure = null;
+System.Threading.Thread oThread = new System.Threading.Thread(delegate() {
+try { sMarkdown = Homer.ComputerReport.markdown("FileDir", delegate(string s) { sSection = s; }); }
+catch (Exception ex) { oFailure = ex; }
+});
+oThread.IsBackground = true;
+oThread.Start();
+Homer.ProgressPacer pacer = new Homer.ProgressPacer();
+while (oThread.IsAlive) {
+Application.DoEvents();
+System.Threading.Thread.Sleep(100);
+if (sSection != sSaid && pacer.due()) { pacer.said(); sSaid = sSection; App.say(sSection); }
+}
+if (oFailure != null || string.IsNullOrEmpty(sMarkdown)) {
+Homer.Log.info(sTitle + ": not gathered: " + oFailure);
+Homer.LbcAsk.show("The computer report could not be gathered.\r\n\r\n" + (oFailure == null ? "Nothing was read." : oFailure.Message), sTitle);
+return;
+}
+string sStem = "Computer Report " + Homer.Web.sanitizeName(Environment.MachineName) + " " + DateTime.Now.ToString("yyyy-MM-dd");
+string sMd = Homer.Web.uniquePath(Path.Combine(sDir, sStem + ".md"));
+string sHtm = Path.ChangeExtension(sMd, ".htm");
+try { File.WriteAllText(sMd, sMarkdown.Replace("\r\n", "\n").Replace("\n", "\r\n"), new UTF8Encoding(true)); }
+catch (Exception ex) { Homer.LbcAsk.show("The report could not be saved in " + sDir + ".\r\n\r\n" + ex.Message, sTitle); return; }
+string sError;
+bool bPage = Homer.Conversion.convert(sMd, sHtm, out sError);
+Homer.Log.info(sTitle + ": " + sMd + (bPage ? " and " + sHtm : "; the web page was not made: " + sError));
+App.say(Path.GetFileName(bPage ? sHtm : sMd) + " written.", true);
+if (bHere) {
+refreshFolder_Helper(mdiChild);
+goTo_Helper(bPage ? sHtm : sMd);
+}
+try { Process.Start(bPage ? sHtm : sMd); } catch (Exception ex) { Homer.Log.info(sTitle + ": not opened: " + ex.Message); }
+} // menuMiscComputerReport_Click method
+
+// CHECK ACCESSIBILITY (18 December 2026). Jamal: "FileDir should support an extCheck type of analysis on marked files."
+// extCheck's rules already live in the kit (Quality.cs), where every file a Homer app makes is judged; this command runs
+// them on the marked files, or the current one -- Markdown, Word, Excel and PowerPoint -- and the kit writes the report
+// (QualityCheck.reportMarkdown), so any Homer app checks files the same way. The report is saved and opened as Computer
+// Report's is: Markdown and a web page in the current folder (Documents when it cannot be written), focus left on it.
+// A file these rules do not read is named in the report, not refused, so marking a whole folder is fine.
+void menuMiscCheckAccessibility_Click(object sender, EventArgs e) {
+if (abortInZip()) return;
+string sTitle = "Check Accessibility";
+App.say(sTitle);
+string[] aDirs, aFiles;
+string[] aPaths = list_Helper(out aDirs, out aFiles, 1);
+System.Collections.Generic.List<string> lsFiles = new System.Collections.Generic.List<string>();
+int iReadable = 0;
+foreach (string sPath in aPaths) {
+if (!File.Exists(sPath)) continue;
+lsFiles.Add(sPath);
+if (Homer.QualityCheck.canCheck(sPath)) iReadable++;
+}
+if (iReadable == 0) {
+App.say("No Markdown, Word, Excel or PowerPoint file to check.", true);
+return;
+}
+FolderWindow mdiChild = App.frame.getActiveChild();
+string sDir = Directory.GetCurrentDirectory();
+bool bHere = mdiChild != null && Directory.Exists(sDir) && folderWritable_Helper(sDir);
+if (!bHere) sDir = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+string sMarkdown = null, sNow = "", sSaid = "";
+Exception oFailure = null;
+System.Threading.Thread oThread = new System.Threading.Thread(delegate() {
+try { sMarkdown = Homer.QualityCheck.reportMarkdown(lsFiles, "FileDir", delegate(string s) { sNow = s; }); }
+catch (Exception ex) { oFailure = ex; }
+});
+oThread.IsBackground = true;
+oThread.Start();
+Homer.ProgressPacer pacer = new Homer.ProgressPacer();
+while (oThread.IsAlive) {
+Application.DoEvents();
+System.Threading.Thread.Sleep(100);
+if (sNow != sSaid && pacer.due()) { pacer.said(); sSaid = sNow; App.say(sNow); }
+}
+if (oFailure != null || string.IsNullOrEmpty(sMarkdown)) {
+Homer.Log.info(sTitle + ": not made: " + oFailure);
+Homer.LbcAsk.show("The files could not be checked.\r\n\r\n" + (oFailure == null ? "Nothing was read." : oFailure.Message), sTitle);
+return;
+}
+string sStem = "Accessibility Check " + DateTime.Now.ToString("yyyy-MM-dd HHmm");
+string sMd = Homer.Web.uniquePath(Path.Combine(sDir, sStem + ".md"));
+string sHtm = Path.ChangeExtension(sMd, ".htm");
+try { File.WriteAllText(sMd, sMarkdown.Replace("\r\n", "\n").Replace("\n", "\r\n"), new UTF8Encoding(true)); }
+catch (Exception ex) { Homer.LbcAsk.show("The report could not be saved in " + sDir + ".\r\n\r\n" + ex.Message, sTitle); return; }
+string sError;
+bool bPage = Homer.Conversion.convert(sMd, sHtm, out sError);
+Homer.Log.info(sTitle + ": " + lsFiles.Count + " files, " + iReadable + " readable; " + sMd + (bPage ? " and " + sHtm : "; the web page was not made: " + sError));
+App.say(Path.GetFileName(bPage ? sHtm : sMd) + " written.", true);
+if (bHere) {
+refreshFolder_Helper(mdiChild);
+goTo_Helper(bPage ? sHtm : sMd);
+}
+try { Process.Start(bPage ? sHtm : sMd); } catch (Exception ex) { Homer.Log.info(sTitle + ": not opened: " + ex.Message); }
+} // menuMiscCheckAccessibility_Click method
+
+// folderWritable_Helper: whether a file can be made in a folder, tried with a file of a unique name that is deleted at once.
+bool folderWritable_Helper(string sDir) {
+try {
+string sProbe = Path.Combine(sDir, "~filedir-" + Guid.NewGuid().ToString("N") + ".tmp");
+File.WriteAllText(sProbe, "");
+File.Delete(sProbe);
+return true;
+}
+catch (Exception) { return false; }
+} // folderWritable_Helper method
 
 void MenuMiscDescribeImages_Click(object sender, EventArgs e) {
 // DESCRIBE IMAGES (5.0.290, 17 December 2026, Jamal's request for HomerScribe's picture descriptions in FileDir).

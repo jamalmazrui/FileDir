@@ -1,9 +1,9 @@
-﻿#EXTM3U
-#EXTINF:156,0 - Overview
+#EXTM3U
+#EXTINF:164,0 - Overview
 0_Overview.mp3
 #EXTINF:272,1 - User Interface
 1_User_Interface.mp3
-#EXTINF:207,2 - Install and Launch
+#EXTINF:250,2 - Install and Launch
 2_Install_and_Launch.mp3
 #EXTINF:206,3 - Open a Folder and Find a File
 3_Open_a_Folder_and_Find_a_File.mp3
@@ -11,11 +11,11 @@
 4_Mark_Files_and_Copy_Them.mp3
 #EXTINF:240,5 - Play a Page's Media in the Homer Player
 5_Play_a_Pages_Media_in_the_Homer_Player.mp3
-#EXTINF:219,6 - Rename Files to What Is Inside
-6_Rename_Files_to_What_Is_Inside.mp3
-#EXTINF:200,7 - Convert Between Formats
-7_Convert_Between_Formats.mp3
-#EXTINF:213,8 - Ask About a File
-8_Ask_About_a_File.mp3
-#EXTINF:303,9 - Conclusion
+#EXTINF:300,6 - Clean Up a Downloads Folder
+6_Clean_Up_a_Downloads_Folder.mp3
+#EXTINF:249,7 - Convert and Combine Documents
+7_Convert_and_Combine_Documents.mp3
+#EXTINF:243,8 - Ask About Files and Pictures
+8_Ask_About_Files_and_Pictures.mp3
+#EXTINF:292,9 - Conclusion
 9_Conclusion.mp3
