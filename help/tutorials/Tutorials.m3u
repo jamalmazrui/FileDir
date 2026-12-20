@@ -1,4 +1,4 @@
-﻿#EXTM3U
+#EXTM3U
 #EXTINF:164,0 - Overview
 0_Overview.mp3
 #EXTINF:272,1 - User Interface
@@ -9,7 +9,7 @@
 3_Open_a_Folder_and_Find_a_File.mp3
 #EXTINF:200,4 - Mark Files and Copy Them
 4_Mark_Files_and_Copy_Them.mp3
-#EXTINF:240,5 - Play a Page's Media in the Homer Player
+#EXTINF:239,5 - Play a Page's Media in the Homer Player
 5_Play_a_Pages_Media_in_the_Homer_Player.mp3
 #EXTINF:300,6 - Clean Up a Downloads Folder
 6_Clean_Up_a_Downloads_Folder.mp3

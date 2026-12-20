@@ -5152,19 +5152,21 @@ return Homer.Search.isMatch(((string) row["Name"]).Trim(), s, true);
 } // jumpMatch method
 
 void jump_Helper(int iStart) {
-// Forward from iStart, round to the top, as Jump Back goes round from the top:
-// F3 and Shift+F3 are the same search in two directions, so they find the same
-// things and say the same thing when there is nothing.
+// Forward from iStart to the last item. NO WRAPPING (20 December 2026, kit 1.470.0,
+// Jamal: separate forward and backward searches are meant to mean something, so
+// past the last item is "No match", the cursor stays put, and Jump Back is how to
+// look above). F3 and Shift+F3 are the same search in two directions, so they
+// find the same things and say the same thing when there is nothing.
 FolderWindow mdiChild = App.frame.getActiveChild();
 if (mdiChild == null) return;
 DataView view = mdiChild.tbl.DefaultView;
 int iCount = view.Count;
 if (iCount == 0) { App.say("No items!", true); return; }
-for (int iStep = 0; iStep < iCount; iStep++) {
-int i = ((iStart + iStep) % iCount + iCount) % iCount;
+for (int i = Math.Max(iStart, 0); i < iCount; i++) {
 if (jumpMatch(view[i], App.sJumpText)) { mdiChild.bs.Position = i; return; }
 }
-App.say("0 matches", true);
+Homer.Log.info("Jump: no match for " + App.sJumpText + " below item " + iStart);
+App.say(Homer.Search.NoMatch, true);
 } // jump_Helper method
 
 void jumpBack_Helper(FolderWindow mdiChild) {
@@ -5173,12 +5175,13 @@ void jumpBack_Helper(FolderWindow mdiChild) {
 DataView view = mdiChild.tbl.DefaultView;
 int iCount = view.Count;
 if (iCount == 0) { App.say("No items!", true); return; }
-int iFrom = mdiChild.bs.Position - 1;
-for (int iStep = 0; iStep < iCount; iStep++) {
-int i = ((iFrom - iStep) % iCount + iCount) % iCount;
+// From the item above the cursor up to the first, never going round (kit 1.470.0).
+int iFrom = Math.Min(mdiChild.bs.Position - 1, iCount - 1);
+for (int i = iFrom; i >= 0; i--) {
 if (jumpMatch(view[i], App.sJumpText)) { mdiChild.bs.Position = i; return; }
 }
-App.say("0 matches", true);
+Homer.Log.info("Jump back: no match for " + App.sJumpText + " above item " + mdiChild.bs.Position);
+App.say(Homer.Search.NoMatch, true);
 } // jumpBack_Helper method
 
 void menuNavigateJump_Click(object sender, EventArgs e) {
@@ -5188,12 +5191,11 @@ if (mdiChild == null) return;
 if (mdiChild.sJumpText == null) mdiChild.sJumpText = App.sJumpText;
 string sText = Homer.LbcAsk.input("Jump", "Text", mdiChild.sJumpText, "Jump");
 if (sText.Length == 0) return;
-int iStart = 0;
-if (sText == mdiChild.sJumpText) iStart = mdiChild.bs.Position + 1;
-else {
+// From just below the cursor, a new term as much as a repeated one: starting a new
+// term at the top went round to items above the cursor (kit 1.470.0).
+int iStart = mdiChild.bs.Position + 1;
 mdiChild.sJumpText = sText;
 App.sJumpText = sText;
-}
 jump_Helper(iStart);
 } // menuNavigateJump_Click method
 
@@ -5246,11 +5248,9 @@ App.say("Searching");
 // Each file is read once per search, however many keywords there are.
 Dictionary<string, string> dRead = new Dictionary<string, string>();
 int iChecked = 0;
-for (int iStep = 0; iStep < iCount; iStep++) {
-int i = bForward
-? (iStart + iStep) % iCount
-: ((iStart - iStep) % iCount + iCount) % iCount;
-if (i < 0 || i >= iCount) continue;
+// Down to the last item, or up to the first, never going round (kit 1.470.0).
+int iStep = bForward ? 1 : -1;
+for (int i = bForward ? Math.Max(iStart, 0) : Math.Min(iStart, iCount - 1); i >= 0 && i < iCount; i += iStep) {
 DataRowView row = view[i];
 string sPath = (string) row["Path"];
 string sBody;
@@ -5264,8 +5264,8 @@ mdiChild.bs.Position = i;
 Homer.Log.info("Keywords: " + sPattern + " found in " + sPath + " after " + iChecked + " files");
 return;
 }
-Homer.Log.info("Keywords: " + sPattern + " not found in " + iChecked + " files");
-App.say("0 matches", true);
+Homer.Log.info("Keywords: " + sPattern + " not found in " + iChecked + " files " + (bForward ? "below" : "above") + " the cursor");
+App.say(Homer.Search.NoMatch, true);
 } // keywords_Helper method
 
 string keywordText_Helper(string sPath) {
@@ -5299,12 +5299,10 @@ if (mdiChild == null) return;
 if (mdiChild.sKeywordsText == null) mdiChild.sKeywordsText = App.sKeywordsText;
 string sText = Homer.LbcAsk.input("Keywords", "Text", mdiChild.sKeywordsText, "Keywords");
 if (sText.Length == 0) return;
-int iStart = 0;
-if (sText == mdiChild.sKeywordsText) iStart = mdiChild.bs.Position + 1;
-else {
+// From just below the cursor, a new term as much as a repeated one (kit 1.470.0).
+int iStart = mdiChild.bs.Position + 1;
 mdiChild.sKeywordsText = sText;
 App.sKeywordsText = sText;
-}
 keywords_Helper(iStart);
 } // menuNavigateKeywords_Click method
 

@@ -2,6 +2,11 @@
 
 
 
+## 20 December 2026 -- a search goes one way
+
+- **Jump, Keywords, F3 and Shift+F3 no longer go round.** Control+J, Control+K and F3 look from the item below the cursor to the last one, and Control+Shift+J, Control+Shift+K and Shift+F3 from the item above it to the first. A new Jump or Keywords starts below the cursor too, rather than at the top. When nothing matches that way, the cursor stays where it was and you hear "No match", the same two words as every Homer program. Typing a letter to move in the list still goes round, as Windows lists always do.
+
+
 ## 18 December 2026, night -- the walks hear the new commands
 
 - **Walk 7 checks the combined book with Check Accessibility, and walk 8 ends with Computer Report.** Both walks also had the Misc group starting on Describe Images; it now starts on Check Accessibility, A, as the Context Menu lists it.

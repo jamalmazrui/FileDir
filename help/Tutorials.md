@@ -967,7 +967,7 @@ Keywords takes more than one word. An ampersand means both, a bar means either, 
 
 Screen reader:
 
-- 0 more matches for meta glasses
+- No match
 
 Control plus F filters the list to what matches; Control plus Shift plus F clears it.
 

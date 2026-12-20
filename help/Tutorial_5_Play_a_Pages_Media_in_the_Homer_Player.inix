@@ -86,7 +86,7 @@ Note=Those words are nowhere in that title. They are in the summary, which is wh
 
 Say=Keywords takes more than one word. An ampersand means both, a bar means either, and a star stands for anything in the middle. F3 repeats whichever search you used last, and Shift plus F3 goes back.
 Key=F3
-Hear=0 more matches for meta glasses
+Hear=No match
 Note=Control plus F filters the list to what matches; Control plus Shift plus F clears it.
 
 [step]
